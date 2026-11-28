@@ -3,3 +3,4 @@ node_modules/
 vendor/
 .claude/skills/animated-svg/.smoke/
 .env
+motion-studio/out/

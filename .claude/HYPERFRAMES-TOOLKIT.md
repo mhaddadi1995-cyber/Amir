@@ -18,7 +18,33 @@ Anything not committed (`vendor/`, `node_modules`) can be rebuilt with `bash scr
 
 Where two repos shipped a skill with the same name (hyperframes, hyperframes-cli, hyperframes-registry), the official HeyGen version was kept.
 
+## Batch 2: explainer, shorts, remake and design
+
+| Repo | What was installed | How to use |
+|------|--------------------|------------|
+| petergyang/video-explainer | skill `video-explainer` (setup passed: ffmpeg, Python, Node, Chrome) | `/video-explainer explain how black holes form` (+ `3D` / `Illustrated` / `9:16` / `ELI5`) |
+| andrew-babo/muse4ai | skill `muse4ai`; source in `vendor/muse4ai` | Needs the Muse4AI Windows app on your own PC with a Muse account |
+| fahniazz/claude-shorts-skills | skills `cartoon-3d-short`, `captions`, `minecraft-shorts`, `minecraft-story` + 9 minecraft-story agents | `/cartoon-3d-short`, rendered with `motion-studio/` (Remotion + three.js) |
+| lemomo-ai/lemo-animi | skill `lemo-animi` + env `~/lemo-animi-env` (Python venv + instrument samples) + zsh + Codex CLI | `/lemo-animi`; images need `codex login` (your OpenAI account) |
+| masonmosen/muse-video-prompt-skill | skill `muse-video-prompt-skill` | Muse Video prompts → stitching → frame check |
+| NiazMorshed2007/reanimate | skill `reanimate` (bun deps; playwright pinned to 1.63.0 for the sandbox Chromium) | `/reanimate the hero entrance on <url>` |
+| JuneYaooo/rea-video | skill `rea-video` + `rea-video` CLI (with OCR) | `rea-video decompose ref.mp4 -o out/ref` |
+| yihui-dev/awesome-opus5-5-videos | 703 prompts in `references/awesome-opus5-5-videos/` | Reference / starting prompts |
+| Tejashmakwana/motionmaxxing | skill `motionmaxxing` (requirements check passed) | `/motionmaxxing`; voice & music need `ELEVENLABS_API_KEY` |
+| patch-gg/pixelfx | skill `pixelfx` + library at `vendor/pixelfx` + `pch` CLI (adds the user-level `patch` skill) | `/pixelfx` |
+| greensock/GSAP, mrdoob/three.js, remotion-dev/remotion | npm packages in `motion-studio/` (test render passed: 1080×1920 Three.js scene) | `cd motion-studio && npm run studio` / `npm run render` |
+| ahujasid/mcp-for-blender | MCP server `blender` in `.mcp.json` (`uvx mcp-for-blender`) | Needs Blender + addon on your own machine; approve the server on first run |
+| Comfy-Org/ComfyUI | `vendor/ComfyUI` with `.venv` (torch, CPU-only here) | `vendor/ComfyUI/.venv/bin/python vendor/ComfyUI/main.py --cpu` |
+| Leonxlnx/taste-skill | skill `design-taste-frontend` | `/design-taste-frontend` |
+| pbakaus/impeccable | skill `impeccable` + engine + 5 agents + hooks (SessionStart / PostToolUse / Stop) | `/impeccable` |
+| nexu-io/open-design | source in `vendor/open-design` (Node 24 at `/root/.local/node24`) + `open-design` MCP (user scope) | `PATH=/root/.local/node24/bin:$PATH pnpm -C vendor/open-design tools-dev run web` — the MCP only works while the daemon is running |
+| heygen-com/hyperframes | already installed in batch 1 | — |
+
 ## Not installed / limitations
+- Network policy blocks huggingface.co, so these don't work: Parakeet (local transcription, video-explainer `--voice` mode) and ComfyUI model downloads (models have to be added by hand).
+- remotion.media is blocked, so `motion-studio/remotion.config.ts` points Remotion at the pre-installed Chromium.
+- impeccable.style is blocked; impeccable's hooks were taken from the repo's own manifest instead.
+- Muse4AI is Windows-only and needs your Muse account; Blender MCP needs Blender. Both run on your own computer, not here.
 - Parakeet local transcription model: huggingface.co is blocked by this environment's network policy.
 - whisper-cpp, MusicGen (torch): optional and not installed.
 - Docker: present but not running (optional).

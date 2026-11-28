@@ -29,5 +29,31 @@ echo "==> Skill dependencies"
 echo "==> Optional Python tools (TTS, scene detection, silence cutting)"
 pip install -q kokoro-onnx soundfile scenedetect auto-editor || echo "pip step failed (optional)"
 
+echo "==> Explainer / shorts / remake skills"
+bash .claude/skills/video-explainer/scripts/setup.sh || true
+(cd .claude/skills/reanimate/scripts && bash setup.sh) || true        # playwright pinned to the sandbox's 1.63.0
+sh .claude/skills/lemo-animi/scripts/setup.sh || true                 # ~1.7 GB into ~/lemo-animi-env
+node .claude/skills/minecraft-story/scripts/install.mjs --dest "$ROOT/.claude/agents" || true
+clone JuneYaooo/rea-video rea-video && pip install -q "./vendor/rea-video[ocr]" || true
+command -v zsh >/dev/null || apt-get install -y -q zsh || true
+npm i -g @openai/codex @patchgg/cli --no-audit --no-fund || true      # lemo-animi images (needs `codex login`), pixelfx pch
+(cd motion-studio && npm install --no-audit --no-fund)                # GSAP + Three.js + Remotion
+
+echo "==> Kits / apps in vendor/"
+clone patch-gg/pixelfx pixelfx && (cd vendor/pixelfx && npm ci --no-audit --no-fund)
+clone andrew-babo/muse4ai muse4ai
+clone ahujasid/mcp-for-blender mcp-for-blender
+clone Comfy-Org/ComfyUI ComfyUI
+if [ ! -x vendor/ComfyUI/.venv/bin/python ]; then
+  (cd vendor/ComfyUI && python3 -m venv .venv && .venv/bin/pip install -q torch torchvision torchaudio && .venv/bin/pip install -q -r requirements.txt) || true
+fi
+clone nexu-io/open-design open-design
+if [ ! -x /root/.local/node24/bin/node ]; then
+  mkdir -p /root/.local/node24
+  V=$(curl -s https://nodejs.org/dist/index.json | python3 -c "import json,sys;print([r['version'] for r in json.load(sys.stdin) if r['version'].startswith('v24.')][0])")
+  curl -fsSL "https://nodejs.org/dist/$V/node-$V-linux-x64.tar.xz" | tar -xJ --strip-components=1 -C /root/.local/node24
+fi
+(export PATH=/root/.local/node24/bin:$PATH; cd vendor/open-design && corepack enable --install-directory /root/.local/node24/bin && COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm install && node apps/daemon/bin/od.mjs mcp install claude) || true
+
 hyperframes doctor || true
 echo "==> Done."

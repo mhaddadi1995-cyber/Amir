@@ -1,6 +1,22 @@
 {
   "version": 2,
   "skills": {
+    "captions": {
+      "source": "fahniazz/claude-shorts-skills",
+      "commit": "d19122d83abcf8f24bdea411abfe8271b50ee7d7",
+      "sourceType": "github",
+      "skillPath": "skills/captions/SKILL.md",
+      "computedHash": "af7801b54eec181eafa18c4d1baab35a9512322c8b9bed8229fc4aa285eede0d",
+      "installMode": "copy"
+    },
+    "cartoon-3d-short": {
+      "source": "fahniazz/claude-shorts-skills",
+      "commit": "d19122d83abcf8f24bdea411abfe8271b50ee7d7",
+      "sourceType": "github",
+      "skillPath": "skills/cartoon-3d-short/SKILL.md",
+      "computedHash": "777d9af45f098689e46f12b4984b344bd28f61a97069498bec3b1e9f0ce6698f",
+      "installMode": "copy"
+    },
     "cut-mistakes": {
       "source": "cryomon/hyperframes-student-kit",
       "commit": "0d30152a82b9ceb93cfdd9bdbf46f0d5ab3cde86",
@@ -23,6 +39,14 @@
       "sourceType": "github",
       "skillPath": "skills/design-engineering/SKILL.md",
       "computedHash": "8259044fab74a89cdb3fd8516944be295e6599d8081762d99b0db992ea215666",
+      "installMode": "copy"
+    },
+    "design-taste-frontend": {
+      "source": "Leonxlnx/taste-skill",
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "sourceType": "github",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "computedHash": "b10eab0a9684cd09cf34c31ef04a3bf530a5f4404422f9c520d42372d670c7fc",
       "installMode": "copy"
     },
     "edit-video": {
@@ -89,6 +113,22 @@
       "computedHash": "616ccaebff1c00cb6fd4db78bee8612022d6ce9fe32d5d74edf4765d8bfaaa63",
       "installMode": "copy"
     },
+    "impeccable": {
+      "source": "pbakaus/impeccable",
+      "commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "computedHash": "ba5494cb853df34dc3284176083f954829717c42474107d5d01934b2f43930b4",
+      "installMode": "copy"
+    },
+    "lemo-animi": {
+      "source": "lemomo-ai/lemo-animi",
+      "commit": "13f11846500b184ff53aaaa2023b723b01ea6f3e",
+      "sourceType": "github",
+      "skillPath": "plugin/skills/lemo-animi/SKILL.md",
+      "computedHash": "6cba0259146575cd5ea4b5eeb927ff87c8f378e29322d3d1a7f66137a62def97",
+      "installMode": "copy"
+    },
     "make-a-video": {
       "source": "cryomon/hyperframes-student-kit",
       "commit": "0d30152a82b9ceb93cfdd9bdbf46f0d5ab3cde86",
@@ -105,12 +145,68 @@
       "computedHash": "792b13481ada03ec83a2be66f6c616ce46ad3fb82cead048019e98350efc8eb0",
       "installMode": "copy"
     },
+    "minecraft-story": {
+      "source": "fahniazz/claude-shorts-skills",
+      "commit": "d19122d83abcf8f24bdea411abfe8271b50ee7d7",
+      "sourceType": "github",
+      "skillPath": "skills/minecraft-story/SKILL.md",
+      "computedHash": "c83a12ef304829b3dcf8fbce30da7d0f9537680ce65a212a23a0cf1d58c2ffe0",
+      "installMode": "copy"
+    },
+    "motionmaxxing": {
+      "source": "Tejashmakwana/motionmaxxing",
+      "commit": "8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "7b72654564c77dc2c0faee415835589529bc38aa6ae0d9e1100a51fed2c26d3e",
+      "installMode": "copy"
+    },
+    "muse-video-prompt-skill": {
+      "source": "masonmosen/muse-video-prompt-skill",
+      "commit": "0885b51e9b96da786939882751d929c186e9378b",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "924d277aeb5f3ff5c7e79a3709ba031c1e2347adaa6269a41d04dfa3302945c1",
+      "installMode": "copy"
+    },
+    "muse4ai": {
+      "source": "andrew-babo/muse4ai",
+      "commit": "c661f83b8e7883e6fb1f16e1b584284818b26b29",
+      "sourceType": "github",
+      "skillPath": "agent-kit/muse4ai/SKILL.md",
+      "computedHash": "296990382ec6d69c4c0c301ce931a9ec2fbd9619804a008467a695da600e0d39",
+      "installMode": "copy"
+    },
+    "pixelfx": {
+      "source": "patch-gg/pixelfx",
+      "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+      "sourceType": "github",
+      "skillPath": "skills/pixelfx/SKILL.md",
+      "computedHash": "3d3f0c4ffdfda8e0cf20b132a33f46544eb904e760158b213c2b780de1c36b14",
+      "installMode": "copy"
+    },
     "product-launch-motion": {
       "source": "AbubakrChan/product-launch-motion",
       "commit": "edbfb105382f21507bad895d8b5f6e0faa67487c",
       "sourceType": "github",
       "skillPath": "SKILL.md",
       "computedHash": "863af78305db6f7baccf3435df52f2c6c4013c22fa60eb3655738db991c2eba9",
+      "installMode": "copy"
+    },
+    "rea-video": {
+      "source": "JuneYaooo/rea-video",
+      "commit": "70a0d5ea314329a617d493ab5b4c9eddcdd1365c",
+      "sourceType": "github",
+      "skillPath": "skills/rea-video/SKILL.md",
+      "computedHash": "1ee82defa99c559090ca94fcc8517efeaad2e43370bc78a5a012a9c346556bad",
+      "installMode": "copy"
+    },
+    "reanimate": {
+      "source": "NiazMorshed2007/reanimate",
+      "commit": "3f7a55a2986a84ca2173e86ee9127eefe31d046d",
+      "sourceType": "github",
+      "skillPath": "skills/reanimate/SKILL.md",
+      "computedHash": "5c7f0f2362037d5a45ae799c54ae427631d797c2b8ce0c32cdfde111883b3e1c",
       "installMode": "copy"
     },
     "reelforge": {
@@ -183,6 +279,14 @@
       "sourceType": "github",
       "skillPath": "skills/style-sampling/SKILL.md",
       "computedHash": "433d429c44c3e43028f804b4f6a933994d1a7f2c891faef26ec04d42b26cefa2",
+      "installMode": "copy"
+    },
+    "video-explainer": {
+      "source": "petergyang/video-explainer",
+      "commit": "be2f729161585be2482f6a5699e8cfb47da3daeb",
+      "sourceType": "github",
+      "skillPath": "skills/video-explainer/SKILL.md",
+      "computedHash": "a93202188e7ed7214e61aa39dc243bb98e22314007e4c8ca63bf802e8b8629cd",
       "installMode": "copy"
     },
     "video-storytelling": {
