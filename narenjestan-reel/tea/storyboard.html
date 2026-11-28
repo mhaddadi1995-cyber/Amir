@@ -1,0 +1,1713 @@
+<title>استوری‌بورد سری چای</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=JetBrains+Mono:wght@500&family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+/* Layout: a production binder. Sticky reel tabs; each reel is a sheet with a spec block, a timing ribbon drawn to scale, then 9:16 pencil frames with their shot notes beside them. RTL. */
+:root{
+  --bg:#e5e9e3; --sheet:#f7f8f5; --sheet2:#eef1ec; --ink:#19201a; --muted:#56625a; --line:#c6cec4;
+  --accent:#9f2a1b; --blue:#1d64c4; --safe:rgba(29,100,196,.10); --safe-line:rgba(29,100,196,.55);
+  --display:'Lalezar','Vazirmatn',sans-serif; --body:'Vazirmatn',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1310; --sheet:#171c18; --sheet2:#1e241f; --ink:#e3e9e2; --muted:#9aa69c; --line:#2d352f;
+  --accent:#ec7a63; --blue:#8bb8ff; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0f1310; --sheet:#171c18; --sheet2:#1e241f; --ink:#e3e9e2; --muted:#9aa69c; --line:#2d352f;
+  --accent:#ec7a63; --blue:#8bb8ff; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);direction:rtl;line-height:1.75;font-size:15px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sheet)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.25;text-wrap:balance;margin:0}
+header.top{padding-block:40px 24px}
+.eyebrow{color:var(--muted);font-weight:600;letter-spacing:.02em;margin:0 0 6px}
+h1{font-size:clamp(34px,6vw,60px)}
+.lede{max-width:68ch;margin:12px 0 0;color:var(--ink)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 22px;margin-top:22px;padding:16px 18px;background:var(--sheet);border:1px solid var(--line);border-radius:10px}
+.legend div{display:flex;gap:10px;align-items:flex-start;min-width:0;font-size:14px}
+.legend svg{flex:none;width:34px;height:22px;margin-top:3px}
+.legend b{font-weight:800}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sheet);border-block:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
+nav.tabs a{flex:none;display:flex;gap:8px;align-items:center;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;background:var(--bg)}
+nav.tabs a:hover,nav.tabs a:focus-visible{border-color:var(--ink);outline:none}
+nav.tabs a i{width:10px;height:10px;border-radius:50%;flex:none}
+nav.tabs label{flex:none;margin-inline-start:auto;display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer;padding-inline-start:12px}
+nav.tabs input{accent-color:var(--blue);width:16px;height:16px}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding-block:28px 64px}
+.reel{min-width:0;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,28px);scroll-margin-top:72px}
+.rh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 36px}
+@media (max-width:900px){.rh{grid-template-columns:minmax(0,1fr)}}
+.rnum{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--muted);font-size:14px}
+.rnum i{width:12px;height:12px;border-radius:50%}
+.rh h2{font-size:clamp(26px,4vw,40px);margin-top:4px}
+.rh .ttl{color:var(--muted);margin:6px 0 0;max-width:60ch}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pal span{display:flex;align-items:center;gap:6px;font-size:12px;padding:3px 10px 3px 4px;border:1px solid var(--line);border-radius:999px;background:var(--sheet2)}
+.pal span i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.25);flex:none}
+.pal code{font-family:var(--mono);font-size:11px;color:var(--muted);direction:ltr}
+dl.spec{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:14px}
+dl.spec dt{font-weight:800;color:var(--muted);white-space:nowrap}
+dl.spec dd{margin:0;min-width:0}
+.ribbon-box{margin-top:26px;overflow-x:auto}
+.ribbon{display:flex;min-width:640px;height:54px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--sheet2)}
+.ribbon a{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;border-inline-start:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:12px;line-height:1.3}
+.ribbon a:first-child{border-inline-start:0}
+.ribbon a:nth-child(odd){background:color-mix(in srgb,var(--rc) 14%,transparent)}
+.ribbon a:hover,.ribbon a:focus-visible{background:color-mix(in srgb,var(--rc) 30%,transparent);outline:none}
+.ribbon b{font-family:var(--display);font-weight:400;font-size:15px}
+.ribbon small{font-family:var(--mono);font-size:10px;color:var(--muted);direction:ltr}
+.ticks{display:flex;justify-content:space-between;min-width:640px;font-family:var(--mono);font-size:10px;color:var(--muted);direction:ltr;padding-top:4px}
+.panels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:16px;margin-top:22px}
+.panel{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;padding:14px;background:var(--sheet2);border:1px solid var(--line);border-radius:10px;scroll-margin-top:72px;align-items:start}
+@media (max-width:560px){.panel{grid-template-columns:120px minmax(0,1fr);gap:12px;padding:12px}}
+.frame{all:unset;display:block;cursor:zoom-in;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--line);position:sticky;top:76px}
+.frame:focus-visible{box-shadow:0 0 0 3px var(--blue)}
+.frame svg{display:block;width:100%;height:auto}
+.ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:6px}
+.ph h3{font-size:24px}
+.tc{font-family:var(--mono);font-size:12px;direction:ltr;color:var(--ink);font-variant-numeric:tabular-nums}
+.fr{font-family:var(--mono);font-size:11px;direction:ltr;color:var(--muted);font-variant-numeric:tabular-nums}
+dl.f{margin:0;display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px 10px;font-size:14px;line-height:1.7}
+@media (max-width:560px){dl.f{grid-template-columns:minmax(0,1fr);gap:0}dl.f dd{margin-bottom:8px}}
+dl.f dt{font-weight:800;color:var(--muted);font-size:12.5px;padding-top:2px}
+dl.f dd{margin:0;min-width:0}
+dl.f dd.vo{color:var(--accent);font-weight:600}
+dl.f dd.txt{background:var(--sheet);border:1px dashed var(--line);border-radius:6px;padding:2px 8px}
+.post{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:22px}
+.post div{background:var(--sheet2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.post b{display:block;font-size:12.5px;color:var(--muted);font-weight:800;margin-bottom:2px}
+.post code{font-family:var(--body);font-size:14px;word-break:break-word}
+.safe rect{fill:var(--safe);stroke:var(--safe-line);stroke-width:4;stroke-dasharray:14 10}
+body.nosafe .safe{display:none}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(10,12,10,.97);display:flex;align-items:center;justify-content:center;gap:24px;padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
+.lb[hidden]{display:none}
+.lb .big{height:min(92vh,1400px);aspect-ratio:9/16;max-width:100%;border-radius:8px;overflow:hidden;background:#fff}
+.lb .big svg{width:100%;height:100%;display:block}
+.lb .side{color:#eef2ec;max-width:340px;font-size:14px}
+.lb .side h3{font-size:30px;color:#fff}
+.lb .side .tc{color:#eef2ec}
+.lb button{all:unset;position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:max(14px,env(safe-area-inset-left,0px));cursor:pointer;color:#fff;font-weight:800;padding:8px 14px;border:1px solid rgba(255,255,255,.4);border-radius:999px}
+.lb button:focus-visible{outline:2px solid #fff}
+@media (max-width:760px){.lb .side{display:none}}
+footer{color:var(--muted);font-size:13px;padding-block:0 40px}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+  <p class="eyebrow">تره‌بار نارنجستان · سری چای · ۵ ریل انیمیشنی</p>
+  <h1>استوری‌بورد سری چای</h1>
+  <p class="lede" id="lede"></p>
+  <div class="legend">
+    <div><svg viewBox="0 0 34 22"><path d="M2,11 H26" stroke="var(--blue)" stroke-width="3" stroke-dasharray="5 4"/><path d="M20,5 L28,11 L20,17" stroke="var(--blue)" stroke-width="3" fill="none"/></svg><span><b>فلش خط‌چین آبی:</b> حرکت اجسام و شخصیت‌ها.</span></div>
+    <div><svg viewBox="0 0 34 22"><path d="M2,11 H26" stroke="var(--blue)" stroke-width="4"/><path d="M20,5 L28,11 L20,17" stroke="var(--blue)" stroke-width="3" fill="none"/></svg><span><b>فلش پررنگ آبی:</b> حرکت دوربین. کادر خط‌چین آبی یعنی قاب پایانی دوربین.</span></div>
+    <div><svg viewBox="0 0 34 22"><rect x="2" y="3" width="30" height="16" fill="var(--safe)" stroke="var(--safe-line)" stroke-width="2" stroke-dasharray="4 3"/></svg><span><b>نوار هاشور:</b> محدوده‌ی تقریبی رابط اینستاگرام (بالا ۲۱۰px، پایین ۳۸۰px، ستون دکمه‌ها ۱۴۰px). متن مهم بیرون از این نوارها میاد.</span></div>
+    <div><svg viewBox="0 0 34 22"><text x="17" y="16" text-anchor="middle" font-family="Lalezar, sans-serif" font-size="15" fill="currentColor">۱-۰۳</text></svg><span><b>شماره‌ی شات:</b> «۱-۰۳» یعنی ریل ۱، شات ۳. تایم‌کد به ثانیه، ۳۰ فریم بر ثانیه.</span></div>
+    <div><svg viewBox="0 0 34 22"><rect x="2" y="6" width="30" height="10" rx="3" fill="#111"/><text x="17" y="14.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-weight="800" font-size="7" fill="#fff">زیرنویس</text></svg><span><b>زیرنویس سوخته:</b> وزیرمتن ۸۰۰، ۵۴px، دورخط ۱۰px، کلمه‌به‌کلمه هم‌زمان با گوینده، روی y≈۱۴۷۰.</span></div>
+    <div><svg viewBox="0 0 34 22"><rect x="1" y="1" width="20" height="20" rx="3" fill="#f6f6f1" stroke="currentColor" stroke-width="1.5"/><path d="M14,8 L28,8 M24,4 L28,8 L24,12" stroke="currentColor" stroke-width="2" fill="none"/></svg><span><b>بزرگ‌نمایی:</b> روی هر کادر بزنید تا تمام‌قد باز بشه. Esc یا دکمه‌ی بستن برای برگشت.</span></div>
+  </div>
+</div></header>
+
+<nav class="tabs" aria-label="ریل‌ها"><div class="wrap" id="tabs">
+  <label for="safe-toggle"><input type="checkbox" id="safe-toggle" checked> نمایش محدوده‌ی امن</label>
+</div></nav>
+
+<main class="wrap" id="reels"></main>
+<footer class="wrap"><p>همه‌ی کادرها با مختصات واقعی ۱۰۸۰×۱۹۲۰ کشیده شدن؛ جای متن‌ها همون جاییه که تو ویدیو میاد. نقشه‌ها و آدم‌ها اسکیس‌ان و برای ترکیب‌بندی‌ان، نه طرح نهایی. سناریوی کامل و پرامپت‌ها: <code>narenjestan-reel/tea/scenarios.md</code></p></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="کادر بزرگ">
+  <button type="button" id="lb-close">بستن ✕</button>
+  <div class="big" id="lb-big"></div>
+  <div class="side" id="lb-side"></div>
+</div>
+
+<script>// "نارنجی" mascot — vector green bitter orange with expressive face. narenjiSVG(expr, opts) -> SVG string
+(function () {
+  const INK = '#1f3410';
+  const E = {
+    neutral:  { brows: [[-4, 0], [4, 0]],   eyes: 'open', look: [0, 2],  mouth: 'smile', arms: 'down' },
+    happy:    { brows: [[-8, -6], [8, -6]], eyes: 'happy', look: [0, 0], mouth: 'grin', arms: 'up' },
+    surprised:{ brows: [[-4, -16], [4, -16]], eyes: 'wide', look: [0, 0], mouth: 'o', arms: 'side' },
+    sad:      { brows: [[14, -4], [-14, -4]], eyes: 'open', look: [0, 8], mouth: 'frown', arms: 'down', tear: true },
+    angry:    { brows: [[-14, 6], [14, 6]], eyes: 'open', look: [0, 0], mouth: 'grit', arms: 'fists' },
+    wink:     { brows: [[-4, -4], [6, -10]], eyes: 'wink', look: [4, 0], mouth: 'smirk', arms: 'thumb' },
+  };
+  function brow(cx, tilt, lift) { // tilt: + raises inner end
+    const y = 186 + lift, dx = 26;
+    return `<path d="M${cx - dx},${y + (cx < 200 ? 0 : -tilt)} Q${cx},${y - 12 - Math.abs(tilt) * .3} ${cx + dx},${y + (cx < 200 ? -tilt : 0)}" stroke="${INK}" stroke-width="10" stroke-linecap="round" fill="none"/>`;
+  }
+  function eye(cx, kind, look, blink) {
+    const cy = 236;
+    if (kind === 'happy' || (kind === 'wink' && cx > 200)) return `<path d="M${cx - 26},${cy + 6} Q${cx},${cy - 22} ${cx + 26},${cy + 6}" stroke="${INK}" stroke-width="9" stroke-linecap="round" fill="none"/>`;
+    const ry = (kind === 'wide' ? 42 : 35) * (1 - blink), rx = kind === 'wide' ? 32 : 29;
+    if (ry < 4) return `<path d="M${cx - 26},${cy} L${cx + 26},${cy}" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`;
+    const pr = kind === 'wide' ? 12 : 16;
+    return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#fff" stroke="${INK}" stroke-width="5"/>
+      <clipPath id="c${cx}"><ellipse cx="${cx}" cy="${cy}" rx="${rx - 2}" ry="${ry - 2}"/></clipPath>
+      <g clip-path="url(#c${cx})"><circle cx="${cx + look[0]}" cy="${cy + look[1] + 4}" r="${pr}" fill="${INK}"/>
+      <circle cx="${cx + look[0] + 6}" cy="${cy + look[1] - 3}" r="${pr * .35}" fill="#fff"/></g>`;
+  }
+  function mouth(kind, talk) {
+    const o = talk || 0;
+    switch (kind) {
+      case 'grin': return `<path d="M158,288 Q200,${336 + o * 10} 242,288 Z" fill="#7a1f12" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M178,${310 + o * 4} Q200,${326 + o * 8} 222,${310 + o * 4} Q200,${318} 178,${310 + o * 4}" fill="#ff7a6b"/>`;
+      case 'o': return `<ellipse cx="200" cy="304" rx="16" ry="${22 + o * 6}" fill="#7a1f12" stroke="${INK}" stroke-width="6"/>`;
+      case 'frown': return `<path d="M170,312 Q200,290 230,312" stroke="${INK}" stroke-width="9" stroke-linecap="round" fill="none"/>`;
+      case 'grit': return `<rect x="168" y="292" width="64" height="24" rx="10" fill="#fff" stroke="${INK}" stroke-width="6"/><path d="M184,292 V316 M200,292 V316 M216,292 V316" stroke="${INK}" stroke-width="4"/>`;
+      case 'smirk': return `<path d="M170,300 Q205,318 236,288" stroke="${INK}" stroke-width="9" stroke-linecap="round" fill="none"/>`;
+      default: return o > .1 ? `<path d="M170,292 Q200,${312 + o * 18} 230,292 Z" fill="#7a1f12" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`
+                               : `<path d="M168,294 Q200,322 232,294" stroke="${INK}" stroke-width="9" stroke-linecap="round" fill="none"/>`;
+    }
+  }
+  function arms(kind) {
+    const a = { down: [[60, 300, 30, 350], [340, 300, 370, 350]], up: [[62, 270, 22, 200], [338, 270, 378, 200]],
+      side: [[60, 280, 10, 280], [340, 280, 390, 280]], fists: [[62, 300, 40, 330], [338, 300, 360, 330]],
+      thumb: [[60, 300, 30, 350], [340, 290, 380, 250]] }[kind];
+    return a.map(([x1, y1, x2, y2]) => `<path d="M${x1},${y1} Q${(x1 + x2) / 2 + (x2 < 200 ? -8 : 8)},${(y1 + y2) / 2 - 10} ${x2},${y2}" stroke="#2f6514" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="${x2}" cy="${y2}" r="14" fill="#a3cd39" stroke="#2f6514" stroke-width="5"/>`).join('') +
+      (kind === 'thumb' ? `<path d="M380,250 v-20" stroke="#2f6514" stroke-width="9" stroke-linecap="round"/>` : '');
+  }
+  window.narenjiSVG = function (expr, o = {}) {
+    const e = E[expr] || E.neutral, blink = o.blink || 0, talk = o.talk || 0, sq = o.squash || 0;
+    let dots = ''; let s = 9;
+    for (let i = 0; i < 70; i++) { s = (s * 9301 + 49297) % 233280; const a = s / 233280 * 6.283; s = (s * 9301 + 49297) % 233280; const r = Math.sqrt(s / 233280) * 128;
+      dots += `<circle cx="${(200 + Math.cos(a) * r).toFixed(1)}" cy="${(255 + Math.sin(a) * r).toFixed(1)}" r="2.2" fill="#2f6514" opacity=".28"/>`; }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440">
+<defs><radialGradient id="body" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#9fd35a"/><stop offset=".55" stop-color="#5c9e2e"/><stop offset="1" stop-color="#2f6514"/></radialGradient>
+<radialGradient id="blushY" cx="78%" cy="62%" r="40%"><stop offset="0" stop-color="#e8d24a" stop-opacity=".55"/><stop offset="1" stop-color="#e8d24a" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="200" cy="410" rx="${110 + sq * 20}" ry="14" fill="#000" opacity=".18"/>
+<g transform="translate(200 400) scale(${1 + sq * .06} ${1 - sq * .06}) translate(-200 -400)">
+${arms(e.arms)}
+<ellipse cx="168" cy="396" rx="22" ry="12" fill="#2f6514"/><ellipse cx="232" cy="396" rx="22" ry="12" fill="#2f6514"/>
+<circle cx="200" cy="255" r="140" fill="url(#body)" stroke="#24510f" stroke-width="6"/>
+<circle cx="200" cy="255" r="137" fill="url(#blushY)"/>${dots}
+<ellipse cx="148" cy="170" rx="40" ry="20" fill="#fff" opacity=".22" transform="rotate(-30 148 170)"/>
+<path d="M200,118 C198,104 200,96 206,88" stroke="#5a3a1a" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M204,96 C170,60 130,70 112,92 C140,108 178,110 204,96 Z" fill="#6ea240" stroke="#2f6514" stroke-width="4"/>
+<path d="M206,94 C232,60 268,64 284,82 C262,100 230,104 206,94 Z" fill="#a3cd39" stroke="#2f6514" stroke-width="4"/>
+<ellipse cx="128" cy="290" rx="20" ry="12" fill="#ff8a6a" opacity=".45"/><ellipse cx="272" cy="290" rx="20" ry="12" fill="#ff8a6a" opacity=".45"/>
+${brow(150, e.brows[0][0], e.brows[0][1])}${brow(250, e.brows[1][0], e.brows[1][1])}
+${eye(150, e.eyes, e.look, blink)}${eye(250, e.eyes, e.look, blink)}
+${e.tear ? '<path d="M128,262 q-10,22 0,30 q10,-8 0,-30 Z" fill="#7cc8ff" stroke="#3b8fd1" stroke-width="3"/>' : ''}
+${mouth(e.mouth, talk)}
+</g></svg>`;
+  };
+})();
+</script>
+<script>// Storyboard drawing kit — every frame is drawn in real reel pixels (1080x1920).
+// Panel art is "pencil on paper": fixed colours, independent of the page theme.
+var uid = 0;
+var INK = '#26221e', BLUE = '#1d64c4';
+
+function T(x, y, size, str, o) {
+  o = o || {};
+  var f = o.f || '#fff', st = o.st === undefined ? '#1d1a16' : o.st;
+  return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" text-anchor="' + (o.a || 'middle') + '" fill="' + f + '"' +
+    (st ? ' stroke="' + st + '" stroke-width="' + (o.sw || Math.round(size * 0.16)) + '" paint-order="stroke" stroke-linejoin="round"' : '') +
+    ' font-family="' + (o.ff || "Lalezar, Vazirmatn, sans-serif") + '"' + (o.w ? ' font-weight="' + o.w + '"' : '') +
+    ' direction="rtl"' + (o.rot ? ' transform="rotate(' + o.rot + ' ' + x + ' ' + y + ')"' : '') + (o.op ? ' opacity="' + o.op + '"' : '') + '>' + str + '</text>';
+}
+function TL(x, y, size, lines, lh, o) { return lines.map(function (l, i) { return T(x, y + i * size * lh, size, l, o); }).join(''); }
+function SUB(s) { return T(540, 1470, 54, s, { ff: 'Vazirmatn, sans-serif', w: 800, sw: 10, st: '#111' }); }
+function CHIP(x, y, s, fill, col) {
+  var w = s.length * 30 + 60;
+  return '<rect x="' + (x - w / 2) + '" y="' + (y - 52) + '" width="' + w + '" height="72" rx="36" fill="' + (fill || 'rgba(0,0,0,.45)') + '"/>' +
+    T(x, y, 46, s, { ff: 'Vazirmatn, sans-serif', w: 800, st: false, f: col || '#fff' });
+}
+function PILL(t, w) {
+  w = w || 400;
+  return '<rect x="' + (540 - w / 2) + '" y="1250" width="' + w + '" height="170" rx="85" fill="#8C1C13" stroke="' + INK + '" stroke-width="7"/>' +
+    T(540, 1370, 112, t, { st: false });
+}
+
+// ---------- camera / motion notation (blue pencil) ----------
+function BL(x, y, s) { return T(x, y, 40, s, { ff: 'Vazirmatn, sans-serif', w: 800, f: BLUE, st: '#fff', sw: 9 }); }
+function arrow(x1, y1, x2, y2, o) {
+  o = o || {};
+  var bx = o.c ? o.c[0] : x1, by = o.c ? o.c[1] : y1;
+  var a = Math.atan2(y2 - by, x2 - bx), L = 38;
+  var p1 = (x2 - L * Math.cos(a - 0.45)) + ',' + (y2 - L * Math.sin(a - 0.45));
+  var p2 = (x2 - L * Math.cos(a + 0.45)) + ',' + (y2 - L * Math.sin(a + 0.45));
+  var d = 'M' + x1 + ',' + y1 + (o.c ? ' Q' + o.c[0] + ',' + o.c[1] + ' ' : ' L') + x2 + ',' + y2;
+  return '<path d="' + d + '" stroke="' + BLUE + '" stroke-width="' + (o.solid ? 9 : 7) + '" fill="none"' + (o.solid ? '' : ' stroke-dasharray="22 14"') + ' stroke-linecap="round"/>' +
+    '<path d="M' + p1 + ' L' + x2 + ',' + y2 + ' L' + p2 + '" stroke="' + BLUE + '" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+    (o.l ? BL(o.lx !== undefined ? o.lx : (x1 + x2) / 2, o.ly !== undefined ? o.ly : (y1 + y2) / 2 - 24, o.l) : '');
+}
+function pushIn(x, y, w, h, l) {
+  return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="none" stroke="' + BLUE + '" stroke-width="7" stroke-dasharray="26 16"/>' +
+    [[30, 30, x, y], [1050, 30, x + w, y], [30, 1890, x, y + h], [1050, 1890, x + w, y + h]].map(function (p) { return arrow(p[0], p[1], p[2], p[3], { solid: true }); }).join('') +
+    (l ? BL(x + w / 2, y - 26, l) : '');
+}
+function pullBack(x, y, w, h, l) {
+  return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="none" stroke="' + BLUE + '" stroke-width="7" stroke-dasharray="26 16"/>' +
+    [[x, y, 30, 30], [x + w, y, 1050, 30], [x, y + h, 30, 1890], [x + w, y + h, 1050, 1890]].map(function (p) { return arrow(p[0], p[1], p[2], p[3], { solid: true }); }).join('') +
+    (l ? BL(x + w / 2, y - 26, l) : '');
+}
+function shake(x, y, r) {
+  var g = '';
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (d) {
+    g += '<path d="M' + (x + d[0] * r) + ',' + (y + d[1] * r * 0.6) + ' l' + (d[0] * 40) + ',' + (d[1] * 20) + ' M' + (x + d[0] * (r + 20)) + ',' + (y + d[1] * (r * 0.6 - 40)) + ' l' + (d[0] * 36) + ',0" stroke="' + INK + '" stroke-width="8" stroke-linecap="round"/>';
+  });
+  return g;
+}
+function speed(x, y, n, len, ang) {
+  var g = '';
+  for (var i = 0; i < n; i++) {
+    var yy = y + i * 34;
+    g += '<path d="M' + x + ',' + yy + ' l' + (len * Math.cos(ang || 0)) + ',' + (len * Math.sin(ang || 0)) + '" stroke="' + INK + '" stroke-width="7" stroke-linecap="round" opacity=".55"/>';
+  }
+  return g;
+}
+
+// ---------- props ----------
+function steam(cx, y, l, op) {
+  return [-1, 0, 1].map(function (i) {
+    return '<path d="M' + (cx + i * 30) + ',' + y + ' c-22,' + (-l * 0.25) + ' 22,' + (-l * 0.45) + ' 0,' + (-l * 0.7) + ' s22,' + (-l * 0.3) + ' 0,' + (-l * 0.45) + '" stroke="' + (op && op.c || '#fff') + '" stroke-width="7" fill="none" stroke-linecap="round" opacity="' + (op && op.o || 0.7) + '"/>';
+  }).join('');
+}
+function estekan(cx, by, h, tea, o) {
+  o = o || {};
+  var w = h * 0.6, rimY = by - h, waistY = by - h * 0.45, rw = w / 2, ww = w * 0.34, bw = w * 0.42;
+  var p = 'M' + (cx - rw) + ',' + rimY + ' C' + (cx - rw) + ',' + (rimY + h * 0.25) + ' ' + (cx - ww) + ',' + (waistY - h * 0.1) + ' ' + (cx - ww) + ',' + waistY +
+    ' C' + (cx - ww) + ',' + (waistY + h * 0.12) + ' ' + (cx - bw) + ',' + (by - h * 0.12) + ' ' + (cx - bw) + ',' + by + ' L' + (cx + bw) + ',' + by +
+    ' C' + (cx + bw) + ',' + (by - h * 0.12) + ' ' + (cx + ww) + ',' + (waistY + h * 0.12) + ' ' + (cx + ww) + ',' + waistY +
+    ' C' + (cx + ww) + ',' + (waistY - h * 0.1) + ' ' + (cx + rw) + ',' + (rimY + h * 0.25) + ' ' + (cx + rw) + ',' + rimY + ' Z';
+  var lvl = o.level === undefined ? 0.85 : o.level, ty = by - h * lvl, id = 'gl' + (uid++);
+  var g = '';
+  if (o.saucer !== false) g += '<ellipse cx="' + cx + '" cy="' + (by + 8) + '" rx="' + (w * 0.98) + '" ry="' + (h * 0.09) + '" fill="' + (o.sc || '#fff') + '" stroke="' + INK + '" stroke-width="6"/>' +
+    '<ellipse cx="' + cx + '" cy="' + (by + 4) + '" rx="' + (w * 0.55) + '" ry="' + (h * 0.045) + '" fill="none" stroke="' + INK + '" stroke-width="3" opacity=".45"/>';
+  g += '<clipPath id="' + id + '"><path d="' + p + '"/></clipPath><g clip-path="url(#' + id + ')">' +
+    '<rect x="' + (cx - rw - 5) + '" y="' + ty + '" width="' + (w + 10) + '" height="' + (h + 10) + '" fill="' + tea + '"/>' +
+    '<ellipse cx="' + cx + '" cy="' + ty + '" rx="' + (rw) + '" ry="' + (h * 0.03) + '" fill="#fff" opacity=".18"/>' + (o.inner || '') + '</g>';
+  g += '<path d="' + p + '" fill="rgba(255,255,255,.16)" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/>';
+  g += '<path d="M' + (cx - rw * 0.72) + ',' + (rimY + h * 0.07) + ' C' + (cx - rw * 0.72) + ',' + (rimY + h * 0.24) + ' ' + (cx - ww * 0.78) + ',' + (waistY - h * 0.1) + ' ' + (cx - ww * 0.72) + ',' + waistY + '" stroke="#fff" stroke-width="8" opacity=".55" fill="none" stroke-linecap="round"/>';
+  if (o.steam) g += steam(cx, rimY - 24, h * 0.55, { o: o.steamOp || 0.7, c: o.steamC });
+  return g;
+}
+function teapot(x, y, s, o) {
+  o = o || {};
+  var r = 60 * s, f = o.fill || '#fff', dc = o.dc || '#2b5fa8';
+  var sp = 'M' + (r * 0.8) + ',' + (r * 0.1) + ' C' + (r * 1.4) + ',' + (r * 0.05) + ' ' + (r * 1.55) + ',' + (-r * 0.6) + ' ' + (r * 2.0) + ',' + (-r * 0.95);
+  return '<g transform="translate(' + x + ' ' + y + ') rotate(' + (o.rot || 0) + ')">' +
+    '<path d="' + sp + '" stroke="' + INK + '" stroke-width="' + Math.max(8, r * 0.34) + '" stroke-linecap="round" fill="none"/>' +
+    '<path d="' + sp + '" stroke="' + f + '" stroke-width="' + Math.max(3, r * 0.2) + '" stroke-linecap="round" fill="none"/>' +
+    '<path d="M' + (-r * 0.85) + ',' + (-r * 0.45) + ' C' + (-r * 1.65) + ',' + (-r * 0.55) + ' ' + (-r * 1.6) + ',' + (r * 0.55) + ' ' + (-r * 0.8) + ',' + (r * 0.4) + '" stroke="' + INK + '" stroke-width="' + Math.max(6, r * 0.16) + '" fill="none" stroke-linecap="round"/>' +
+    '<ellipse cx="0" cy="0" rx="' + r + '" ry="' + (r * 0.82) + '" fill="' + f + '" stroke="' + INK + '" stroke-width="6"/>' +
+    (o.deco !== false ? '<g fill="' + dc + '">' + [-0.5, 0, 0.5].map(function (k) { return '<circle cx="' + (k * r) + '" cy="' + (r * 0.08) + '" r="' + (r * 0.12) + '"/>'; }).join('') + '</g><path d="M' + (-r * 0.9) + ',' + (-r * 0.3) + ' Q0,' + (-r * 0.5) + ' ' + (r * 0.9) + ',' + (-r * 0.3) + '" stroke="' + dc + '" stroke-width="' + (r * 0.07) + '" fill="none"/>' : '') +
+    '<ellipse cx="0" cy="' + (-r * 0.78) + '" rx="' + (r * 0.48) + '" ry="' + (r * 0.16) + '" fill="' + f + '" stroke="' + INK + '" stroke-width="5"/>' +
+    '<circle cx="0" cy="' + (-r * 0.98) + '" r="' + (r * 0.13) + '" fill="' + INK + '"/></g>';
+}
+function card(x, y, w, h, col, code, name, hex, o) {
+  o = o || {};
+  var sh = h * 0.68, m = w * 0.033;
+  return '<g' + (o.tr ? ' transform="' + o.tr + '"' : '') + (o.op ? ' opacity="' + o.op + '"' : '') + '>' +
+    '<rect x="' + (x + 12) + '" y="' + (y + 16) + '" width="' + w + '" height="' + h + '" rx="16" fill="#000" opacity=".14"/>' +
+    '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="16" fill="#fff" stroke="' + INK + '" stroke-width="5"/>' +
+    '<rect x="' + (x + m) + '" y="' + (y + m) + '" width="' + (w - 2 * m) + '" height="' + sh + '" rx="6" fill="' + col + '" stroke="' + INK + '" stroke-width="3"/>' +
+    (o.inner || '') +
+    (code ? '<text x="' + (x + w - w * 0.06) + '" y="' + (y + sh + w * 0.14) + '" font-family="Vazirmatn, sans-serif" font-weight="800" font-size="' + (w * 0.055) + '" fill="#6b6259" text-anchor="start" direction="rtl">' + code + '</text>' : '') +
+    (name ? '<text x="' + (x + w - w * 0.06) + '" y="' + (y + sh + w * 0.29) + '" font-family="Lalezar, Vazirmatn, sans-serif" font-size="' + (w * 0.13) + '" fill="' + INK + '" text-anchor="start" direction="rtl">' + name + '</text>' : '') +
+    (hex ? '<text x="' + (x + w * 0.06) + '" y="' + (y + sh + w * 0.14) + '" font-family="JetBrains Mono, monospace" font-size="' + (w * 0.05) + '" fill="#6b6259" text-anchor="start">' + hex + '</text>' : '') +
+    '</g>';
+}
+function dropper(x, y, r) {
+  return '<g transform="translate(' + x + ' ' + y + ') rotate(' + (r === undefined ? 35 : r) + ')">' +
+    '<path d="M-12,-70 L0,0 L12,-70 Z" fill="#fff" stroke="' + INK + '" stroke-width="5" stroke-linejoin="round"/>' +
+    '<rect x="-17" y="-280" width="34" height="212" rx="12" fill="#fff" stroke="' + INK + '" stroke-width="6"/>' +
+    '<rect x="-8" y="-150" width="16" height="78" fill="#8C1C13" opacity=".8"/>' +
+    '<rect x="-34" y="-370" width="68" height="100" rx="30" fill="#3d3d3d" stroke="' + INK + '" stroke-width="6"/></g>';
+}
+function fish(x, y, s) {
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M38,0 L74,-26 L70,26 Z" fill="#f08a24" stroke="' + INK + '" stroke-width="5"/>' +
+    '<ellipse cx="0" cy="0" rx="44" ry="26" fill="#f08a24" stroke="' + INK + '" stroke-width="5"/><circle cx="-22" cy="-6" r="6" fill="' + INK + '"/>' +
+    '<circle cx="-70" cy="-40" r="10" fill="none" stroke="' + INK + '" stroke-width="4"/><circle cx="-92" cy="-80" r="7" fill="none" stroke="' + INK + '" stroke-width="4"/></g>';
+}
+function plasticCup(cx, by, h, tea) {
+  var tw = h * 0.72, bw = h * 0.5, id = 'pc' + (uid++);
+  var p = 'M' + (cx - tw / 2) + ',' + (by - h) + ' L' + (cx + tw / 2) + ',' + (by - h) + ' L' + (cx + bw / 2) + ',' + by + ' L' + (cx - bw / 2) + ',' + by + ' Z';
+  var g = '<clipPath id="' + id + '"><path d="' + p + '"/></clipPath><g clip-path="url(#' + id + ')"><rect x="' + (cx - tw) + '" y="' + (by - h * 0.7) + '" width="' + (tw * 2) + '" height="' + h + '" fill="' + tea + '"/></g>';
+  g += '<path d="' + p + '" fill="rgba(255,255,255,.35)" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/>';
+  for (var i = 1; i < 6; i++) { var k = i / 6; g += '<path d="M' + (cx - tw / 2 + (tw - bw) / 2 * 0 + tw * k * 0.98 - tw * 0.0) + ',' + (by - h + 10) + ' L' + (cx - bw / 2 + bw * k) + ',' + (by - 10) + '" stroke="' + INK + '" stroke-width="3" opacity=".35"/>'; }
+  g += '<path d="M' + (cx + tw * 0.1) + ',' + (by - h) + ' l-20,60 l30,30 l-18,50" stroke="' + INK + '" stroke-width="4" fill="none"/>';
+  return g;
+}
+function mug(cx, by, h, tea, tag) {
+  var w = h * 0.9, g = '';
+  g += '<path d="M' + (cx + w / 2 - 6) + ',' + (by - h * 0.78) + ' C' + (cx + w * 0.95) + ',' + (by - h * 0.8) + ' ' + (cx + w * 0.95) + ',' + (by - h * 0.22) + ' ' + (cx + w / 2 - 6) + ',' + (by - h * 0.25) + '" stroke="' + INK + '" stroke-width="22" fill="none"/>';
+  g += '<path d="M' + (cx - w / 2) + ',' + (by - h) + ' L' + (cx + w / 2) + ',' + (by - h) + ' L' + (cx + w / 2) + ',' + (by - h * 0.1) + ' Q' + (cx + w / 2) + ',' + by + ' ' + (cx + w / 2 - 30) + ',' + by + ' L' + (cx - w / 2 + 30) + ',' + by + ' Q' + (cx - w / 2) + ',' + by + ' ' + (cx - w / 2) + ',' + (by - h * 0.1) + ' Z" fill="#f4efe6" stroke="' + INK + '" stroke-width="6"/>';
+  g += '<ellipse cx="' + cx + '" cy="' + (by - h) + '" rx="' + (w / 2) + '" ry="' + (h * 0.08) + '" fill="' + tea + '" stroke="' + INK + '" stroke-width="5"/>';
+  g += '<path d="M' + (cx - w * 0.1) + ',' + (by - h) + ' C' + (cx - w * 0.3) + ',' + (by - h * 1.25) + ' ' + (cx - w * 0.55) + ',' + (by - h * 1.05) + ' ' + (cx - w * 0.62) + ',' + (by - h * 0.7) + '" stroke="' + INK + '" stroke-width="4" fill="none"/>';
+  g += '<g transform="rotate(-8 ' + (cx - w * 0.62) + ' ' + (by - h * 0.6) + ')"><rect x="' + (cx - w * 0.62 - 75) + '" y="' + (by - h * 0.7) + '" width="150" height="96" rx="8" fill="#fff" stroke="' + INK + '" stroke-width="5"/>' +
+    T(cx - w * 0.62, by - h * 0.7 + 68, 50, tag, { f: INK, st: false }) + '</g>';
+  return g;
+}
+function sugar(x, y, s, r) { return '<rect x="' + (x - 22 * s) + '" y="' + (y - 22 * s) + '" width="' + (44 * s) + '" height="' + (44 * s) + '" rx="5" fill="#fff" stroke="' + INK + '" stroke-width="5" transform="rotate(' + (r || 0) + ' ' + x + ' ' + y + ')"/>'; }
+function spark(x, y, s, c) { return '<path d="M' + x + ',' + (y - s) + ' Q' + x + ',' + y + ' ' + (x + s) + ',' + y + ' Q' + x + ',' + y + ' ' + x + ',' + (y + s) + ' Q' + x + ',' + y + ' ' + (x - s) + ',' + y + ' Q' + x + ',' + y + ' ' + x + ',' + (y - s) + 'Z" fill="' + (c || '#fff') + '" stroke="' + INK + '" stroke-width="3"/>'; }
+function heart(x, y, s, c) { return '<path transform="translate(' + x + ' ' + y + ') scale(' + s + ')" d="M0,10 C-26,-12 -16,-34 0,-20 C16,-34 26,-12 0,10Z" fill="' + (c || '#e2453a') + '" stroke="' + INK + '" stroke-width="3"/>'; }
+function blossom(x, y, s) {
+  var g = '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">';
+  for (var i = 0; i < 5; i++) g += '<ellipse cx="0" cy="-34" rx="20" ry="34" fill="#fff" stroke="' + INK + '" stroke-width="4" transform="rotate(' + (i * 72) + ')"/>';
+  return g + '<circle r="14" fill="#f2c94c" stroke="' + INK + '" stroke-width="4"/></g>';
+}
+function snow(x, y, s) { return '<g stroke="#fff" stroke-width="' + (6 * s) + '" stroke-linecap="round" transform="translate(' + x + ' ' + y + ')"><path d="M0,' + (-30 * s) + ' V' + (30 * s) + ' M' + (-26 * s) + ',' + (-15 * s) + ' L' + (26 * s) + ',' + (15 * s) + ' M' + (-26 * s) + ',' + (15 * s) + ' L' + (26 * s) + ',' + (-15 * s) + '"/></g>'; }
+function phone(x, y, w, h, rot, o) {
+  o = o || {};
+  var scr = o.scr || '#9fd0ff';
+  return '<g transform="rotate(' + (rot || 0) + ' ' + (x + w / 2) + ' ' + (y + h / 2) + ')">' +
+    (o.glow ? '<ellipse cx="' + (x + w / 2) + '" cy="' + (y + h / 2) + '" rx="' + (w * 1.3) + '" ry="' + (h * 0.85) + '" fill="' + scr + '" opacity=".16"/>' : '') +
+    '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (w * 0.14) + '" fill="#1b1b1b" stroke="' + INK + '" stroke-width="5"/>' +
+    '<rect x="' + (x + w * 0.06) + '" y="' + (y + w * 0.08) + '" width="' + (w * 0.88) + '" height="' + (h - w * 0.16) + '" rx="' + (w * 0.09) + '" fill="' + scr + '"/>' +
+    (o.ui !== false ? '<g fill="#fff" opacity=".85"><circle cx="' + (x + w * 0.8) + '" cy="' + (y + h * 0.55) + '" r="' + (w * 0.05) + '"/><circle cx="' + (x + w * 0.8) + '" cy="' + (y + h * 0.65) + '" r="' + (w * 0.05) + '"/><circle cx="' + (x + w * 0.8) + '" cy="' + (y + h * 0.75) + '" r="' + (w * 0.05) + '"/><rect x="' + (x + w * 0.14) + '" y="' + (y + h * 0.82) + '" width="' + (w * 0.5) + '" height="' + (w * 0.05) + '" rx="3"/><rect x="' + (x + w * 0.14) + '" y="' + (y + h * 0.87) + '" width="' + (w * 0.34) + '" height="' + (w * 0.05) + '" rx="3"/></g>' : '') +
+    (o.inner || '') + '</g>';
+}
+function fa(s) { return String(s).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
+function bubble(x, y, w, h, tx, ty, lines, size) {
+  var ed = ty < y ? y : y + h, inset = ty < y ? 4 : -4;
+  var g = '<path d="M' + (x + w * 0.4) + ',' + (ed + inset) + ' L' + tx + ',' + ty + ' L' + (x + w * 0.58) + ',' + (ed + inset) + '" fill="#fff" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/>';
+  g += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="40" fill="#fff" stroke="' + INK + '" stroke-width="6"/>';
+  g += '<rect x="' + (x + w * 0.38) + '" y="' + (ty < y ? ed - 2 : ed - 12) + '" width="' + (w * 0.22) + '" height="14" fill="#fff"/>';
+  size = size || 54;
+  var top = y + h / 2 - (lines.length - 1) * size * 0.65 + size * 0.35;
+  return g + TL(x + w / 2, top, size, lines, 1.3, { ff: 'Vazirmatn, sans-serif', w: 800, f: INK, st: false });
+}
+function clockA(x, y, r, hh, mm) {
+  var ha = (hh % 12 + mm / 60) * 30 - 90, ma = mm * 6 - 90, rad = Math.PI / 180;
+  var g = '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fff" stroke="' + INK + '" stroke-width="7"/>';
+  for (var i = 0; i < 12; i++) { var a = i * 30 * rad; g += '<path d="M' + (x + Math.cos(a) * r * 0.82) + ',' + (y + Math.sin(a) * r * 0.82) + ' L' + (x + Math.cos(a) * r * 0.92) + ',' + (y + Math.sin(a) * r * 0.92) + '" stroke="' + INK + '" stroke-width="5"/>'; }
+  g += '<path d="M' + x + ',' + y + ' L' + (x + Math.cos(ha * rad) * r * 0.5) + ',' + (y + Math.sin(ha * rad) * r * 0.5) + '" stroke="' + INK + '" stroke-width="10" stroke-linecap="round"/>';
+  g += '<path d="M' + x + ',' + y + ' L' + (x + Math.cos(ma * rad) * r * 0.75) + ',' + (y + Math.sin(ma * rad) * r * 0.75) + '" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/>';
+  return g;
+}
+function clockD(x, y, s, txt, dark) {
+  return '<rect x="' + (x - 130 * s) + '" y="' + (y - 70 * s) + '" width="' + (260 * s) + '" height="' + (140 * s) + '" rx="' + (22 * s) + '" fill="' + (dark ? '#111' : '#2a2a2a') + '" stroke="' + INK + '" stroke-width="6"/>' +
+    '<text x="' + x + '" y="' + (y + 32 * s) + '" font-family="JetBrains Mono, monospace" font-size="' + (86 * s) + '" fill="#ff5a4a" text-anchor="middle">' + txt + '</text>';
+}
+function pin(x, y, s) {
+  s = s || 1;
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M0,0 C-40,-60 -60,-90 -60,-120 A60,60 0 1 1 60,-120 C60,-90 40,-60 0,0Z" fill="#e2453a" stroke="' + INK + '" stroke-width="6"/><circle cx="0" cy="-120" r="22" fill="#fff" stroke="' + INK + '" stroke-width="5"/></g>';
+}
+function bush(x, y, s, c) {
+  c = c || '#4f7d38';
+  var g = '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">';
+  [[-90, 0, 70], [-30, -40, 80], [40, -30, 78], [95, 5, 64], [0, 20, 90]].forEach(function (b) { g += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="' + c + '" stroke="' + INK + '" stroke-width="5"/>'; });
+  return g + '<path d="M-20,90 L-10,160 M20,90 L10,160" stroke="#5a3a1a" stroke-width="14" stroke-linecap="round"/></g>';
+}
+function hills(base, pal, o) {
+  o = o || {};
+  pal = pal || ['#a7c48f', '#83ad66', '#5e8f46'];
+  var dk = o.dk || '#3f6b2c', g = '';
+  [[base - 280, pal[0]], [base - 140, pal[1]], [base, pal[2]]].forEach(function (L) {
+    var y = L[0];
+    g += '<path d="M0,' + y + ' C180,' + (y - 110) + ' 360,' + (y - 40) + ' 560,' + (y - 120) + ' C760,' + (y - 200) + ' 900,' + (y - 60) + ' 1080,' + (y - 130) + ' L1080,1920 L0,1920Z" fill="' + L[1] + '" stroke="' + INK + '" stroke-width="5"/>';
+    for (var k = 1; k < 7; k++) {
+      var yy = y + k * 62;
+      g += '<path d="M-20,' + yy + ' C180,' + (yy - 100 + k * 8) + ' 360,' + (yy - 30) + ' 560,' + (yy - 110 + k * 6) + ' C760,' + (yy - 190 + k * 10) + ' 900,' + (yy - 50) + ' 1100,' + (yy - 120) + '" stroke="' + dk + '" stroke-width="24" stroke-dasharray="48 16" stroke-linecap="round" fill="none" opacity=".85"/>';
+    }
+  });
+  return g;
+}
+function mist(y, op) {
+  return '<g fill="#fff" opacity="' + (op || 0.55) + '"><rect x="-40" y="' + y + '" width="700" height="60" rx="30"/><rect x="420" y="' + (y + 90) + '" width="760" height="54" rx="27"/><rect x="80" y="' + (y + 190) + '" width="560" height="44" rx="22"/></g>';
+}
+function hand(x, y, s, rot, o) {
+  o = o || {};
+  return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + s + ')">' +
+    '<path d="M-82,-600 L82,-600 L74,-170 L-74,-170Z" fill="' + (o.sleeve || '#b23a2a') + '" stroke="' + INK + '" stroke-width="6"/>' +
+    (o.stripes ? '<path d="M-80,-520 H80 M-79,-430 H79 M-77,-330 H77 M-75,-240 H75" stroke="#2f6b3a" stroke-width="20"/>' : '') +
+    '<path d="M-66,-175 C-92,-110 -86,-40 -52,0 C-36,18 -14,44 -6,70 C0,90 28,88 24,64 L16,20 C30,32 44,44 56,52 C76,62 92,42 76,28 C60,10 46,-6 40,-30 C62,-60 74,-120 66,-175Z" fill="' + (o.skin || '#efc8a2') + '" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/></g>';
+}
+function face(x, y, r, e, m) {
+  var ex = r * 0.36, ey = y - r * 0.08, k = Math.max(4, r * 0.075), g = '';
+  function L(d) { return '<path d="' + d + '" stroke="' + INK + '" stroke-width="' + k + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  [x - ex, x + ex].forEach(function (cx, i) {
+    if (e === 'dot' || e === 'sad' || e === 'angry') g += '<circle cx="' + cx + '" cy="' + ey + '" r="' + (r * 0.09) + '" fill="' + INK + '"/>';
+    if (e === 'closed') g += L('M' + (cx - r * 0.15) + ',' + ey + ' q' + (r * 0.15) + ',' + (r * 0.13) + ' ' + (r * 0.3) + ',0');
+    if (e === 'happy') g += L('M' + (cx - r * 0.15) + ',' + (ey + r * 0.05) + ' q' + (r * 0.15) + ',' + (-r * 0.18) + ' ' + (r * 0.3) + ',0');
+    if (e === 'half') g += L('M' + (cx - r * 0.16) + ',' + ey + ' h' + (r * 0.32)) + '<circle cx="' + cx + '" cy="' + (ey + r * 0.07) + '" r="' + (r * 0.06) + '" fill="' + INK + '"/>';
+    if (e === 'wide') g += '<circle cx="' + cx + '" cy="' + ey + '" r="' + (r * 0.18) + '" fill="#fff" stroke="' + INK + '" stroke-width="' + (k * 0.7) + '"/><circle cx="' + cx + '" cy="' + ey + '" r="' + (r * 0.07) + '" fill="' + INK + '"/>';
+    if (e === 'sad') g += i === 0 ? L('M' + (cx - r * 0.15) + ',' + (ey - r * 0.2) + ' l' + (r * 0.3) + ',' + (-r * 0.08)) : L('M' + (cx - r * 0.15) + ',' + (ey - r * 0.28) + ' l' + (r * 0.3) + ',' + (r * 0.08));
+    if (e === 'angry') g += i === 0 ? L('M' + (cx - r * 0.15) + ',' + (ey - r * 0.3) + ' l' + (r * 0.3) + ',' + (r * 0.1)) : L('M' + (cx - r * 0.15) + ',' + (ey - r * 0.2) + ' l' + (r * 0.3) + ',' + (-r * 0.1));
+  });
+  var my = y + r * 0.42;
+  if (m === 'smile') g += L('M' + (x - r * 0.26) + ',' + (my - r * 0.05) + ' q' + (r * 0.26) + ',' + (r * 0.22) + ' ' + (r * 0.52) + ',0');
+  if (m === 'flat') g += L('M' + (x - r * 0.2) + ',' + my + ' h' + (r * 0.4));
+  if (m === 'frown') g += L('M' + (x - r * 0.24) + ',' + (my + r * 0.06) + ' q' + (r * 0.24) + ',' + (-r * 0.2) + ' ' + (r * 0.48) + ',0');
+  if (m === 'open') g += '<ellipse cx="' + x + '" cy="' + my + '" rx="' + (r * 0.16) + '" ry="' + (r * 0.13) + '" fill="#7a1f12" stroke="' + INK + '" stroke-width="' + (k * 0.7) + '"/>';
+  if (m === 'grin') g += '<path d="M' + (x - r * 0.3) + ',' + (my - r * 0.06) + ' q' + (r * 0.3) + ',' + (r * 0.36) + ' ' + (r * 0.6) + ',0 Z" fill="#7a1f12" stroke="' + INK + '" stroke-width="' + (k * 0.7) + '"/>';
+  if (m === 'wince') g += L('M' + (x - r * 0.25) + ',' + my + ' l' + (r * 0.12) + ',' + (-r * 0.06) + ' l' + (r * 0.13) + ',' + (r * 0.06) + ' l' + (r * 0.13) + ',' + (-r * 0.06) + ' l' + (r * 0.12) + ',' + (r * 0.06));
+  return g;
+}
+function person(x, y, s, o) {
+  o = o || {};
+  var r = 44 * s, sil = o.sil, c = sil || o.col || '#cdbfa8', sk = sil || o.skin || '#f0cfae', bl = y + r * (o.h || 4.2), g = '';
+  g += '<path d="M' + (x - r * 1.85) + ',' + bl + ' C' + (x - r * 1.9) + ',' + (y + r * 1.7) + ' ' + (x - r * 1.2) + ',' + (y + r * 1.12) + ' ' + x + ',' + (y + r * 1.12) + ' C' + (x + r * 1.2) + ',' + (y + r * 1.12) + ' ' + (x + r * 1.9) + ',' + (y + r * 1.7) + ' ' + (x + r * 1.85) + ',' + bl + ' Z" fill="' + c + '" stroke="' + INK + '" stroke-width="5"/>';
+  if (o.scarf) g += '<path d="M' + (x - r * 1.2) + ',' + (y + r * 0.2) + ' C' + (x - r * 1.45) + ',' + (y - r * 1.55) + ' ' + (x + r * 1.45) + ',' + (y - r * 1.55) + ' ' + (x + r * 1.2) + ',' + (y + r * 0.2) + ' L' + (x + r * 1.0) + ',' + (y + r * 1.6) + ' L' + (x - r * 1.0) + ',' + (y + r * 1.6) + ' Z" fill="' + o.scarf + '" stroke="' + INK + '" stroke-width="5"/>';
+  g += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + sk + '" stroke="' + INK + '" stroke-width="5"/>';
+  if (o.hair) g += '<path d="M' + (x - r * 0.98) + ',' + (y - r * 0.12) + ' C' + (x - r * 0.95) + ',' + (y - r * 1.25) + ' ' + (x + r * 0.95) + ',' + (y - r * 1.25) + ' ' + (x + r * 0.98) + ',' + (y - r * 0.12) + ' C' + (x + r * 0.5) + ',' + (y - r * 0.55) + ' ' + (x - r * 0.5) + ',' + (y - r * 0.55) + ' ' + (x - r * 0.98) + ',' + (y - r * 0.12) + 'Z" fill="' + o.hair + '" stroke="' + INK + '" stroke-width="4"/>';
+  if (o.scarf) g += '<path d="M' + (x - r * 1.08) + ',' + (y + r * 0.15) + ' C' + (x - r * 1.15) + ',' + (y - r * 1.45) + ' ' + (x + r * 1.15) + ',' + (y - r * 1.45) + ' ' + (x + r * 1.08) + ',' + (y + r * 0.15) + ' C' + (x + r * 0.9) + ',' + (y - r * 0.75) + ' ' + (x - r * 0.9) + ',' + (y - r * 0.75) + ' ' + (x - r * 1.08) + ',' + (y + r * 0.15) + 'Z" fill="' + o.scarf + '" stroke="' + INK + '" stroke-width="5"/>';
+  if (!sil) g += face(x, y, r, o.e || 'dot', o.m || 'smile');
+  if (o.nose) g += '<circle cx="' + x + '" cy="' + (y + r * 0.14) + '" r="' + (r * 0.17) + '" fill="#e2453a"/>';
+  if (o.mustache) g += '<path d="M' + x + ',' + (y + r * 0.26) + ' c' + (-r * 0.25) + ',' + (-r * 0.12) + ' ' + (-r * 0.6) + ',' + (-r * 0.05) + ' ' + (-r * 0.74) + ',' + (r * 0.24) + ' c' + (r * 0.25) + ',' + (-r * 0.04) + ' ' + (r * 0.5) + ',' + (r * 0.04) + ' ' + (r * 0.74) + ',' + (-r * 0.04) + ' c' + (r * 0.24) + ',' + (r * 0.08) + ' ' + (r * 0.49) + ',' + (r * 0) + ' ' + (r * 0.74) + ',' + (r * 0.04) + ' c' + (-r * 0.14) + ',' + (-r * 0.29) + ' ' + (-r * 0.49) + ',' + (-r * 0.36) + ' ' + (-r * 0.74) + ',' + (-r * 0.24) + 'Z" fill="' + (o.mc || INK) + '"/>';
+  if (o.hat === 'qajar') g += '<path d="M' + (x - r * 0.8) + ',' + (y - r * 0.6) + ' L' + (x - r * 0.62) + ',' + (y - r * 2.35) + ' Q' + x + ',' + (y - r * 2.5) + ' ' + (x + r * 0.62) + ',' + (y - r * 2.35) + ' L' + (x + r * 0.8) + ',' + (y - r * 0.6) + ' Q' + x + ',' + (y - r * 0.82) + ' ' + (x - r * 0.8) + ',' + (y - r * 0.6) + 'Z" fill="#1f1b18" stroke="' + INK + '" stroke-width="5"/>';
+  if (o.hat === 'beret') g += '<ellipse cx="' + (x + r * 0.15) + '" cy="' + (y - r * 0.78) + '" rx="' + (r * 1.15) + '" ry="' + (r * 0.42) + '" fill="#2f3a66" stroke="' + INK + '" stroke-width="5" transform="rotate(-10 ' + x + ' ' + y + ')"/><circle cx="' + (x + r * 0.1) + '" cy="' + (y - r * 1.22) + '" r="' + (r * 0.12) + '" fill="#2f3a66" stroke="' + INK + '" stroke-width="4"/>';
+  if (o.hat === 'helmet') g += '<path d="M' + (x - r * 1.3) + ',' + (y - r * 0.3) + ' C' + (x - r * 1.15) + ',' + (y - r * 1.75) + ' ' + (x + r * 1.15) + ',' + (y - r * 1.75) + ' ' + (x + r * 1.3) + ',' + (y - r * 0.3) + ' Z" fill="' + (o.hc || '#3a2e26') + '" stroke="' + INK + '" stroke-width="5"/>';
+  if (o.hat === 'fancy') g += '<ellipse cx="' + (x - r * 0.2) + '" cy="' + (y - r * 0.95) + '" rx="' + (r * 0.9) + '" ry="' + (r * 0.22) + '" fill="#e86aa6" stroke="' + INK + '" stroke-width="5"/><path d="M' + (x - r * 0.4) + ',' + (y - r * 1.1) + ' q' + (r * 0.4) + ',' + (-r * 0.9) + ' ' + (r * 0.9) + ',' + (-r * 0.6) + '" stroke="' + INK + '" stroke-width="6" fill="none"/>';
+  if (o.band) g += '<rect x="' + (x - r * 1.0) + '" y="' + (y - r * 0.64) + '" width="' + (r * 2) + '" height="' + (r * 0.3) + '" rx="' + (r * 0.1) + '" fill="#fff" stroke="' + INK + '" stroke-width="4"/><path d="M' + (x + r * 0.95) + ',' + (y - r * 0.52) + ' l' + (r * 0.5) + ',' + (-r * 0.32) + ' l' + (-r * 0.04) + ',' + (r * 0.6) + 'Z" fill="#fff" stroke="' + INK + '" stroke-width="4"/>';
+  if (o.glow) g += '<path d="M' + (x - r * 0.5) + ',' + (y + r * 1.45) + ' L' + (x - r * 1.0) + ',' + (y + r * 0.1) + ' L' + (x + r * 1.0) + ',' + (y + r * 0.1) + ' L' + (x + r * 0.5) + ',' + (y + r * 1.45) + 'Z" fill="#9fd0ff" opacity=".28"/><rect x="' + (x - r * 0.5) + '" y="' + (y + r * 1.4) + '" width="' + (r * 1.0) + '" height="' + (r * 1.5) + '" rx="' + (r * 0.15) + '" fill="#9fd0ff" stroke="' + INK + '" stroke-width="4"/>';
+  return g;
+}
+function bargi(cx, cy, s, o) {
+  o = o || {};
+  var c = o.col || '#7dbb4a', d = o.dk || '#3f6b25', e = o.e || 'open', m = o.m || 'smile', a = o.arm || 0;
+  var g = '<g transform="translate(' + cx + ' ' + cy + ') rotate(' + (o.rot || 0) + ') scale(' + s + ')">';
+  if (o.stem !== false) g += '<path d="M0,110 C2,140 -4,170 0,200" stroke="' + d + '" stroke-width="10" fill="none" stroke-linecap="round"/>';
+  [-1, 1].forEach(function (sd) {
+    g += '<g transform="rotate(' + (-sd * a) + ' ' + (sd * 40) + ' 30)"><path d="M' + (sd * 40) + ',30 C' + (sd * 110) + ',20 ' + (sd * 160) + ',-20 ' + (sd * 190) + ',-70 C' + (sd * 120) + ',-80 ' + (sd * 60) + ',-40 ' + (sd * 40) + ',10 Z" fill="' + c + '" stroke="' + INK + '" stroke-width="6"/><path d="M' + (sd * 44) + ',22 C' + (sd * 100) + ',0 ' + (sd * 150) + ',-40 ' + (sd * 180) + ',-66" stroke="' + d + '" stroke-width="3" fill="none" opacity=".6"/></g>';
+  });
+  g += '<path d="M0,-160 C65,-125 82,-20 64,62 C48,124 -48,124 -64,62 C-82,-20 -65,-125 0,-160Z" fill="' + c + '" stroke="' + INK + '" stroke-width="7"/>';
+  g += '<path d="M-30,-120 C-50,-80 -54,-30 -50,10" stroke="#fff" stroke-width="10" opacity=".35" fill="none" stroke-linecap="round"/>';
+  var ey = -34;
+  [-1, 1].forEach(function (sd) {
+    var x = sd * 26;
+    if (e === 'open' || e === 'wide' || e === 'star' || e === 'up') {
+      g += '<ellipse cx="' + x + '" cy="' + ey + '" rx="19" ry="' + (e === 'wide' ? 30 : 24) + '" fill="#fff" stroke="' + INK + '" stroke-width="4"/>';
+      if (e === 'star') g += '<path d="M' + x + ',' + (ey - 16) + ' L' + (x + 5) + ',' + (ey - 5) + ' L' + (x + 16) + ',' + ey + ' L' + (x + 5) + ',' + (ey + 5) + ' L' + x + ',' + (ey + 16) + ' L' + (x - 5) + ',' + (ey + 5) + ' L' + (x - 16) + ',' + ey + ' L' + (x - 5) + ',' + (ey - 5) + 'Z" fill="#f6b40e" stroke="' + INK + '" stroke-width="2"/>';
+      else g += '<circle cx="' + (x + (o.look || 0)) + '" cy="' + (ey + (e === 'up' ? -8 : 4)) + '" r="10" fill="' + INK + '"/><circle cx="' + (x + 4 + (o.look || 0)) + '" cy="' + (ey + (e === 'up' ? -12 : 0)) + '" r="3.5" fill="#fff"/>';
+    }
+    if (e === 'closed') g += '<path d="M' + (x - 15) + ',' + ey + ' q15,12 30,0" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    if (e === 'happy') g += '<path d="M' + (x - 15) + ',' + (ey + 4) + ' q15,-16 30,0" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    if (e === 'sad') g += '<ellipse cx="' + x + '" cy="' + ey + '" rx="17" ry="20" fill="#fff" stroke="' + INK + '" stroke-width="4"/><circle cx="' + x + '" cy="' + (ey + 7) + '" r="9" fill="' + INK + '"/><path d="M' + (x - 16) + ',' + (ey - 30 + (sd < 0 ? 8 : 0)) + ' L' + (x + 16) + ',' + (ey - 30 + (sd < 0 ? 0 : 8)) + '" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>';
+    if (e === 'frozen') g += '<path d="M' + (x - 12) + ',' + (ey - 12) + ' l24,24 M' + (x + 12) + ',' + (ey - 12) + ' l-24,24" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>';
+  });
+  if (e === 'cool') g += '<path d="M-52,' + (ey - 16) + ' H52 V' + (ey + 4) + ' Q52,' + (ey + 22) + ' 34,' + (ey + 22) + ' H12 Q4,' + (ey + 22) + ' 4,' + (ey + 4) + ' H-4 Q-4,' + (ey + 22) + ' -12,' + (ey + 22) + ' H-34 Q-52,' + (ey + 22) + ' -52,' + (ey + 4) + 'Z" fill="#1b1b1b"/><path d="M-40,' + (ey - 8) + ' l14,0" stroke="#fff" stroke-width="4" opacity=".6"/>';
+  var my = 18;
+  if (m === 'smile') g += '<path d="M-18,' + my + ' q18,16 36,0" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  if (m === 'grin') g += '<path d="M-24,' + (my - 2) + ' q24,32 48,0Z" fill="#7a1f12" stroke="' + INK + '" stroke-width="4"/>';
+  if (m === 'yawn' || m === 'o') g += '<ellipse cx="0" cy="' + (my + 8) + '" rx="' + (m === 'yawn' ? 16 : 10) + '" ry="' + (m === 'yawn' ? 22 : 12) + '" fill="#7a1f12" stroke="' + INK + '" stroke-width="4"/>';
+  if (m === 'frown') g += '<path d="M-16,' + (my + 12) + ' q16,-14 32,0" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  if (m === 'wobble') g += '<path d="M-20,' + (my + 6) + ' l10,-7 l10,7 l10,-7 l10,7" stroke="' + INK + '" stroke-width="4" fill="none"/>';
+  g += '<ellipse cx="-44" cy="2" rx="12" ry="7" fill="#ff8a6a" opacity=".5"/><ellipse cx="44" cy="2" rx="12" ry="7" fill="#ff8a6a" opacity=".5"/>';
+  if (o.towel) g += '<path d="M-60,-128 Q0,-210 60,-128 Q0,-150 -60,-128Z" fill="#fff" stroke="' + INK + '" stroke-width="5"/>';
+  return g + '</g>';
+}
+function samovar(cx, cy, s, o) {
+  o = o || {};
+  var w = 300 * s, h = 380 * s, id = 'sv' + (uid++), m = o.metal || '#c9a25a', md = o.dark || '#6b4f1e';
+  var top = cy - h * 0.45, bot = cy + h * 0.5;
+  var body = 'M' + (cx - w * 0.5) + ',' + top + ' C' + (cx - w * 0.74) + ',' + (cy - h * 0.1) + ' ' + (cx - w * 0.68) + ',' + (cy + h * 0.42) + ' ' + (cx - w * 0.36) + ',' + bot + ' L' + (cx + w * 0.36) + ',' + bot + ' C' + (cx + w * 0.68) + ',' + (cy + h * 0.42) + ' ' + (cx + w * 0.74) + ',' + (cy - h * 0.1) + ' ' + (cx + w * 0.5) + ',' + top + ' Z';
+  var g = '';
+  [-1, 1].forEach(function (sd) {
+    g += '<path d="M' + (cx + sd * w * 0.56) + ',' + (top + h * 0.06) + ' C' + (cx + sd * w * 0.9) + ',' + (top) + ' ' + (cx + sd * w * 0.9) + ',' + (top + h * 0.3) + ' ' + (cx + sd * w * 0.64) + ',' + (top + h * 0.3) + '" stroke="' + INK + '" stroke-width="' + (10 * s) + '" fill="none" stroke-linecap="round"/>';
+  });
+  g += '<path d="M' + (cx - w * 0.3) + ',' + bot + ' L' + (cx - w * 0.16) + ',' + (bot + h * 0.12) + ' L' + (cx - w * 0.34) + ',' + (bot + h * 0.24) + ' L' + (cx + w * 0.34) + ',' + (bot + h * 0.24) + ' L' + (cx + w * 0.16) + ',' + (bot + h * 0.12) + ' L' + (cx + w * 0.3) + ',' + bot + ' Z" fill="' + m + '" stroke="' + INK + '" stroke-width="5"/>';
+  g += '<rect x="' + (cx - w * 0.26) + '" y="' + (top - h * 0.1) + '" width="' + (w * 0.52) + '" height="' + (h * 0.11) + '" fill="' + m + '" stroke="' + INK + '" stroke-width="5"/>';
+  g += '<path d="' + body + '" fill="' + m + '" stroke="' + INK + '" stroke-width="6"/>';
+  if (o.refl) {
+    g += '<defs><radialGradient id="vg' + id + '" cx="50%" cy="46%" r="58%"><stop offset=".5" stop-color="' + md + '" stop-opacity="0"/><stop offset="1" stop-color="' + md + '" stop-opacity=".9"/></radialGradient></defs>' +
+      '<clipPath id="' + id + '"><path d="' + body + '"/></clipPath><g clip-path="url(#' + id + ')"><rect x="' + (cx - w) + '" y="' + top + '" width="' + (w * 2) + '" height="' + h + '" fill="' + (o.reflBg || '#3a2c20') + '"/>' + o.refl +
+      (o.tint ? '<rect x="' + (cx - w) + '" y="' + top + '" width="' + (w * 2) + '" height="' + h + '" fill="' + o.tint + '" opacity="' + (o.tintOp || 0.35) + '"/>' : '') +
+      '<rect x="' + (cx - w) + '" y="' + top + '" width="' + (w * 2) + '" height="' + h + '" fill="url(#vg' + id + ')"/></g>';
+  }
+  g += '<path d="M' + (cx - w * 0.44) + ',' + (top + h * 0.12) + ' C' + (cx - w * 0.6) + ',' + cy + ' ' + (cx - w * 0.52) + ',' + (cy + h * 0.3) + ' ' + (cx - w * 0.3) + ',' + (bot - h * 0.06) + '" stroke="#fff" stroke-width="' + (14 * s) + '" opacity=".3" fill="none" stroke-linecap="round"/>';
+  g += '<path d="M' + (cx + w * 0.62) + ',' + (cy + h * 0.22) + ' h' + (w * 0.22) + ' v' + (h * 0.09) + '" stroke="' + INK + '" stroke-width="' + (13 * s) + '" fill="none" stroke-linecap="round"/><path d="M' + (cx + w * 0.62) + ',' + (cy + h * 0.22) + ' h' + (w * 0.22) + ' v' + (h * 0.09) + '" stroke="' + m + '" stroke-width="' + (7 * s) + '" fill="none" stroke-linecap="round"/><circle cx="' + (cx + w * 0.76) + '" cy="' + (cy + h * 0.16) + '" r="' + (w * 0.045) + '" fill="' + m + '" stroke="' + INK + '" stroke-width="4"/>';
+  if (o.pour) g += '<path d="M' + (cx + w * 0.84) + ',' + (cy + h * 0.32) + ' L' + (cx + w * 0.84) + ',' + (cy + h * 0.5) + '" stroke="#b5482a" stroke-width="' + (6 * s) + '" stroke-linecap="round"/>';
+  g += teapot(cx, top - h * 0.27, s * 0.95, { fill: o.pot || '#f4efe6', dc: o.potDeco || '#2b5fa8' });
+  if (o.steam) g += steam(cx, top - h * 0.48, h * 0.42, { o: o.steamOp || 0.55, c: '#fff' });
+  return g;
+}
+function mapBase(o) {
+  o = o || {};
+  var sea = '#c6d2ca', land = '#e6d7b3', iran = o.iran || '#efd9a6', g = '';
+  g += '<rect width="1080" height="1920" fill="' + land + '"/>';
+  g += '<path d="M135,710 L189,731 L225,773 L300,812 L369,800 L405,839 L525,854 L600,851 L675,848 L690,866 L750,935 L858,980 L864,1040 L894,1145 L930,1250 L969,1313 L1005,1370 L1040,1352 L1080,1330 L1080,1920 L0,1920 L0,1229 L240,1130 L390,1046 L465,935 L360,830 L300,850 L228,862 L216,825 L180,835 L150,760 L120,725 Z" fill="' + sea + '" stroke="' + INK + '" stroke-width="5" stroke-linejoin="round"/>';
+  g += '<path d="M0,430 L120,455 L147,470 L150,490 L195,500 L240,505 L300,505 L360,470 L495,500 L510,560 L510,680 L570,725 L525,830 L525,854 L405,839 L369,800 L300,812 L225,773 L189,731 L135,710 L111,680 L60,620 L45,575 L0,500 Z" fill="' + iran + '" stroke="' + INK + '" stroke-width="4" stroke-dasharray="14 8"/>';
+  g += '<path d="M80,240 L240,230 L275,330 L260,410 L300,440 L300,505 L240,505 L195,500 L150,490 L147,455 L175,398 L140,330 L90,300 Z" fill="' + sea + '" stroke="' + INK + '" stroke-width="5" stroke-linejoin="round"/>';
+  for (var y = 1440; y < 1900; y += 56) g += '<path d="M' + (y % 112 ? 40 : 0) + ',' + y + ' h70 m90,0 h70 m90,0 h70 m90,0 h70 m90,0 h70 m90,0 h70" stroke="' + INK + '" stroke-width="3" opacity=".22"/>';
+  if (o.labels !== false) {
+    var A = 'Amiri, Vazirmatn, serif';
+    g += T(300, 650, 64, 'ایران', { ff: A, w: 700, f: '#4a3420', st: false }) + T(850, 780, 64, 'هند', { ff: A, w: 700, f: '#4a3420', st: false }) +
+      T(205, 380, 30, 'دریای خزر', { ff: A, w: 700, f: '#4a3420', st: false }) + T(270, 790, 26, 'خلیج فارس', { ff: A, w: 700, f: '#4a3420', st: false, rot: 26 }) +
+      T(640, 1130, 40, 'دریای عرب', { ff: A, w: 700, f: '#4a3420', st: false });
+  }
+  return g;
+}
+function crate(x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')"><rect x="-34" y="-28" width="68" height="56" fill="#b98a4e" stroke="' + INK + '" stroke-width="5"/><path d="M-34,-28 L34,28 M34,-28 L-34,28" stroke="' + INK + '" stroke-width="4"/></g>'; }
+function lock(x, y, s) {
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-90,0 V-80 A90,90 0 0 1 90,-80 V0" stroke="' + INK + '" stroke-width="44" fill="none"/><path d="M-90,0 V-80 A90,90 0 0 1 90,-80 V0" stroke="#9a9a9a" stroke-width="28" fill="none"/>' +
+    '<rect x="-150" y="-10" width="300" height="250" rx="26" fill="#c79a3a" stroke="' + INK + '" stroke-width="8"/><circle cx="0" cy="90" r="28" fill="' + INK + '"/><path d="M-12,100 L12,100 L18,170 L-18,170Z" fill="' + INK + '"/></g>';
+}
+function suitcase(x, y, w, h, open) {
+  var g = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="18" fill="#8a5a36" stroke="' + INK + '" stroke-width="6"/>';
+  if (open) {
+    g += '<path d="M' + x + ',' + y + ' L' + (x + w * 0.08) + ',' + (y - h * 0.8) + ' L' + (x + w * 0.92) + ',' + (y - h * 0.8) + ' L' + (x + w) + ',' + y + '" fill="#a36d42" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/>';
+    for (var i = 0; i < 6; i++) {
+      var px = x + w * (0.12 + i * 0.15), py = y + 10;
+      g += '<path d="M' + px + ',' + py + ' L' + px + ',' + (py - 90) + '" stroke="#5a3a1a" stroke-width="7"/><ellipse cx="' + (px - 22) + '" cy="' + (py - 80) + '" rx="26" ry="12" fill="#5e8f46" stroke="' + INK + '" stroke-width="4" transform="rotate(-30 ' + (px - 22) + ' ' + (py - 80) + ')"/><ellipse cx="' + (px + 22) + '" cy="' + (py - 60) + '" rx="26" ry="12" fill="#7dbb4a" stroke="' + INK + '" stroke-width="4" transform="rotate(30 ' + (px + 22) + ' ' + (py - 60) + ')"/>';
+    }
+  }
+  g += '<rect x="' + (x + w / 2 - 50) + '" y="' + (y + h * 0.42) + '" width="100" height="26" rx="8" fill="#d9b45e" stroke="' + INK + '" stroke-width="4"/>';
+  return g;
+}
+function ship(x, y, s) {
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-110,0 L110,0 L80,50 L-80,50Z" fill="#6b4a2e" stroke="' + INK + '" stroke-width="6"/><rect x="-20" y="-110" width="40" height="110" fill="#3b3b3b" stroke="' + INK + '" stroke-width="5"/><path d="M10,-130 c20,-30 60,-30 80,-60" stroke="#777" stroke-width="16" fill="none" stroke-linecap="round" opacity=".6"/></g>';
+}
+function building(x, y, w, h) {
+  var g = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#e9e1cf" stroke="' + INK + '" stroke-width="6"/>';
+  g += '<path d="M' + (x - 30) + ',' + y + ' L' + (x + w / 2) + ',' + (y - h * 0.45) + ' L' + (x + w + 30) + ',' + y + ' Z" fill="#8a3b2a" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/>';
+  g += '<path d="M' + (x + w / 2 - 60) + ',' + (y + h) + ' V' + (y + h * 0.45) + ' A60,60 0 0 1 ' + (x + w / 2 + 60) + ',' + (y + h * 0.45) + ' V' + (y + h) + '" fill="#5a3a1a" stroke="' + INK + '" stroke-width="5"/>';
+  [x + w * 0.16, x + w * 0.74].forEach(function (wx) { g += '<rect x="' + wx + '" y="' + (y + h * 0.3) + '" width="' + (w * 0.12) + '" height="' + (h * 0.3) + '" fill="#5a3a1a" stroke="' + INK + '" stroke-width="4"/>'; });
+  return g;
+}
+function truck(x, y, s) {
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><rect x="-200" y="-150" width="280" height="150" fill="#e9e1cf" stroke="' + INK + '" stroke-width="6"/>' + T(-60, -60, 40, 'چای', { f: INK, st: false }) +
+    '<path d="M80,-110 H160 L200,-50 V0 H80Z" fill="#d8573a" stroke="' + INK + '" stroke-width="6"/><rect x="110" y="-96" width="50" height="40" fill="#bfe0f5" stroke="' + INK + '" stroke-width="4"/>' +
+    [-130, 20, 150].map(function (wx) { return '<circle cx="' + wx + '" cy="10" r="34" fill="#333" stroke="' + INK + '" stroke-width="5"/><circle cx="' + wx + '" cy="10" r="10" fill="#bbb"/>'; }).join('') + '</g>';
+}
+function teaBox(x, y, w, h, label) {
+  return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" fill="#3f6b35" stroke="' + INK + '" stroke-width="6"/><rect x="' + (x + w * 0.1) + '" y="' + (y + h * 0.3) + '" width="' + (w * 0.8) + '" height="' + (h * 0.4) + '" fill="#efe3c2" stroke="' + INK + '" stroke-width="4"/>' +
+    T(x + w / 2, y + h * 0.56, Math.min(w * 0.12, 60), label, { f: INK, st: false });
+}
+function sofa(x, y, w, h, c) {
+  return '<rect x="' + x + '" y="' + (y - h * 0.5) + '" width="' + w + '" height="' + (h * 0.7) + '" rx="40" fill="' + c + '" stroke="' + INK + '" stroke-width="6"/><rect x="' + (x - 30) + '" y="' + (y) + '" width="' + (w + 60) + '" height="' + (h * 0.55) + '" rx="34" fill="' + c + '" stroke="' + INK + '" stroke-width="6"/>';
+}
+function pomegranate(x, y, s) {
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><circle r="60" fill="#b3262e" stroke="' + INK + '" stroke-width="5"/><path d="M-20,-56 L-14,-80 L-4,-62 L6,-82 L12,-62 L24,-78 L22,-54Z" fill="#8a1c22" stroke="' + INK + '" stroke-width="4"/><path d="M-30,-20 q-10,24 6,44" stroke="#fff" stroke-width="8" opacity=".35" fill="none" stroke-linecap="round"/></g>';
+}
+function melon(x, y, s) {
+  var g = '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-110,0 A110,110 0 0 0 110,0 Z" fill="#2f7d3a" stroke="' + INK + '" stroke-width="5"/><path d="M-94,0 A94,94 0 0 0 94,0 Z" fill="#e8473f"/>';
+  [[-40, 30], [0, 50], [40, 30], [-10, 20], [24, 64]].forEach(function (p) { g += '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="5" ry="9" fill="' + INK + '"/>'; });
+  return g + '</g>';
+}
+function book(x, y, s) {
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M0,0 C-40,-20 -100,-20 -130,0 V90 C-100,70 -40,70 0,90 Z" fill="#f3ead6" stroke="' + INK + '" stroke-width="5"/><path d="M0,0 C40,-20 100,-20 130,0 V90 C100,70 40,70 0,90 Z" fill="#f3ead6" stroke="' + INK + '" stroke-width="5"/>' +
+    [20, 40, 60].map(function (yy) { return '<path d="M-110,' + yy + ' C-80,' + (yy - 12) + ' -40,' + (yy - 12) + ' -16,' + yy + ' M16,' + yy + ' C40,' + (yy - 12) + ' 80,' + (yy - 12) + ' 110,' + yy + '" stroke="' + INK + '" stroke-width="3" opacity=".5" fill="none"/>'; }).join('') + '</g>';
+}
+function candle(x, y, s) {
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><ellipse cx="0" cy="-130" rx="40" ry="60" fill="#ffc56b" opacity=".35"/><path d="M0,-150 C14,-128 12,-110 0,-104 C-12,-110 -14,-128 0,-150Z" fill="#ffb238" stroke="' + INK + '" stroke-width="4"/><rect x="-26" y="-100" width="52" height="100" fill="#f4efe6" stroke="' + INK + '" stroke-width="5"/></g>';
+}
+function tray(x, y, w, n, o) {
+  o = o || {};
+  var g = '<ellipse cx="' + x + '" cy="' + y + '" rx="' + (w / 2) + '" ry="' + (w * 0.12) + '" fill="' + (o.c || '#c9a25a') + '" stroke="' + INK + '" stroke-width="5"/>';
+  for (var i = 0; i < n; i++) {
+    var ex = x - w * 0.36 + i * (w * 0.72 / Math.max(1, n - 1));
+    if (o.missing === i) g += '<ellipse cx="' + ex + '" cy="' + (y - 4) + '" rx="' + (w * 0.06) + '" ry="' + (w * 0.022) + '" fill="none" stroke="' + INK + '" stroke-width="4" stroke-dasharray="8 6"/>';
+    else g += estekan(ex, y - 4, w * 0.2, o.tea || '#8a2b16', { saucer: false, level: 0.8 });
+  }
+  return g;
+}
+function door(x, y, w, h, open) {
+  return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#2b2b2b" stroke="' + INK + '" stroke-width="6"/>' +
+    (open ? '<path d="M' + x + ',' + y + ' L' + (x - w * 0.35) + ',' + (y + 40) + ' L' + (x - w * 0.35) + ',' + (y + h - 40) + ' L' + x + ',' + (y + h) + 'Z" fill="#8a5a36" stroke="' + INK + '" stroke-width="6"/>' : '');
+}
+function confetti(seed, n, y0, y1) {
+  var g = '', cs = ['#e2453a', '#f6b40e', '#3d8bd9', '#4caf50', '#e86aa6'];
+  for (var i = 0; i < n; i++) {
+    seed = (seed * 9301 + 49297) % 233280; var rx = seed / 233280;
+    seed = (seed * 9301 + 49297) % 233280; var ry = seed / 233280;
+    var x = 60 + rx * 960, y = y0 + ry * (y1 - y0);
+    g += '<rect x="' + x + '" y="' + y + '" width="26" height="14" fill="' + cs[i % 5] + '" transform="rotate(' + (i * 37 % 180) + ' ' + x + ' ' + y + ')"/>';
+  }
+  return g;
+}
+function NJ(x, y, w, expr) {
+  if (!window.narenjiSVG) return '';
+  var n = uid++;
+  return window.narenjiSVG(expr || 'happy', {})
+    .replace(/id="([^"]+)"/g, function (m, a) { return 'id="' + a + '_' + n + '"'; })
+    .replace(/url\(#([^)]+)\)/g, function (m, a) { return 'url(#' + a + '_' + n + ')'; })
+    .replace('<svg ', '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + (w * 1.1) + '" ');
+}
+function wood(y, c) {
+  c = c || '#7a4e2e';
+  var g = '<rect x="0" y="' + y + '" width="1080" height="' + (1920 - y) + '" fill="' + c + '"/><path d="M0,' + y + ' H1080" stroke="' + INK + '" stroke-width="6"/>';
+  for (var k = 1; k < 8; k++) g += '<path d="M0,' + (y + k * 90) + ' C300,' + (y + k * 90 - 20) + ' 700,' + (y + k * 90 + 20) + ' 1080,' + (y + k * 90 - 10) + '" stroke="#000" stroke-width="3" opacity=".18" fill="none"/>';
+  return g;
+}
+</script>
+<script>// Storyboard data: 5 reels, every shot with timing, notes and its drawn frame.
+var CREAM = '#FFF6E6', BR = '#3A1D0E', PAPER = '#E9DDC2', SEP = '#2b1d12', OR = '#F68B23', NIGHT = '#1d2230';
+var VZ = 'Vazirmatn, sans-serif', AM = 'Amiri, Vazirmatn, serif';
+function pt(y, size, s) { return T(540, y, size, s, { f: SEP, st: PAPER, sw: 14 }); }
+function bt(y, size, s) { return T(540, y, size, s, { f: BR, st: false }); }
+
+function r1card(n, col, name, hex, gag, lines, o) {
+  o = o || {};
+  var art = '';
+  if (o.prev) art += card(930, 430, 560, 800, o.prev, '', '', '', { tr: 'rotate(10 1210 830)', op: 0.55 });
+  if (o.under) art += o.under;
+  art += card(170, 300, 740, 980, col, 'چای ' + fa('0' + n), name, hex, { inner: gag, tr: o.tr });
+  var txt = o.txt || TL(540, 1390, o.size || 70, lines, 1.3, { f: BR, st: false });
+  var cam = o.cam !== undefined ? o.cam : arrow(20, 760, 150, 760, { l: 'ورود', lx: 92, ly: 716 }) + (o.prev ? arrow(930, 600, 1060, 560, { l: 'خروج', lx: 1000, ly: 520 }) : '');
+  return { bg: CREAM, art: art, txt: txt, cam: cam };
+}
+
+// reflection scenes for reel 5 (drawn inside the samovar's belly)
+var RF = {
+  modern: function () {
+    return '<rect x="100" y="700" width="880" height="420" fill="#2a3140"/><rect x="380" y="760" width="320" height="200" fill="#3d4a66" stroke="' + INK + '" stroke-width="4"/>' +
+      '<rect x="200" y="1100" width="680" height="200" rx="40" fill="#4a5568" stroke="' + INK + '" stroke-width="5"/>' +
+      person(300, 1130, 1.05, { e: 'half', m: 'flat', col: '#7a5a8a', hair: '#2a1a12', h: 3, glow: true }) +
+      person(450, 1120, 1.1, { e: 'half', m: 'flat', col: '#3a6ac9', scarf: '#8a8a8a', h: 3, glow: true }) +
+      person(630, 1125, 1.05, { e: 'half', m: 'flat', col: '#c94a3a', mustache: true, hair: '#555', h: 3, glow: true }) +
+      person(790, 1135, 0.95, { e: 'half', m: 'flat', col: '#e0b040', hair: '#3a2a1a', h: 3, glow: true }) +
+      '<rect x="170" y="1270" width="740" height="160" rx="36" fill="#4a5568" stroke="' + INK + '" stroke-width="5"/>';
+  },
+  khastegari: function () {
+    return '<rect x="100" y="1290" width="880" height="200" fill="#7a4a3a"/><path d="M140,1340 H940 M140,1400 H940" stroke="#c9a25a" stroke-width="6" stroke-dasharray="20 12"/>' +
+      person(200, 1170, 0.95, { mustache: true, col: '#5a5a5a', hair: '#333', h: 3 }) +
+      person(860, 1170, 0.95, { scarf: '#8a5a6a', col: '#8a5a6a', h: 3 }) +
+      person(700, 1120, 1.15, { mustache: true, col: '#3a3a3a', hair: '#222', h: 3.2, e: 'happy', m: 'smile' }) +
+      person(420, 960, 1.35, { scarf: '#f3efe6', col: '#e8dccb', e: 'dot', m: 'flat', h: 5.6 }) +
+      tray(420, 1150, 280, 3) + '<path d="M520,1160 q6,18 0,26 q-6,-8 0,-26Z" fill="#8a2b16"/>';
+  },
+  yalda: function () {
+    return '<rect x="100" y="700" width="880" height="800" fill="#3a2418"/>' +
+      person(380, 1040, 1.15, { mustache: true, hair: '#ddd', mc: '#ddd', col: '#5a4a3a', e: 'happy', m: 'smile' }) +
+      person(720, 1090, 0.9, { hair: '#3a2a1a', col: '#d9a441', e: 'happy', m: 'open' }) +
+      person(850, 1110, 0.82, { scarf: '#e86aa6', col: '#e86aa6', e: 'happy', m: 'smile' }) +
+      '<path d="M200,1200 L880,1200 L960,1440 L120,1440Z" fill="#9a3a3a" stroke="' + INK + '" stroke-width="6"/><path d="M180,1260 H900 M160,1330 H920" stroke="#e0b040" stroke-width="8" stroke-dasharray="26 16"/>' +
+      book(380, 1175, 0.6) + pomegranate(600, 1180, 0.55) + melon(740, 1205, 0.5) + candle(240, 1215, 0.55);
+  },
+  eighties: function () {
+    return '<rect x="100" y="700" width="880" height="800" fill="#2e3a2a"/>' +
+      '<rect x="380" y="790" width="320" height="240" rx="18" fill="#555" stroke="' + INK + '" stroke-width="6"/><rect x="402" y="812" width="276" height="190" rx="24" fill="#5fa35f"/><circle cx="540" cy="900" r="12" fill="#fff"/><path d="M480,790 l-50,-80 M600,790 l50,-80" stroke="' + INK + '" stroke-width="6"/>' +
+      '<path d="M190,1180 L130,1000 M330,1180 L390,1000" stroke="#f0cfae" stroke-width="26" stroke-linecap="round"/>' +
+      person(260, 1130, 1.0, { e: 'wide', m: 'open', col: '#c94a3a', hair: '#222' }) +
+      '<path d="M730,1160 L670,980 M870,1160 L930,980" stroke="#f0cfae" stroke-width="26" stroke-linecap="round"/>' +
+      person(800, 1110, 1.0, { e: 'happy', m: 'grin', col: '#3a6ac9', mustache: true, hair: '#333' }) +
+      person(540, 1200, 0.85, { hair: '#222', col: '#e0b040', e: 'wide', m: 'open' }) + tray(540, 1400, 380, 5);
+  },
+  empty: function () {
+    return '<rect x="100" y="700" width="880" height="800" fill="#1f1a16"/>' +
+      '<path d="M400,960 h280 q34,0 34,34 v250 h-348 v-250 q0,-34 34,-34Z" fill="#6a4a3a" stroke="' + INK + '" stroke-width="6"/><rect x="340" y="1110" width="80" height="190" rx="24" fill="#5a3a2a" stroke="' + INK + '" stroke-width="5"/><rect x="660" y="1110" width="80" height="190" rx="24" fill="#5a3a2a" stroke="' + INK + '" stroke-width="5"/><rect x="380" y="1220" width="320" height="80" rx="16" fill="#7a5a4a" stroke="' + INK + '" stroke-width="5"/>' +
+      tray(540, 1390, 440, 5, { missing: 2 });
+  },
+  reconnect: function () {
+    return '<rect x="100" y="700" width="880" height="800" fill="#4a3020"/>' +
+      person(370, 1080, 1.3, { scarf: '#ddd', col: '#8a6a5a', e: 'happy', m: 'smile' }) +
+      person(710, 1060, 1.25, { hair: '#3a2a1a', col: '#3a6ac9', e: 'dot', m: 'smile' }) +
+      '<rect x="150" y="1300" width="780" height="40" fill="#6a4a3a" stroke="' + INK + '" stroke-width="5"/>' +
+      book(540, 1250, 0.7) + estekan(430, 1300, 120, '#8a2b16', { saucer: true }) + '<rect x="760" y="1262" width="130" height="38" rx="8" fill="#111" stroke="' + INK + '" stroke-width="4"/>';
+  }
+};
+function sam(refl, o) {
+  o = o || {};
+  return '<rect width="1080" height="1920" fill="#1e1510"/><ellipse cx="540" cy="1000" rx="620" ry="760" fill="#ffb050" opacity=".07"/>' + wood(1560, '#3a2418') +
+    samovar(540, 1060, 2.2, { refl: refl, steam: o.steam !== false, steamOp: o.steamOp, tint: o.tint, tintOp: o.tintOp, reflBg: o.reflBg });
+}
+
+var REELS = [
+  // ============================== REEL 1 ==============================
+  {
+    id: 1, name: 'رنگ‌نامه‌ی چای', title: 'رنگ چایی که بهت میدن، لو میده چقدر دوستت دارن',
+    accent: '#8C1C13',
+    spec: [
+      ['مدت', '۲۶ ثانیه · ۷۸۰ فریم · ۳۰fps · ۱۰۸۰×۱۹۲۰'],
+      ['موسیقی', '۱۲۰ BPM، پیتزیکاتو + سنتور ضربی. هر کارت دقیقاً روی ضرب اولِ میزان عوض میشه (۶ ضرب = ۳ ثانیه).'],
+      ['گوینده', 'مرد، شیطون و خودمونی (صدای Meisam در ElevenLabs، مثل ریل نارنج). سرعت پخش ۱٫۱۵.'],
+      ['فونت', 'لاله‌زار برای تیترها و اسم رنگ‌ها، وزیرمتن ۸۰۰ برای زیرنویس، JetBrains Mono برای کد HEX.'],
+      ['شخصیت', 'نارنجی (کامئو در ۱-۰۸).'],
+      ['ساخت', 'کامل با index.html + GSAP + render.js همین ریپو. فقط شات ۱-۰۱ فیلم واقعیه: ریختن چای با گوشی، ۲۴۰fps.'],
+      ['قانون', 'روی کارت‌ها اسم یا لوگوی Pantone نیاد. فقط «چای ۰۱» تا «چای ۰۶».']
+    ],
+    palette: [['#FFF6E6', 'پس‌زمینه'], ['#3A1D0E', 'متن'], ['#EFE3B8', 'آب‌حوضی'], ['#D9B45E', 'اداره'], ['#B9772F', 'تعارفی'], ['#8C1C13', 'خون‌کبوتری'], ['#261008', 'قیری'], ['#C0571F', 'بهارنارنجی']],
+    post: {
+      caption: 'اینو بفرست برای اون کسی که همیشه بهت چای کمرنگ میده 😤☕️ تو کدوم رنگی؟ با عدد کامنت کن',
+      pin: 'من معمولاً شماره‌ی … گیرم میاد 😂 تو چی؟',
+      tags: '#چای #چای_ایرانی #مهمونی #طنز #گیلان',
+      alt: 'این رنگ چای یعنی ازت خوششون نمیاد 😬'
+    },
+    shots: [
+      {
+        t: [0, 2.5], shot: 'ماکرو، خیلی نزدیک (ECU) · لنز ۱۰۰ ماکرو', cam: 'ثابت. اسلوموشن ۲۴۰fps (پخش ×۰٫۱۲۵). فریز در فریم ۳۶.',
+        act: 'چای از قوری با یه جریان باریک تو استکان کمرباریک ریخته میشه. وسط ریختن، تصویر فریز میشه. قطره‌چکان رنگ از بالا-راست وارد میشه و روی سطح چای کلیک می‌کنه.',
+        anim: 'فریز با فلش سفید ۲ فریمی (۳۰٪). قطره‌چکان: ورود در ۱۲ فریم با ease-out. کلیک: مقیاس ۱ → ۰٫۹ → ۱ در ۶ فریم، با دو حلقه‌ی موج از نوک. متن: هر خط با پاپ (۰ → ۱۱۰٪ → ۱۰۰٪ در ۸ فریم)، خط دوم ۶ فریم بعد.',
+        txt: 'خط ۱: «رنگ چایی که بهت میدن،» · خط ۲: «لو میده چقدر دوستت دارن 👀». لاله‌زار ۸۰px، سفید با دورخط تیره، y≈۳۳۰ و ۴۴۰.',
+        vo: 'رنگ چاییت لو میده چقدر دوستت دارن!',
+        sfx: 'ریختن چای (اسلو و بم‌شده)، «تیک» پلاستیکی روی کلیک. موسیقی دقیقاً روی کلیک شروع میشه.',
+        tr: 'از نقطه‌ی کلیک یه دایره به رنگ چای باز میشه و کادر رو پر می‌کنه (circle wipe، ۸ فریم)، بعد به کرم پس‌زمینه می‌رسه.',
+        d: function () {
+          return {
+            bg: '#3b2a20',
+            art: '<ellipse cx="760" cy="520" rx="420" ry="360" fill="#ffcf8a" opacity=".14"/>' + wood(1360, '#5b3b26') +
+              teapot(300, 520, 1.6, { rot: 32, fill: '#f4efe6' }) + '<path d="M511,546 C524,640 538,760 540,1000" stroke="#8C1C13" stroke-width="16" fill="none" stroke-linecap="round"/>' +
+              estekan(540, 1350, 560, '#8C1C13', { level: 0.62 }) + dropper(575, 1005, 35) +
+              '<circle cx="575" cy="1005" r="34" fill="none" stroke="#fff" stroke-width="5"/><circle cx="575" cy="1005" r="62" fill="none" stroke="#fff" stroke-width="4" opacity=".6"/>',
+            txt: T(540, 330, 80, 'رنگ چایی که بهت میدن،') + T(540, 440, 80, 'لو میده چقدر دوستت دارن 👀'),
+            cam: arrow(1000, 250, 760, 700, { l: 'ورود قطره‌چکان', lx: 900, ly: 560 }) + BL(250, 1250, 'فریز: فریم ۳۶')
+          };
+        }
+      },
+      {
+        t: [2.5, 3.5], shot: 'متوسط (MS)، روبه‌رو', cam: 'ثابت.',
+        act: '۵ کارت رنگ مثل بادبزن از پایین وسط کادر باز میشن. لولا در x=۵۴۰ و y=۱۴۸۰.',
+        anim: 'زاویه‌ها از ۰° به ‎−۳۰/‎−۱۵/۰/+۱۵/+۳۰ درجه در ۱۲ فریم، ease-out-back با overshoot ۸٪. هر کارت ۲ فریم بعد از قبلی.',
+        txt: '«ببین تو کدومی…». لاله‌زار ۹۶px، قهوه‌ای #3A1D0E، y≈۳۸۰.',
+        vo: 'ببین تو کدومی…',
+        sfx: 'خش‌خش ورق خوردن ۵ کارت پشت سر هم.',
+        tr: 'کارت وسط جلو میاد و بقیه از کادر بیرون میرن (۸ فریم).',
+        d: function () {
+          var cols = ['#EFE3B8', '#D9B45E', '#B9772F', '#8C1C13', '#261008'], art = '';
+          [-30, -15, 0, 15, 30].forEach(function (a, i) { art += card(330, 640, 420, 620, cols[i], '', '', '', { tr: 'rotate(' + a + ' 540 1480)' }); });
+          return { bg: CREAM, art: art, txt: bt(380, 96, 'ببین تو کدومی…'), cam: arrow(200, 1080, 880, 1080, { c: [540, 520], l: 'باز شدن بادبزن · ۱۲ فریم', ly: 560 }) };
+        }
+      },
+      {
+        t: [3.5, 6.5], shot: 'متوسط، کارت وسط کادر', cam: 'زوم خیلی آهسته ۱۰۰ → ۱۰۳٪ در کل شات.',
+        act: 'کارت «چای ۰۱ · آب‌حوضی» با رنگ #EFE3B8. تو استکانِ داخل کارت یه ماهی قرمز کوچیک شنا می‌کنه، شوخی آب حوض.',
+        anim: 'ورود کارت از چپ: x از ‎−۸۰۰ به ۰، چرخش ‎−۸° به ۰° در ۱۰ فریم، ease-out-back. ماهی: حلقه‌ی شنای ۲ ثانیه‌ای با حباب. جمله‌ی معنی کلمه‌به‌کلمه هم‌زمان با گوینده تایپ میشه.',
+        txt: 'روی کارت: «چای ۰۱» · «آب‌حوضی» · #EFE3B8. زیر کارت: «مهمونِ ناخونده‌ای. چاییتو بخور، برو 🚪» (لاله‌زار ۷۰px).',
+        vo: 'آب‌حوضی: چاییتو بخور، برو!',
+        sfx: '«قلپ» ماهی و حباب. «ووش» ورود کارت روی ضرب.',
+        tr: 'کارت به راست هل داده میشه و کارت بعدی جاش رو می‌گیره (push، ۸ فریم).',
+        d: function () { return r1card(1, '#EFE3B8', 'آب‌حوضی', '#EFE3B8', estekan(540, 920, 400, '#EFE3B8', { level: 0.86, inner: fish(545, 760, 0.85) }), ['مهمونِ ناخونده‌ای.', 'چاییتو بخور، برو 🚪']); }
+      },
+      {
+        t: [6.5, 9.5], shot: 'متوسط، کارت وسط کادر', cam: 'ثابت.',
+        act: 'کارت «چای ۰۲ · چای اداره» با رنگ #D9B45E. داخلش لیوان یک‌بارمصرف ترک‌خورده‌ست و یه کارت پرسنلی بنددار از گوشه‌ی کارت آویزونه.',
+        anim: 'ورود مثل ۱-۰۳. کارت پرسنلی مثل آونگ ±۶° تاب می‌خوره و در ۱ ثانیه آروم میشه.',
+        txt: 'روی کارت: «چای ۰۲» · «چای اداره» · #D9B45E. زیر: «همکاری. فقط همکار 🙂».',
+        vo: 'چای اداره: همکاری. فقط همکار.',
+        sfx: 'صدای منگنه روی ضرب و همهمه‌ی خیلی آروم اداره.',
+        tr: 'push به راست، ۸ فریم.',
+        d: function () {
+          var gag = plasticCup(560, 940, 380, '#D9B45E') + '<path d="M300,326 L350,520 L400,326" stroke="#2b5fa8" stroke-width="10" fill="none"/>' +
+            '<rect x="270" y="520" width="160" height="120" rx="10" fill="#fff" stroke="' + INK + '" stroke-width="5"/><circle cx="390" cy="565" r="22" fill="#ccc" stroke="' + INK + '" stroke-width="4"/>' + T(320, 605, 30, 'کارمند', { f: INK, st: false, ff: VZ, w: 800 });
+          return r1card(2, '#D9B45E', 'چای اداره', '#D9B45E', gag, ['همکاری.', 'فقط همکار 🙂'], { prev: '#EFE3B8' });
+        }
+      },
+      {
+        t: [9.5, 12.5], shot: 'متوسط، کارت وسط کادر', cam: 'ثابت.',
+        act: 'کارت «چای ۰۳ · تعارفی» با رنگ #B9772F. یه ماگ که کیسه‌ی چای هنوز توشه. روی برچسب نخ کیسه نوشته «بفرما».',
+        anim: 'برچسب «بفرما» آروم تاب می‌خوره. روی کلمه‌ی «ولی» یه مکث ۱۰ فریمی هست و ایموجی 😶 با پاپ میاد.',
+        txt: 'روی کارت: «چای ۰۳» · «تعارفی» · #B9772F. زیر: «تعارفت کردن… ولی دلشون نبود 😶».',
+        vo: 'تعارفی: تعارفت کردن… ولی دلشون نبود.',
+        sfx: '«تق» گذاشتن ماگ روی میز. یه سکوت کوتاه قبل از «ولی».',
+        tr: 'push به راست، ۸ فریم.',
+        d: function () { return r1card(3, '#B9772F', 'تعارفی', '#B9772F', mug(580, 930, 330, '#B9772F', 'بفرما'), ['تعارفت کردن…', 'ولی دلشون نبود 😶'], { prev: '#D9B45E' }); }
+      },
+      {
+        t: [12.5, 16.5], shot: 'متوسط به نزدیک (پوش‌این)', cam: 'پوش‌این ۱۰۰ → ۱۰۶٪ در ۲۰ فریم اول، بعد ثابت.',
+        act: 'کارت قهرمان: «چای ۰۴ · خون‌کبوتری» با رنگ #8C1C13. استکان کمرباریک با دو حبه قند روی نعلبکی. یه نوار براق از روی کارت رد میشه و قلب و برق پخش میشه.',
+        anim: 'براقی: نوار سفید ۳۵٪ مورب، از راست به چپ در ۱۴ فریم. ۶ قلب کوچیک بالا میرن و محو میشن (۲۰ فریم). سه کلمه‌ی «لب‌سوز، لب‌دوز، لب‌ریز» جدا میان، هر کدوم روی یه ضرب.',
+        txt: 'روی کارت: «چای ۰۴» · «خون‌کبوتری» · #8C1C13. زیر: «عزیزِ دلی ❤️» (۹۰px) و «لب‌سوز، لب‌دوز، لب‌ریز» (۵۶px).',
+        vo: 'خون‌کبوتری: عزیزِ دلی! لب‌سوز، لب‌دوز، لب‌ریز.',
+        sfx: '«دینگ» کریستالی روی براقی و سه ضربه‌ی دف روی سه کلمه.',
+        tr: 'push به راست، ۸ فریم.',
+        d: function () {
+          var gag = estekan(540, 900, 420, '#8C1C13', { level: 0.86, steam: true }) + sugar(705, 922, 1, 12) + sugar(752, 900, 1, -8) +
+            '<path d="M194,720 L470,326 L600,326 L194,880Z" fill="#fff" opacity=".28"/>' + spark(300, 450, 30) + spark(800, 430, 24) + spark(780, 640, 18) +
+            heart(300, 650, 1.3) + heart(820, 770, 1.1) + heart(270, 870, 0.9);
+          return r1card(4, '#8C1C13', 'خون‌کبوتری', '#8C1C13', gag, [], {
+            prev: '#B9772F', tr: 'translate(540 790) scale(1.05) translate(-540 -790)',
+            txt: T(540, 1400, 90, 'عزیزِ دلی ❤️', { f: BR, st: false }) + T(540, 1490, 56, 'لب‌سوز، لب‌دوز، لب‌ریز', { f: '#8C1C13', st: false }),
+            cam: pushIn(150, 270, 780, 1050, 'پوش‌این ۶٪ · ۲۰ فریم')
+          });
+        }
+      },
+      {
+        t: [16.5, 20], shot: 'متوسط، کارت وسط کادر', cam: 'ثابت.',
+        act: 'کارت «چای ۰۵ · قیری» با رنگ #261008. چای اون‌قدر غلیظه که قاشق توش سرپا وایساده. «Zzz» یعنی صاحب‌خونه خوابش برده.',
+        anim: 'قاشق یه لرزش کوچیک می‌خوره و بعد سفت سرپا می‌مونه (۶ فریم). حرف‌های «Zzz» آروم بالا میرن.',
+        txt: 'روی کارت: «چای ۰۵» · «قیری» · #261008. زیر: «یا خیلی دوستت دارن…» / «یا قوری از صبح رو سماور مونده 😴».',
+        vo: 'قیری: یا خیلی دوستت دارن… یا قوری از صبح رو سماور مونده!',
+        sfx: '«اوه» کشیده‌ی بم (ترومبون) و یه خروپف کوتاه.',
+        tr: 'کارت بعدی پشت‌ورو وارد میشه.',
+        d: function () {
+          var gag = estekan(540, 920, 400, '#261008', { level: 0.9 }) + '<path d="M582,640 L612,380" stroke="' + INK + '" stroke-width="22" stroke-linecap="round"/><path d="M582,640 L612,380" stroke="#c8c8c8" stroke-width="12" stroke-linecap="round"/><ellipse cx="614" cy="372" rx="16" ry="12" fill="#c8c8c8" stroke="' + INK + '" stroke-width="4"/>' +
+            T(770, 470, 64, 'Zzz', { ff: 'JetBrains Mono, monospace', f: '#fff', st: false });
+          return r1card(5, '#261008', 'قیری', '#261008', gag, ['یا خیلی دوستت دارن…', 'یا قوری از صبح رو سماور مونده 😴'], { prev: '#8C1C13', size: 62 });
+        }
+      },
+      {
+        t: [20, 23], shot: 'متوسط', cam: 'ثابت.',
+        act: 'کارت مخفی پشت‌ورو وارد میشه و می‌چرخه: «چای ۰۶ · بهارنارنجی» با رنگ #C0571F. یه شکوفه‌ی سفید بهارنارنج روی چای شناوره. نارنجی از لبه‌ی چپ کارت سرک می‌کشه و چشمک می‌زنه.',
+        anim: 'چرخش ۱۸۰° حول محور Y در ۱۲ فریم (ease-in-out). در ۹۰° رو و پشت کارت عوض میشن. نارنجی در ۸ فریم از پشت کارت میاد بیرون و در فریم ۴۵ شات چشمک می‌زنه.',
+        txt: 'روی کارت: «چای ۰۶» · «بهارنارنجی» · #C0571F. زیر: «…یعنی دیگه از خودمونی 🧡».',
+        vo: 'و اگه بهارنارنج داشت… یعنی دیگه از خودمونی!',
+        sfx: '«ووپ» روی چرخش و زنگوله‌ی کوچیک روی چشمک.',
+        tr: 'کارت کوچیک میشه و به ردیف کارت‌ها می‌پیونده (۱۰ فریم).',
+        d: function () {
+          return r1card(6, '#C0571F', 'بهارنارنجی', '#C0571F', estekan(540, 920, 400, '#C0571F', { level: 0.86, inner: blossom(540, 592, 0.9) }), ['…یعنی دیگه', 'از خودمونی 🧡'], {
+            under: NJ(20, 820, 300, 'wink'),
+            cam: arrow(250, 250, 830, 250, { c: [540, 110], l: 'چرخش ۱۸۰° حول Y · ۱۲ فریم', ly: 96 }) + BL(130, 1190, 'نارنجی')
+          });
+        }
+      },
+      {
+        t: [23, 26], shot: 'باز، همه‌ی کارت‌ها', cam: 'ثابت.',
+        act: 'هر ۶ کارت با شماره‌ی ۱ تا ۶ کنار هم. قطره‌چکان دوباره وارد میشه و برمی‌گرده سمت جای اولش.',
+        anim: 'کارت‌ها به ترتیب شماره، هر کدوم ۳ فریم بالا و پایین میرن (موج). از ثانیه‌ی ۲۵٫۲، قطره‌چکان در ۲۴ فریم به همون نقطه و زاویه‌ی ۱-۰۱ برمی‌گرده و کارت‌ها جمع میشن.',
+        txt: '«تو معمولاً» / «کدوم رنگ گیرت میاد؟ 👇». لاله‌زار ۸۰px. روی کارت‌ها شماره‌ی ۱ تا ۶.',
+        vo: 'تو معمولاً کدوم رنگ گیرت میاد؟',
+        sfx: 'موسیقی روی آخرین ضرب قطع میشه تا شروع دوباره‌ی ریل روی ضرب اول بیفته.',
+        tr: 'لوپ: فریم آخر همون فریم فریزِ ۱-۰۱ه (قطره‌چکان در همون نقطه). کات مستقیم.',
+        d: function () {
+          var cols = [['#EFE3B8', 'آب‌حوضی'], ['#D9B45E', 'اداره'], ['#B9772F', 'تعارفی'], ['#8C1C13', 'خون‌کبوتری'], ['#261008', 'قیری'], ['#C0571F', 'بهارنارنجی']], art = '';
+          cols.forEach(function (c, i) {
+            var x = [730, 400, 70][i % 3], y = [520, 960][Math.floor(i / 3)];
+            art += card(x, y, 280, 400, c[0], '', c[1], '') + T(x + 140, y + 190, 120, fa(i + 1), { f: '#fff', st: INK, sw: 14 });
+          });
+          art += dropper(940, 1330, 35);
+          return { bg: CREAM, art: art, txt: TL(540, 330, 80, ['تو معمولاً', 'کدوم رنگ گیرت میاد؟ 👇'], 1.25, { f: BR, st: false }), cam: arrow(900, 1240, 640, 1060, { l: 'برگشت به نقطه‌ی ۱-۰۱', lx: 760, ly: 1440 }) };
+        }
+      }
+    ]
+  },
+  // ============================== REEL 2 ==============================
+  {
+    id: 2, name: 'چای قاچاقی', title: 'چایی که دستته، یه روزی قاچاقی اومد ایران',
+    accent: '#C0281E',
+    spec: [
+      ['مدت', '۳۵ ثانیه · ۱۰۵۰ فریم · ۳۰fps · ۱۰۸۰×۱۹۲۰'],
+      ['موسیقی', '۸۸ BPM، تار + کنترباس پیتزیکاتو با حس فیلم جاسوسی. ضربه‌ی سنگین روی مهر (فریم ۱۲). از ۲-۰۷ ملودی از مینور به ماژور میره.'],
+      ['گوینده', 'مرد، لحن راوی مستند ولی صمیمی. سرعت ۱٫۰۵ (آهسته‌تر از ریل ۱).'],
+      ['فونت', 'لاله‌زار برای تیترها، امیری ۷۰۰ برای برچسب‌های نقشه، وزیرمتن ۸۰۰ برای زیرنویس و لوور ترد.'],
+      ['شخصیت', 'کاشف‌السلطنه: عروسک کاغذی دوبعدی با کلاه بلند قاجاری و سبیل پرپشت. نگهبان‌های سایه‌ای.'],
+      ['ساخت', 'استایل و نقشه‌ی پوشه‌ی style/ ریل پرتقال (land.js + topojson). نقشه رو با داده‌ی واقعی رندر کنید؛ نقشه‌ی این استوری‌بورد فقط اسکیسه.'],
+      ['دقت', 'ماجرای لباس مبدل روایت عامیانه‌ست. کلمه‌ی «می‌گن» تو گفتار حذف نشه. تعداد نهال‌ها رو «هزاران» بگید (منابع ۳۰۰۰ تا ۴۰۰۰ گفتن).']
+    ],
+    palette: [['#E9DDC2', 'کاغذ'], ['#2B1D12', 'جوهر'], ['#8A6A45', 'سپیا'], ['#F68B23', 'نارنجی برند'], ['#C0281E', 'مهر'], ['#5E8F46', 'سبز لاهیجان']],
+    post: {
+      caption: 'اسمشو تا حالا شنیده بودی؟ 👀 سیو کن و برای رفیق چای‌خورت بفرست',
+      pin: 'آرامگاهش تو لاهیجان، تو همون موزه‌ی تاریخ چای ایرانه. کی رفته؟',
+      tags: '#چای_لاهیجان #لاهیجان #گیلان #تاریخ_ایران #میدونستی',
+      alt: 'اولین چای ایران با لباس مبدل اومد 🥸'
+    },
+    shots: [
+      {
+        t: [0, 3], shot: 'متوسط، کمی از بالا (۲۰°)', cam: 'ثابت، بعد پوش‌این سریع در ۱۰ فریم آخر.',
+        act: 'استکان چای امروزی با بخار روی میز چوبی. ناگهان یه مهر قرمز «محرمانه» روی تصویر کوبیده میشه.',
+        anim: 'مهر: مقیاس ۱۶۰٪ → ۱۰۰٪ در ۴ فریم، بعد لرزش کادر ۴ فریمی (±۱۲px). جوهر مهر با بافت پخش میشه. کلمه‌ی «قاچاقی» نارنجیه و ۸ فریم بعد از بقیه پاپ میشه.',
+        txt: '«چایی که الان دستته…» / «یه روزی قاچاقی اومد ایران 🕵️». لاله‌زار ۸۴px. «قاچاقی» نارنجی #F68B23.',
+        vo: 'چایی که الان دستته… یه روزی قاچاقی اومد ایران!',
+        sfx: 'ضربه‌ی بم سنگین و صدای کوبیدن مهر روی فریم ۱۲. نت اول ملودی جاسوسی.',
+        tr: 'پوش‌این به سطح چای و تبدیل به گرداب.',
+        d: function () {
+          return {
+            bg: '#2e241d',
+            art: '<rect x="60" y="300" width="320" height="520" fill="#4a3a2e" stroke="' + INK + '" stroke-width="5"/>' + wood(1120, '#7a4e2e') +
+              estekan(540, 1180, 500, '#8a2b16', { level: 0.84, steam: true, sc: '#f4efe6' }) +
+              '<g transform="rotate(-12 540 1330)"><rect x="210" y="1240" width="660" height="190" rx="14" fill="none" stroke="#C0281E" stroke-width="16"/><rect x="232" y="1262" width="616" height="146" rx="8" fill="none" stroke="#C0281E" stroke-width="5"/>' +
+              T(540, 1385, 120, 'محرمانه', { f: '#C0281E', st: false }) + '</g>' + shake(540, 1330, 400),
+            txt: T(540, 330, 84, 'چایی که الان دستته…') + T(540, 440, 84, 'یه روزی <tspan fill="#F68B23">قاچاقی</tspan> اومد ایران 🕵️'),
+            cam: pushIn(390, 640, 300, 260, 'پوش‌این سریع · ۱۰ فریم')
+          };
+        }
+      },
+      {
+        t: [3, 6.5], shot: 'از بالا (Top)، نقشه', cam: 'زوم‌اوت آهسته ۱۱۰ → ۱۰۰٪.',
+        act: 'گرداب چای به نقشه‌ی سپیای قدیمی تبدیل میشه. خط‌چین‌های قهوه‌ای با جعبه‌های چای از هند و چین به سمت ایران میان.',
+        anim: 'ترنزیشن گرداب: چرخش ۹۰° + dissolve در ۱۲ فریم. خط‌چین‌ها با stroke-dashoffset در ۲۰ فریم کشیده میشن و جعبه‌ها روی خط حرکت می‌کنن.',
+        txt: 'برچسب بالا: «بیش از ۱۲۰ سال پیش». روی نقشه: «ایران»، «هند». پایین: «چای ایران؟ وارداتی 📦».',
+        vo: 'بیشتر از صد و بیست سال پیش، تقریباً همه‌ی چای ایران خارجی بود.',
+        sfx: 'خش کاغذ قدیمی و صدای خیلی آروم پروژکتور فیلم.',
+        tr: 'زوم سریع به هند (۸ فریم).',
+        d: function () {
+          return {
+            bg: PAPER,
+            art: mapBase() + '<path d="M860,900 C700,770 560,760 430,690" stroke="#6b4a2e" stroke-width="9" stroke-dasharray="20 14" fill="none"/>' + crate(700, 800, 0.8) + crate(560, 760, 0.8) +
+              '<path d="M1080,330 C900,380 700,460 520,560" stroke="#6b4a2e" stroke-width="9" stroke-dasharray="20 14" fill="none"/>' + crate(820, 420, 0.8) + T(960, 300, 40, 'از چین', { ff: AM, w: 700, f: '#4a3420', st: false }) +
+              '<rect x="240" y="236" width="600" height="104" rx="6" fill="' + SEP + '"/>',
+            txt: T(540, 310, 60, 'بیش از ۱۲۰ سال پیش', { f: PAPER, st: false }) + pt(1340, 72, 'چای ایران؟ وارداتی 📦') + SUB('…همه‌ی چای ایران خارجی بود'),
+            cam: pullBack(140, 240, 800, 1440, 'زوم‌اوت ۱۱۰ → ۱۰۰٪')
+          };
+        }
+      },
+      {
+        t: [6.5, 10], shot: 'باز (WS)، باغ چای در هند', cam: 'ثابت.',
+        act: 'باغ چای پلکانی در هند. یه قفل بزرگ وسط کادر روی باغ می‌افته. دو نگهبان سایه‌ای با کلاه استعماری دو طرف وایسادن.',
+        anim: 'قفل از بالا میفته (۸ فریم، ease-in) و ۲ بار جهش کوچیک می‌کنه. نگهبان‌ها از دو طرف سُر می‌خورن تو (۱۰ فریم).',
+        txt: '«راز کاشت چای 🔒». لاله‌زار ۸۴px.',
+        vo: 'راز کاشت چای دست انگلیسیا بود و به کسی یادش نمی‌دادن.',
+        sfx: '«کلانگ» فلزی قفل و صدای زنجیر.',
+        tr: 'وایپ عمودی کاغذی (ورق خوردن) به ۲-۰۴.',
+        d: function () {
+          return {
+            bg: PAPER,
+            art: hills(1250, ['#cfc6a0', '#b9b088', '#a39b74'], { dk: '#6f6a4c' }) + lock(540, 820, 1.3) +
+              person(190, 1010, 1.7, { sil: '#3a2e26', hat: 'helmet', hc: '#2a211b' }) + person(890, 1010, 1.7, { sil: '#3a2e26', hat: 'helmet', hc: '#2a211b' }),
+            txt: pt(330, 84, 'راز کاشت چای 🔒') + T(540, 1380, 56, 'هند', { ff: AM, w: 700, f: SEP, st: PAPER }) + SUB('…دست انگلیسیا بود'),
+            cam: arrow(540, 470, 540, 640, { l: 'سقوط قفل · ۸ فریم', lx: 790, ly: 560 }) + arrow(20, 1240, 120, 1240) + arrow(1060, 1240, 960, 1240)
+          };
+        }
+      },
+      {
+        t: [10, 14], shot: 'نزدیک (CU)، پرتره', cam: 'پوش‌این آهسته ۵٪ (کن‌برنز).',
+        act: 'پرتره‌ی کاشف‌السلطنه تو قاب بیضی عکس قدیمی: کلاه بلند قاجاری، سبیل پرپشت. نوار اسم مثل مستندها.',
+        anim: 'قاب عکس با فید ۶ فریمی. نوار اسم (لوور ترد) با wipe از راست در ۱۰ فریم میاد. یه چشمک خیلی ریز در ثانیه‌ی ۱۳، به‌عنوان شوخی.',
+        txt: 'نوار اسم: «کاشف‌السلطنه» (نارنجی، ۸۴px) / «کنسول ایران در هند» (۴۶px).',
+        vo: 'تا اینکه یه شاهزاده‌ی قاجاری کنسول ایران تو هند شد: کاشف‌السلطنه.',
+        sfx: 'یه زخمه‌ی بلند تار روی اسم.',
+        tr: 'کات روی ضرب.',
+        d: function () {
+          var id = 'ov' + (uid++);
+          return {
+            bg: PAPER,
+            art: '<ellipse cx="540" cy="860" rx="360" ry="460" fill="none" stroke="#8a6a45" stroke-width="6"/><ellipse cx="540" cy="860" rx="340" ry="440" fill="#d9c7a2" stroke="' + SEP + '" stroke-width="10"/>' +
+              '<clipPath id="' + id + '"><ellipse cx="540" cy="860" rx="335" ry="435"/></clipPath><g clip-path="url(#' + id + ')">' + person(540, 760, 3.0, { hat: 'qajar', mustache: true, col: '#2f2a26', e: 'dot', m: 'flat' }) + '</g>' +
+              '<rect x="120" y="1230" width="840" height="200" rx="8" fill="' + SEP + '"/><rect x="930" y="1230" width="30" height="200" fill="' + OR + '"/>',
+            txt: T(510, 1330, 84, 'کاشف‌السلطنه', { f: OR, st: false }) + T(510, 1402, 46, 'کنسول ایران در هند', { f: PAPER, st: false, ff: VZ, w: 800 }),
+            cam: pushIn(170, 330, 740, 1080, 'کن‌برنز: پوش‌این ۵٪ در ۴ ثانیه')
+          };
+        }
+      },
+      {
+        t: [14, 18], shot: 'متوسط، دو حالت کنار هم', cam: 'پن کوتاه از راست به چپ (۲۴۰px در ۱۲ فریم).',
+        act: 'شوخی تغییر لباس: سمت راست، کاشف با کلاه قاجاری. با یه «پوف» دود، سمت چپ همون آدم با کلاه بِره‌ی فرانسوی و سبیل تاب‌خورده‌تر ظاهر میشه و یه ابروش میره بالا.',
+        anim: 'ابر دود ۶ فریم. کلاه بره با چرخش ۲۰° روی سر میفته. ابرو ۴ فریم بعد بالا میره.',
+        txt: '«لباس مبدل؟! 🥸». لاله‌زار ۸۴px.',
+        vo: 'می‌گن با لباس یه کارگر فرانسوی رفت تو باغ‌ها و همه‌چی رو یاد گرفت…',
+        sfx: '«پوف» و یه آکاردئون کوتاه فرانسوی (۲ ثانیه، بی‌کلام).',
+        tr: 'کات به چمدون.',
+        d: function () {
+          return {
+            bg: PAPER,
+            art: person(780, 900, 2.0, { hat: 'qajar', mustache: true, col: '#2f2a26', e: 'dot', m: 'flat' }) +
+              '<g fill="#fff" stroke="' + INK + '" stroke-width="5"><circle cx="520" cy="820" r="60"/><circle cx="580" cy="770" r="50"/><circle cx="600" cy="850" r="44"/><circle cx="480" cy="760" r="40"/></g>' +
+              person(300, 900, 2.0, { hat: 'beret', mustache: true, col: '#3b5a8a', e: 'dot', m: 'smile' }) + '<path d="M250,820 q24,-26 50,-10" stroke="' + INK + '" stroke-width="8" fill="none" stroke-linecap="round"/>',
+            txt: pt(330, 84, 'لباس مبدل؟! 🥸') + SUB('می‌گن با لباس یه کارگر فرانسوی…'),
+            cam: arrow(700, 1360, 380, 1360, { l: 'پوف! · ۶ فریم', ly: 1330 }) + arrow(820, 230, 260, 230, { solid: true, l: 'پن ۲۴۰px', lx: 540, ly: 200 }) + BL(780, 1440, 'قبل') + BL(300, 1440, 'بعد')
+          };
+        }
+      },
+      {
+        t: [18, 21.5], shot: 'نقشه + پیش‌زمینه', cam: 'ثابت.',
+        act: 'پایین کادر، در چمدون‌ها باز میشه و پر از نهال چایه. بالا روی نقشه، یه کشتی کوچیک با خط‌چین نارنجی از هند به ایران و بعد به شمال (گیلان) میره.',
+        anim: 'در چمدون در ۸ فریم باز میشه و نهال‌ها پشت سر هم پاپ می‌کنن (هر ۲ فریم یکی). خط مسیر در ۴۰ فریم کشیده میشه و کشتی روش حرکت می‌کنه.',
+        txt: '«هزاران نهال 🌱». لاله‌زار ۸۰px.',
+        vo: '…و هزاران نهال چای رو برداشت آورد ایران.',
+        sfx: 'بوق کشتی از دور و صدای موج.',
+        tr: 'زوم روی نقطه‌ی گیلان (۱۰ فریم).',
+        d: function () {
+          return {
+            bg: PAPER,
+            art: mapBase() + '<path d="M864,1040 C700,1060 420,900 300,830 S210,760 204,742 L178,520" stroke="' + OR + '" stroke-width="10" stroke-dasharray="24 14" fill="none" stroke-linecap="round"/>' +
+              ship(600, 1000, 0.8) + pin(178, 520, 0.7) + '<rect x="230" y="1110" width="620" height="420" rx="20" fill="#000" opacity=".12"/>' + suitcase(240, 1290, 600, 220, true),
+            txt: pt(330, 80, 'هزاران نهال 🌱') + SUB('…برداشت آورد ایران'),
+            cam: BL(780, 1180, 'مسیر نمادینه · ۴۰ فریم')
+          };
+        }
+      },
+      {
+        t: [21.5, 26], shot: 'باز (WS)، تپه‌های لاهیجان', cam: 'ثابت.',
+        act: 'سنجاق روی لاهیجان فرود میاد. تپه‌ها اول سپیا و خالی‌ان. بعد با تایم‌لپس، ردیف‌های بوته‌ی چای از راست به چپ سبز میشن.',
+        anim: 'سنجاق: افتادن و جهش در ۸ فریم. وایپ رنگ: یه خط عمودی از x=۱۰۸۰ به ۰ در ۹۰ فریم. پشت این خط رنگ‌ها سبز میشن و ردیف‌ها رشد می‌کنن.',
+        txt: '«لاهیجان 📍». لاله‌زار ۹۶px.',
+        vo: 'کاشتشون تو لاهیجان… و چای ایرانی به دنیا اومد.',
+        sfx: 'پرنده‌ها و باد ملایم.',
+        tr: 'دیزالو ۱۰ فریمی.',
+        d: function () {
+          var id = 'cw' + (uid++);
+          return {
+            bg: '#efe6cf',
+            art: hills(1300, ['#cfc6a0', '#b9b088', '#a39b74'], { dk: '#8a8462' }) + '<clipPath id="' + id + '"><rect x="540" y="0" width="540" height="1920"/></clipPath><g clip-path="url(#' + id + ')"><rect x="540" y="0" width="540" height="1920" fill="#e3eed6"/>' + hills(1300) + '</g>' +
+              '<path d="M540,500 V1920" stroke="#fff" stroke-width="10" stroke-dasharray="30 18"/>' + pin(540, 760, 1.1),
+            txt: pt(330, 96, 'لاهیجان 📍') + SUB('کاشتشون تو لاهیجان…'),
+            cam: arrow(1000, 1000, 140, 1000, { l: 'وایپ رنگ از راست به چپ · ۹۰ فریم', ly: 960 })
+          };
+        }
+      },
+      {
+        t: [26, 30], shot: 'متوسط، ساختمان وسط باغ', cam: 'کرین‌آپ آهسته (۸۰px به بالا).',
+        act: 'آرامگاه کاشف‌السلطنه وسط باغ‌های چای، با تابلوی «موزه‌ی تاریخ چای ایران».',
+        anim: 'یه پرتوی نور گرم از پشت ساختمان (glow در ۲۰ فریم). عبارت «پدرِ چای ایران» حرف‌به‌حرف از وسط باز میشه.',
+        txt: '«پدرِ چای ایران». لاله‌زار ۹۰px، نارنجی. تابلو: «موزه‌ی تاریخ چای ایران».',
+        vo: 'امروز آرامگاهش وسط همون تپه‌هاست. بهش میگن پدرِ چای ایران.',
+        sfx: 'تار و کمانچه، اوج ملودی.',
+        tr: 'دیزالو از بخار به ۲-۰۹.',
+        d: function () {
+          return {
+            bg: '#eaf0e0',
+            art: hills(1380) + '<ellipse cx="540" cy="860" rx="380" ry="320" fill="#ffd27a" opacity=".45"/>' + building(340, 830, 400, 330) +
+              '<path d="M330,1180 V1330 M750,1180 V1330" stroke="#5a3a1a" stroke-width="14"/><rect x="250" y="1190" width="580" height="110" rx="8" fill="#5a3a1a" stroke="' + INK + '" stroke-width="5"/>' +
+              T(540, 1262, 42, 'موزه‌ی تاریخ چای ایران', { f: '#f3ead6', st: false, ff: VZ, w: 800 }),
+            txt: T(540, 330, 90, 'پدرِ چای ایران', { f: OR, st: SEP, sw: 16 }) + SUB('…بهش میگن پدرِ چای ایران'),
+            cam: arrow(990, 1100, 990, 880, { solid: true, l: 'کرین‌آپ', lx: 960, ly: 1150 })
+          };
+        }
+      },
+      {
+        t: [30, 35], shot: 'متوسط، هم‌ترکیب با ۲-۰۱', cam: 'ثابت (همون ترکیب ۲-۰۱ برای لوپ).',
+        act: 'برمی‌گردیم به همون استکان امروزی. بخار بالای استکان شکل سبیل کاشف‌السلطنه میشه و آروم محو میشه.',
+        anim: 'بخار در ۲۰ فریم از سه خط موجی به شکل سبیل مورف میشه، ۱ ثانیه می‌مونه و در ۱۵ فریم محو میشه. خط سوم متن بعد از یه مکث ۱۵ فریمی میاد.',
+        txt: '«دفعه‌ی بعد که» / «چای لاهیجان خوردی…» / «یادش کن ☕️».',
+        vo: 'دفعه‌ی بعد که چای لاهیجان خوردی… یادش کن.',
+        sfx: 'موسیقی محو میشه. آخرین نت همون نت اول ۲-۰۱ه.',
+        tr: 'لوپ: کات مستقیم به فریم ۱ از ۲-۰۱ (قبل از مهر).',
+        d: function () {
+          return {
+            bg: '#2e241d',
+            art: '<rect x="60" y="300" width="320" height="520" fill="#4a3a2e" stroke="' + INK + '" stroke-width="5"/>' + wood(1120, '#7a4e2e') +
+              estekan(540, 1180, 500, '#8a2b16', { level: 0.84, sc: '#f4efe6' }) +
+              '<g stroke="#fff" stroke-width="34" fill="none" stroke-linecap="round" opacity=".85"><path d="M540,590 C600,540 690,600 740,560 C770,535 760,495 728,505"/><path d="M540,590 C480,540 390,600 340,560 C310,535 320,495 352,505"/></g><path d="M520,660 c-20,-20 10,-40 -10,-60 M560,660 c20,-20 -10,-40 10,-60" stroke="#fff" stroke-width="6" fill="none" opacity=".6"/>',
+            txt: TL(540, 300, 76, ['دفعه‌ی بعد که', 'چای لاهیجان خوردی…'], 1.3) + T(540, 1390, 110, 'یادش کن ☕️'),
+            cam: BL(540, 1620, 'لوپ ← ۲-۰۱')
+          };
+        }
+      }
+    ]
+  },
+  // ============================== REEL 3 ==============================
+  {
+    id: 3, name: 'برگی', title: 'این چای ۳ سال منتظر این لحظه بود… و تو گذاشتی یخ کنه',
+    accent: '#3F6B25',
+    spec: [
+      ['مدت', '۳۱ ثانیه · ۹۳۰ فریم · ۳۰fps · ۱۰۸۰×۱۹۲۰'],
+      ['موسیقی', '۹۰ BPM، پیانو و سلستای بامزه مثل انیمیشن‌های خانوادگی. در ۳-۱۱ موسیقی با یه «خش» قطع میشه و جاش صدای یخ زدن میاد.'],
+      ['گوینده', 'برگی: صدای کارتونی شاد و کوچیک، فارسی تهرانی. در ElevenLabs با Voice Design بسازید و بعد ذخیره کنید که تو همه‌ی قسمت‌ها یکی باشه.'],
+      ['فونت', 'لاله‌زار برای تیترها، وزیرمتن ۸۰۰ برای زیرنویس و کارت مکان.'],
+      ['شخصیت', 'برگی (کاراکترشیت لازمه)، دست چای‌چین گیلانی، دست کاربر، نارنجی (کامئو در ۳-۰۸).'],
+      ['ساخت', 'تبدیل تصویر به ویدیو با AI. اول کاراکترشیت ثابت، بعد هر شات ۳ تا ۵ ثانیه تولید و برش. پرامپت‌ها در scenarios.md.'],
+      ['لوپ', '۱۰ فریم آخر ۳-۱۱ دقیقاً همون ترکیب فریم ۱ از ۳-۰۱ه.']
+    ],
+    palette: [['#7DBB4A', 'برگی'], ['#3F6B25', 'سبز تیره'], ['#B0652E', 'مسی'], ['#8A2B16', 'یاقوتی چای'], ['#1D2230', 'شب'], ['#9FD0FF', 'نور گوشی']],
+    post: {
+      caption: 'بفرست برای اون کسی که چاییش همیشه یخ می‌کنه 🥶☕️',
+      pin: 'راستشو بگو، الان چاییت یخ کرده؟ 😅',
+      tags: '#چای #چای_لاهیجان #انیمیشن #گیلان #طنز',
+      alt: 'اگه چاییت یخ کرده، این ویدیو برای توئه 🥶'
+    },
+    shots: [
+      {
+        t: [0, 2.5], shot: 'نزدیک (CU)، هم‌سطح میز', cam: 'پوش‌این آهسته به سطح چای (۱۰۰ → ۱۱۵٪).',
+        act: 'شب، میز کار. استکان چای کنار گوشی روشن داره سرد میشه و بخارش کم‌جونه. روی سطح چای یه صورت کوچیک غمگین ظاهر میشه و پلک می‌زنه.',
+        anim: 'صورت در ۱۲ فریم از موج سطح چای شکل می‌گیره و در فریم ۵۰ پلک می‌زنه. بخار: ۲ رشته‌ی نازک که قطع میشن.',
+        txt: '«این چای ۳ سال» / «منتظر این لحظه بود…». لاله‌زار ۸۰px، سفید.',
+        vo: '(برگی، آروم و غمگین) این چای سه سال منتظر این لحظه بود…',
+        sfx: 'تیک‌تاک ساعت دیواری و یه نوتیف خیلی دور.',
+        tr: 'فلش‌بک: صفحه سفید میشه و با مه باز میشه (۱۰ فریم).',
+        d: function () {
+          var fc = '<circle cx="308" cy="975" r="9" fill="' + INK + '"/><circle cx="352" cy="975" r="9" fill="' + INK + '"/><path d="M314,1004 q16,-14 32,0" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
+          return {
+            bg: NIGHT,
+            art: '<ellipse cx="300" cy="700" rx="520" ry="520" fill="#ffcf8a" opacity=".12"/>' + wood(1150, '#5b3b26') + phone(620, 1010, 280, 500, 8, { glow: true }) +
+              estekan(330, 1310, 440, '#7a2f17', { level: 0.82, steam: true, steamOp: 0.22, inner: fc }),
+            txt: TL(540, 330, 80, ['این چای ۳ سال', 'منتظر این لحظه بود…'], 1.28),
+            cam: pushIn(220, 880, 220, 200, 'پوش‌این ۱۱۵٪')
+          };
+        }
+      },
+      {
+        t: [2.5, 5.5], shot: 'باز (WS) به متوسط', cam: 'کرین‌داون از آسمون به بوته (۴۰۰px در ۴۰ فریم، ease-in-out).',
+        act: 'طلوع مه‌آلود روی باغ‌های پلکانی لاهیجان. روی یه بوته برگی جوونه می‌زنه، خمیازه می‌کشه و دست‌برگ‌هاش رو کش میده.',
+        anim: 'جوونه در ۱۵ فریم از غنچه‌ی بسته باز میشه. خمیازه ۱۰ فریم. کش دادن با squash & stretch.',
+        txt: 'کارت مکان: «لاهیجان • ۶ صبح». وزیرمتن ۸۰۰، ۶۴px.',
+        vo: 'من برگی‌ام. تو لاهیجان به دنیا اومدم.',
+        sfx: 'پرنده‌ی صبح، باد و قطره‌ی شبنم. موسیقی (پیانو و سلستا) شروع میشه.',
+        tr: 'کات روی ضرب.',
+        d: function () {
+          return {
+            bg: '#f2e2c4',
+            art: '<circle cx="790" cy="560" r="100" fill="#ffd27a" stroke="' + INK + '" stroke-width="5"/>' + hills(1150) + mist(760, 0.6) + mist(1010, 0.45) +
+              bush(540, 1430, 1.4) + bargi(540, 1200, 1.0, { e: 'closed', m: 'yawn', arm: 40 }),
+            txt: T(540, 330, 64, 'لاهیجان • ۶ صبح', { ff: VZ, w: 800, f: '#2b2b2b', st: '#fff', sw: 12 }) + SUB('من برگی‌ام…'),
+            cam: arrow(990, 420, 990, 900, { solid: true, l: 'کرین‌داون', lx: 920, ly: 400 })
+          };
+        }
+      },
+      {
+        t: [5.5, 8.5], shot: 'باز، تایم‌لپس', cam: 'ثابت.',
+        act: 'بوته از کوچیک به بزرگ رشد می‌کنه (سال ۱، ۲، ۳). بالای هر مرحله بارون، مه و آفتاب.',
+        anim: 'در اجرای واقعی یه بوته تو یه کادره و تایم‌لپس فصل‌ها روش رد میشه (۳ فصل × ۳۰ فریم). شمارنده‌ی سال گوشه‌ی کادر با پاپ عوض میشه.',
+        txt: 'شمارنده: «سال ۱ ← ۲ ← ۳».',
+        vo: 'سه سال طول کشید تا بوته‌مون آماده‌ی چیدن بشه.',
+        sfx: 'بارون، بعد باد، بعد جیرجیرک (هر کدوم ۱ ثانیه).',
+        tr: 'کات.',
+        d: function () {
+          var art = '<rect x="0" y="1250" width="1080" height="670" fill="#cbb48a"/><path d="M0,1250 H1080" stroke="' + INK + '" stroke-width="6"/>' +
+            bush(830, 1180, 0.5) + bush(540, 1150, 0.8) + bush(250, 1100, 1.2) + bargi(250, 930, 0.35, { e: 'happy' }) +
+            '<g fill="#fff" stroke="' + INK + '" stroke-width="5"><circle cx="800" cy="700" r="50"/><circle cx="860" cy="690" r="60"/><circle cx="910" cy="715" r="40"/></g><path d="M800,780 l-14,40 M850,790 l-14,40 M900,780 l-14,40" stroke="#3d8bd9" stroke-width="8" stroke-linecap="round"/>' +
+            '<g fill="#fff" opacity=".9"><rect x="440" y="660" width="200" height="30" rx="15"/><rect x="470" y="710" width="160" height="26" rx="13"/><rect x="450" y="756" width="190" height="24" rx="12"/></g>' +
+            '<circle cx="250" cy="700" r="56" fill="#ffd27a" stroke="' + INK + '" stroke-width="5"/>';
+          for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4; art += '<path d="M' + (250 + Math.cos(a) * 76) + ',' + (700 + Math.sin(a) * 76) + ' L' + (250 + Math.cos(a) * 104) + ',' + (700 + Math.sin(a) * 104) + '" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/>'; }
+          return {
+            bg: '#e9efe4', art: art,
+            txt: T(540, 330, 72, 'سال ۱ ← ۲ ← ۳', { f: INK, st: '#fff' }) + T(830, 1380, 56, 'سال ۱', { f: INK, st: false }) + T(540, 1380, 56, 'سال ۲', { f: INK, st: false }) + T(250, 1380, 56, 'سال ۳', { f: INK, st: false }),
+            cam: arrow(730, 1360, 640, 1360) + arrow(440, 1360, 350, 1360) + BL(540, 500, 'در اجرا: یک بوته + تایم‌لپس ۳ فصل')
+          };
+        }
+      },
+      {
+        t: [8.5, 12], shot: 'نزدیک (CU)', cam: 'ثابت با لرزش دستی ملایم.',
+        act: 'دست یه چای‌چین گیلانی با آستین راه‌راه قرمز و سبز از بالا-راست میاد و برگی رو همراه دو برگش می‌چینه. چشمای برگی ستاره‌ای میشه.',
+        anim: 'دست در ۱۲ فریم وارد میشه، مکث می‌کنه و با یه کشش کوچیک (۴ فریم) می‌چینه. چشم‌ها با چرخش و برق ستاره‌ای میشن.',
+        txt: '«دو برگ و یک غنچه ✨». لاله‌زار ۸۴px.',
+        vo: 'انتخاب شدم! فقط بهترینا رو می‌چینن: دو برگ و یه غنچه!',
+        sfx: '«تق» نرم چیدن و «تینگ» برق چشم.',
+        tr: 'سبد جلوی دوربین میاد (wipe تیره).',
+        d: function () {
+          return {
+            bg: '#dfe9d2',
+            art: hills(1500, ['#c8dab8', '#aac793', '#8fb57a']) + bush(540, 1480, 1.6) + bargi(540, 1130, 1.1, { e: 'star', m: 'grin', arm: 20 }) +
+              spark(450, 1000, 26, '#f6b40e') + spark(640, 980, 20, '#f6b40e') + hand(600, 880, 1.0, 40, { stripes: true }),
+            txt: T(540, 330, 84, 'دو برگ و یک غنچه ✨', { f: '#fff', st: '#2f4a1f' }) + SUB('انتخاب شدم!…'),
+            cam: arrow(1040, 260, 820, 520, { l: 'ورود دست · ۱۲ فریم', lx: 820, ly: 600 })
+          };
+        }
+      },
+      {
+        t: [12, 13.5], shot: 'متوسط', cam: 'ثابت.',
+        act: 'کارخونه: برگی با عینک آفتابی روی سینی توری پژمرده‌سازی دراز کشیده و استراحت می‌کنه.',
+        anim: 'تنفس آروم (مقیاس ۱ → ۱٫۰۳). پنکه‌ی پشت کادر می‌چرخه.',
+        txt: '«یه کم استراحت… 😌».',
+        vo: 'یه کم استراحت…',
+        sfx: 'وزوز پنکه و یه آه آرامش.',
+        tr: 'کات ناگهانی روی ضرب.',
+        d: function () {
+          var art = '<rect x="0" y="0" width="1080" height="1920" fill="#d9d4c7"/>';
+          [620, 830].forEach(function (y) { art += '<path d="M140,' + y + ' L940,' + y + ' L980,' + (y + 80) + ' L100,' + (y + 80) + 'Z" fill="#b9b3a3" stroke="' + INK + '" stroke-width="5"/>'; });
+          art += '<circle cx="900" cy="440" r="90" fill="#eee" stroke="' + INK + '" stroke-width="6"/><path d="M900,440 l0,-70 M900,440 l60,35 M900,440 l-60,35" stroke="' + INK + '" stroke-width="16" stroke-linecap="round"/>';
+          art += '<path d="M60,1130 L1020,1130 L1070,1290 L10,1290Z" fill="#b9b3a3" stroke="' + INK + '" stroke-width="6"/>';
+          for (var x = 80; x < 1040; x += 44) art += '<path d="M' + x + ',1134 L' + (x - 16) + ',1286" stroke="' + INK + '" stroke-width="3" opacity=".35"/>';
+          art += '<ellipse cx="240" cy="1170" rx="60" ry="22" fill="#7dbb4a" stroke="' + INK + '" stroke-width="4"/><ellipse cx="860" cy="1180" rx="60" ry="22" fill="#7dbb4a" stroke="' + INK + '" stroke-width="4"/>' +
+            bargi(540, 1120, 0.85, { e: 'cool', m: 'smile', rot: -78, arm: -10, stem: false });
+          return { bg: '#d9d4c7', art: art, txt: T(540, 330, 80, 'یه کم استراحت… 😌', { f: '#fff', st: '#3a3a3a' }) + SUB('یه کم استراحت…'), cam: BL(540, 520, 'ثابت · تنفس ۱ → ۱٫۰۳') };
+        }
+      },
+      {
+        t: [13.5, 15.5], shot: 'باز، زاویه‌ی کمی پایین', cam: 'تعقیب سریع (whip) همراه برگی.',
+        act: 'دستگاه مالش: برگی روی غلتک‌ها مثل ترن هوایی دست‌ها بالا جیغ شادی می‌کشه. بقیه‌ی برگ‌ها دنبالش.',
+        anim: 'حرکت در مسیر قوس روی غلتک‌ها در ۱۸ فریم. خطوط سرعت. squash در پایین قوس.',
+        txt: '«ترن هوایی! 🎢». لاله‌زار ۹۶px.',
+        vo: 'بعد… ترن هوایی!',
+        sfx: 'جیغ شاد کارتونی و غرش ماشین.',
+        tr: 'پن سریع به راست.',
+        d: function () {
+          var art = '';
+          [[330, 1150], [760, 1150]].forEach(function (c) { art += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="210" fill="#9aa3ad" stroke="' + INK + '" stroke-width="7"/><circle cx="' + c[0] + '" cy="' + c[1] + '" r="40" fill="#6a737d" stroke="' + INK + '" stroke-width="5"/><path d="M' + (c[0] - 150) + ',' + (c[1] - 150) + ' L' + (c[0] + 150) + ',' + (c[1] + 150) + '" stroke="' + INK + '" stroke-width="4" opacity=".4"/>'; });
+          art += '<rect x="60" y="1380" width="960" height="40" fill="#555" stroke="' + INK + '" stroke-width="5"/>' + speed(820, 780, 4, 180, 0) +
+            bargi(690, 860, 0.9, { e: 'wide', m: 'grin', arm: 70, rot: -12, stem: false }) + '<ellipse cx="300" cy="920" rx="50" ry="20" fill="#7dbb4a" stroke="' + INK + '" stroke-width="4" transform="rotate(-20 300 920)"/><ellipse cx="420" cy="880" rx="50" ry="20" fill="#7dbb4a" stroke="' + INK + '" stroke-width="4"/>';
+          return { bg: '#cfd6dd', art: art, txt: T(540, 330, 96, 'ترن هوایی! 🎢') + SUB('بعد… ترن هوایی!'), cam: arrow(900, 700, 300, 760, { c: [600, 520], solid: true, l: 'تعقیب (whip) · ۱۸ فریم', ly: 540 }) };
+        }
+      },
+      {
+        t: [15.5, 18], shot: 'دو نیمه‌ی کادر', cam: 'ثابت.',
+        act: 'نیمه‌ی راست: برگی سبز و تازه. نیمه‌ی چپ: برگی مسی و برنزه با عینک آفتابی و ژست. فلش «اکسید شدن» بینشون.',
+        anim: 'در اجرای واقعی رنگ برگی در ۲۰ فریم از سبز به مسی میره (wipe رنگ از بالا) و بعد عینک از بالا روی چشمش میفته.',
+        txt: '«اینجا سبز بودم…» / «اینجا برنزه شدم 😎». برچسب‌ها: «سبز» و «برنزه 😎».',
+        vo: 'اینجا سبز بودم… اینجا برنزه شدم.',
+        sfx: 'جلز ولز (sizzle) و «چینگ» عینک.',
+        tr: 'کات.',
+        d: function () {
+          return {
+            bg: '#dfeed3',
+            art: '<rect x="0" y="0" width="540" height="1920" fill="#f1d9bd"/><path d="M540,0 V1920" stroke="' + INK + '" stroke-width="6"/>' +
+              bargi(810, 1000, 0.85, { e: 'happy', m: 'smile' }) + bargi(270, 1000, 0.85, { e: 'cool', m: 'smile', col: '#b0652e', dk: '#6b3a1a', arm: 30 }),
+            txt: TL(540, 300, 70, ['اینجا سبز بودم…', 'اینجا برنزه شدم 😎'], 1.3, { f: '#fff', st: '#3a2a1a' }) + T(810, 1330, 64, 'سبز', { f: '#3f6b25', st: '#fff' }) + T(270, 1330, 64, 'برنزه 😎', { f: '#6b3a1a', st: '#fff' }),
+            cam: arrow(700, 1200, 380, 1200, { l: 'اکسید شدن · ۲۰ فریم', ly: 1170 })
+          };
+        }
+      },
+      {
+        t: [18, 20.5], shot: 'مونتاژ: ۳ کات سریع', cam: 'هر کات ۰٫۸ ثانیه، روی ضرب.',
+        act: 'الف) برگی تو جعبه‌ی «چای بهاره‌ی لاهیجان» بسته‌بندی میشه و از بالای جعبه سرک می‌کشه. ب) کامیون از جاده‌ی کوهستانی رد میشه. ج) قفسه‌ی تره‌بار: نارنجی جعبه رو برمی‌داره (ایستر‌اگ).',
+        anim: 'هر کات یه حرکت کوتاه ۸ تا ۱۲ فریمی داره.',
+        txt: 'روی جعبه: «چای بهاره‌ی لاهیجان». متن دیگه‌ای نیست.',
+        vo: '(بی‌کلام؛ فقط برگی: «هوپ!»)',
+        sfx: 'چسب‌زدن جعبه، بوق کامیون، «دینگ» صندوق.',
+        tr: 'کات به داخل قوری.',
+        d: function () {
+          var c1 = 'm' + (uid++), c2 = 'm' + (uid++), c3 = 'm' + (uid++), art = '';
+          art += '<clipPath id="' + c1 + '"><rect x="70" y="240" width="940" height="400"/></clipPath><clipPath id="' + c2 + '"><rect x="70" y="680" width="940" height="400"/></clipPath><clipPath id="' + c3 + '"><rect x="70" y="1120" width="940" height="400"/></clipPath>';
+          art += '<g clip-path="url(#' + c1 + ')"><rect x="70" y="240" width="940" height="400" fill="#efe8da"/>' + bargi(540, 340, 0.45, { e: 'wide', m: 'o', stem: false }) + teaBox(330, 390, 420, 260, 'چای بهاره‌ی لاهیجان') + '<rect x="330" y="390" width="420" height="30" fill="#d9b45e" opacity=".8"/></g>';
+          art += '<g clip-path="url(#' + c2 + ')"><rect x="70" y="680" width="940" height="400" fill="#dbe8f0"/><g transform="translate(0 -320)">' + hills(1300) + '</g><rect x="70" y="1000" width="940" height="80" fill="#666"/>' + truck(560, 1000, 0.9) + speed(800, 900, 3, 160, 0) + '</g>';
+          art += '<g clip-path="url(#' + c3 + ')"><rect x="70" y="1120" width="940" height="400" fill="#f6efe2"/><rect x="70" y="1300" width="940" height="22" fill="#8a5a36"/><rect x="70" y="1480" width="940" height="22" fill="#8a5a36"/>' +
+            teaBox(120, 1190, 150, 110, 'چای') + teaBox(290, 1190, 150, 110, 'چای') + teaBox(450, 1370, 150, 110, 'چای') + NJ(640, 1150, 260, 'happy') + '</g>';
+          art += '<rect x="70" y="240" width="940" height="400" fill="none" stroke="' + INK + '" stroke-width="6"/><rect x="70" y="680" width="940" height="400" fill="none" stroke="' + INK + '" stroke-width="6"/><rect x="70" y="1120" width="940" height="400" fill="none" stroke="' + INK + '" stroke-width="6"/>';
+          return { bg: '#e8e4da', art: art, txt: '', cam: BL(960, 300, 'الف') + BL(960, 740, 'ب') + BL(960, 1180, 'ج') + BL(540, 1620, '۳ کات × ۰٫۸ ثانیه روی ضرب') };
+        }
+      },
+      {
+        t: [20.5, 24], shot: 'نزدیک، داخل قوری', cam: 'ثابت با شناوری ملایم (±۱۰px).',
+        act: 'برگی تو آب داغ قوری مثل جکوزی لم داده، حوله روی سر، چشم بسته و خوشحال. رنگ یاقوتی چای ازش تو آب پخش میشه.',
+        anim: 'پخش رنگ مثل دود (شبیه‌سازی مایع) در ۴۰ فریم. حباب‌ها پیوسته بالا میرن.',
+        txt: '«جکوزی ۹۰ درجه 🛁». لاله‌زار ۹۲px.',
+        vo: 'جکوزی نود درجه… همه‌ی عمرم برای همین لحظه بود…',
+        sfx: 'قل‌قل آب و یه آه آرامش.',
+        tr: 'ریختن چای (match cut با جهت جریان).',
+        d: function () {
+          var art = '<rect width="1080" height="1920" fill="#7a2416"/><ellipse cx="540" cy="1100" rx="620" ry="900" fill="#b5482a" opacity=".55"/><path d="M0,640 C200,610 400,660 600,630 S900,610 1080,640" stroke="#fff" stroke-width="7" opacity=".5" fill="none"/>' +
+            '<path d="M420,1180 C340,1300 400,1420 300,1560 M640,1180 C720,1300 660,1440 760,1560" stroke="#4a0f08" stroke-width="60" fill="none" opacity=".3" stroke-linecap="round"/>' +
+            bargi(540, 1060, 1.05, { e: 'closed', m: 'smile', col: '#8a4a24', dk: '#4a2a14', arm: 100, towel: true, stem: false });
+          [[260, 900, 22], [820, 860, 28], [700, 1300, 18], [330, 1330, 26], [900, 1180, 16], [180, 1150, 14]].forEach(function (b) { art += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/>'; });
+          return { bg: '#7a2416', art: art + steam(540, 600, 260, { o: 0.5 }), txt: T(540, 330, 92, 'جکوزی ۹۰ درجه 🛁') + SUB('…همه‌ی عمرم برای همین لحظه بود'), cam: BL(540, 1620, 'شناوری ملایم ±۱۰px') };
+        }
+      },
+      {
+        t: [24, 26.5], shot: 'متوسط، میز شب (هم‌ترکیب ۳-۰۱)', cam: 'ثابت.',
+        act: 'چای تازه با بخار قشنگ تو استکانه و برگی امیدوار به بالا نگاه می‌کنه. دست آدم میاد سمت استکان… ولی مسیرش عوض میشه و میره سراغ گوشی. نوتیف.',
+        anim: 'دست در ۲۰ فریم روی یه مسیر منحنی حرکت می‌کنه. نزدیک‌ترین فاصله به استکان در فریم ۱۲ه، بعد می‌چرخه سمت گوشی. نوتیف با پاپ.',
+        txt: 'حباب نوتیف: «۱ پیام جدید 🔔».',
+        vo: '(برگی) عه؟…',
+        sfx: '«دینگ» نوتیف.',
+        tr: 'تایم‌لپس سرد شدن.',
+        d: function () {
+          return {
+            bg: NIGHT,
+            art: '<ellipse cx="300" cy="700" rx="520" ry="520" fill="#ffcf8a" opacity=".12"/>' + wood(1150, '#5b3b26') + phone(680, 1010, 260, 470, 6, { glow: true }) +
+              estekan(380, 1310, 440, '#8a2b16', { level: 0.85, steam: true, steamOp: 0.8, inner: bargi(380, 966, 0.26, { e: 'up', m: 'smile', stem: false }) }) +
+              hand(990, 1080, 0.8, 90, { sleeve: '#4a5a7a' }) + '<rect x="560" y="850" width="460" height="110" rx="30" fill="#fff" stroke="' + INK + '" stroke-width="5"/>',
+            txt: T(790, 925, 46, '۱ پیام جدید 🔔', { f: INK, st: false, ff: VZ, w: 800 }) + SUB('عه؟…'),
+            cam: arrow(1060, 640, 870, 1000, { c: [480, 660], l: 'مسیر دست: نزدیک استکان، بعد گوشی', lx: 600, ly: 600 })
+          };
+        }
+      },
+      {
+        t: [26.5, 31], shot: 'نزدیک (CU)، همون ترکیب ۳-۰۱', cam: 'پوش‌این ملایم تا رسیدن به ترکیب دقیق ۳-۰۱.',
+        act: 'زمان تند میشه: بخار تموم میشه، دور استکان یخ می‌زنه و برگی تو چای مثل گوی برفی یخ می‌زنه. گوشی هنوز روشنه.',
+        anim: 'تایم‌لپس ۳۰ فریمی: بخار کم میشه و کریستال یخ از لبه‌ها رشد می‌کنه. متن پایانی با تأخیر ۱۵ فریمی و به رنگ زرد میاد.',
+        txt: '«…و تو هنوز» / «داری اسکرول می‌کنی 🥶». پایین: «برو چاییتو بخور.» (زرد #FFD27A).',
+        vo: '…و تو هنوز داری اسکرول می‌کنی. مثل همین الان. برو چاییتو بخور.',
+        sfx: 'قطع موسیقی با یه «خش» و صدای ترک خوردن یخ.',
+        tr: 'لوپ: ۱۰ فریم آخر با فریم ۱ از ۳-۰۱ یکیه (یخ به سطح چای سرد ذوب میشه).',
+        d: function () {
+          var art = '<ellipse cx="300" cy="700" rx="520" ry="520" fill="#9fd0ff" opacity=".08"/>' + wood(1150, '#3e3242') + phone(620, 1010, 280, 500, 8, { glow: true }) +
+            estekan(330, 1310, 440, '#5a2a1a', { level: 0.82, inner: bargi(330, 965, 0.28, { e: 'frozen', m: 'wobble', stem: false, col: '#9cc7d8', dk: '#4a7a8a' }) }) +
+            '<path d="M196,872 l18,-28 l18,28 l18,-24 l18,24 l18,-30 l18,30 l18,-24 l18,24 l18,-28 l18,28 l18,-22 l18,22" stroke="#fff" stroke-width="8" fill="none" stroke-linejoin="round"/>' +
+            '<path d="M140,1330 l10,40 l10,-40 M210,1334 l8,30 l8,-30 M440,1334 l10,46 l10,-46 M500,1330 l8,30 l8,-30" stroke="#dff3ff" stroke-width="6" fill="#dff3ff"/>' +
+            snow(150, 640, 1.2) + snow(520, 600, 0.9) + snow(900, 700, 1.1) + snow(860, 1040, 0.8) + snow(120, 980, 0.7);
+          return {
+            bg: '#141a2a', art: art,
+            txt: TL(540, 320, 74, ['…و تو هنوز', 'داری اسکرول می‌کنی 🥶'], 1.3) + T(540, 1450, 90, 'برو چاییتو بخور.', { f: '#FFD27A', st: '#1b1b1b' }),
+            cam: BL(540, 1620, 'لوپ ← ۳-۰۱ (هم‌ترکیب)')
+          };
+        }
+      }
+    ]
+  },
+  // ============================== REEL 4 ==============================
+  {
+    id: 4, name: 'ما ایرانیا و چای', title: 'انگلیسیا ساعت ۵ چای می‌خورن… ما ایرانیا؟',
+    accent: '#8C1C13',
+    spec: [
+      ['مدت', '۲۸ ثانیه · ۸۴۰ فریم · ۳۰fps · ۱۰۸۰×۱۹۲۰'],
+      ['موسیقی', '۱۲۰ BPM، تمبک و دف ساده. هر موقعیت ۲ ثانیه = ۴ ضربه. استینگر «چای.» (قل سماور + جرینگ استکان) همیشه دقیقاً روی ضرب سوم.'],
+      ['گوینده', 'راوی مرد با لحن خشک و بی‌تفاوت (deadpan). کلمه‌ی «چای.» فقط یه بار ضبط و همه‌جا همون استفاده بشه تا مثل یه صدای تکراری جا بیفته. صدای بچه و مامان در ۴-۱۱.'],
+      ['فونت', 'لاله‌زار برای تیترها و قرص «چای.»، وزیرمتن ۸۰۰ برای حباب‌ها.'],
+      ['قرص «چای.»', 'همیشه یه جا: مرکز (۵۴۰، ۱۳۳۵)، ۴۰۰×۱۷۰px، #8C1C13. ورود با پاپ ۰ → ۱۱۵٪ → ۱۰۰٪ در ۶ فریم، خروج ۴ فریم قبل از کات.'],
+      ['شخصیت', 'خانواده‌ی کارتونی (مامان، بابا، بچه، جوون)، سماور ابرقهرمان، نارنجی (کامئو در ۴-۰۴).'],
+      ['ساخت', 'وکتور دوبعدی هم‌سبک mascot/narenji.js با GSAP. نیازی به AI نیست.']
+    ],
+    palette: [['#8C1C13', 'قرص چای'], ['#26221E', 'جوهر'], ['#FFDCB5', 'آشپزخونه'], ['#CFE3F7', 'صبح'], ['#F6D6D6', 'قهر'], ['#151A30', 'نصف‌شب']],
+    post: {
+      caption: 'کدوم موقعیت رو جا انداختم؟ 😂 تگ کن اون کسی که روزی ۱۰ تا چای می‌خوره',
+      pin: 'بهترین کامنت‌ها میرن تو قسمت ۲ 👀',
+      tags: '#چای #ایرانی #طنز #خانواده #چای_نبات',
+      alt: 'ایرانیا برای هر چیزی یه جواب دارن: چای.'
+    },
+    shots: [
+      {
+        t: [0, 2], shot: 'دو نیمه‌ی افقی (بالا و پایین)', cam: 'ثابت.',
+        act: 'بالا: خانم انگلیسی با انگشت کوچیکِ بالا، فنجون و ساعت ۵. پایین: مراسم چای ژاپنی، آروم و ساکت.',
+        anim: 'هر نیمه با slide از کنار میاد (۶ فریم). حرکت‌ها خیلی آروم و مؤدبانه‌ن.',
+        txt: 'بالا: «انگلیسیا: ساعت ۵ ☕️». پایین: «ژاپنیا: با مراسم 🍵».',
+        vo: 'انگلیسیا: ساعت پنج. ژاپنیا: با مراسم.',
+        sfx: 'کوارتت زهی آروم، بعد فلوت شاکوهاچی.',
+        tr: 'کادر مثل کاغذ جر می‌خوره (۴ فریم).',
+        d: function () {
+          return {
+            bg: '#e9e2f5',
+            art: '<rect x="0" y="960" width="1080" height="960" fill="#e3f0dc"/><path d="M0,960 H1080" stroke="' + INK + '" stroke-width="8"/>' + clockA(870, 330, 95, 5, 0) +
+              person(470, 560, 1.9, { hat: 'fancy', col: '#9fb7e6', e: 'closed', m: 'smile', h: 3.6 }) +
+              '<ellipse cx="660" cy="700" rx="70" ry="16" fill="#fff" stroke="' + INK + '" stroke-width="5"/><path d="M610,630 h100 q0,64 -50,64 q-50,0 -50,-64Z" fill="#fff" stroke="' + INK + '" stroke-width="5"/><path d="M724,660 l44,-34" stroke="#f0cfae" stroke-width="16" stroke-linecap="round"/>' +
+              person(540, 1300, 1.6, { col: '#5e7f5e', h: 3.1, e: 'closed', m: 'flat', hair: '#222' }) + '<rect x="300" y="1540" width="480" height="34" rx="8" fill="#8a5a36" stroke="' + INK + '" stroke-width="5"/><path d="M560,1470 h120 q0,66 -60,66 q-60,0 -60,-66Z" fill="#4f7d38" stroke="' + INK + '" stroke-width="5"/>',
+            txt: T(540, 880, 64, 'انگلیسیا: ساعت ۵ ☕️', { f: INK, st: '#fff' }) + T(540, 1100, 64, 'ژاپنیا: با مراسم 🍵', { f: INK, st: '#fff' }),
+            cam: arrow(20, 480, 160, 480, { solid: true }) + arrow(1060, 1420, 920, 1420, { solid: true }) + BL(160, 420, 'اسلاید ۶ فریم')
+          };
+        }
+      },
+      {
+        t: [2, 3.5], shot: 'باز، آشپزخونه', cam: 'لرزش دوربین ±۱۲px در ۸ فریم.',
+        act: 'آشپزخونه‌ی شلوغ ایرانی: سماور بزرگ وسط کادر داره می‌لرزه و استکان‌ها روی سینی بالا پایین می‌پرن.',
+        anim: 'لرزش سماور ±۶° با فرکانس بالا. استکان‌ها با جهش تصادفی ۴ فریمی.',
+        txt: '«ما ایرانیا؟». لاله‌زار ۱۴۰px.',
+        vo: 'ما ایرانیا؟…',
+        sfx: 'موسیقی کلاسیک ناگهان قطع میشه (خش صفحه) و ضرب تمبک شروع میشه.',
+        tr: 'کات روی ضرب.',
+        d: function () {
+          var art = '';
+          for (var x = 0; x < 1080; x += 120) art += '<path d="M' + x + ',0 V1920" stroke="#e8b98a" stroke-width="3"/>';
+          for (var y = 0; y < 1920; y += 120) art += '<path d="M0,' + y + ' H1080" stroke="#e8b98a" stroke-width="3"/>';
+          art += samovar(540, 1020, 1.25, { steam: true }) + shake(540, 960, 330) + tray(540, 1420, 560, 4);
+          return { bg: '#ffdcb5', art: art, txt: T(540, 380, 140, 'ما ایرانیا؟', { f: '#fff', st: '#8C1C13', sw: 24 }), cam: BL(540, 540, 'لرزش دوربین ±۱۲px · ۸ فریم') };
+        }
+      },
+      {
+        t: [3.5, 5.5], shot: 'متوسط، اتاق خواب', cam: 'ثابت.',
+        act: 'صبح زود: یکی با چشمای نیمه‌باز تو تخته. ساعت ۰۶:۰۰. یه دست سینی چای رو از کنار کادر سُر میده جلوش.',
+        anim: 'سینی در ۸ فریم سُر می‌خوره تو. قرص «چای.» روی ضرب سوم با پاپ میاد.',
+        txt: '«بیدار شدی؟» · قرص: «چای.».',
+        vo: 'بیدار شدی؟ چای.',
+        sfx: 'زنگ ساعت و استینگر «چای.».',
+        tr: 'کات روی ضرب اول.',
+        d: function () {
+          return {
+            bg: '#cfe3f7',
+            art: '<rect x="120" y="420" width="300" height="300" fill="#ffe7b0" stroke="' + INK + '" stroke-width="6"/><path d="M270,420 V720 M120,570 H420" stroke="' + INK + '" stroke-width="5"/>' +
+              '<rect x="720" y="950" width="240" height="220" fill="#a37a52" stroke="' + INK + '" stroke-width="6"/>' + clockD(840, 890, 0.85, '06:00') +
+              '<rect x="80" y="1040" width="620" height="320" rx="30" fill="#7fa7d9" stroke="' + INK + '" stroke-width="6"/><rect x="110" y="950" width="260" height="120" rx="40" fill="#fff" stroke="' + INK + '" stroke-width="6"/>' +
+              person(260, 1000, 1.4, { e: 'half', m: 'flat', hair: '#4a3020', h: 1.5 }) + '<rect x="80" y="1090" width="620" height="270" rx="30" fill="#5e86c4" stroke="' + INK + '" stroke-width="6"/>' +
+              '<ellipse cx="600" cy="1190" rx="160" ry="30" fill="#c9a25a" stroke="' + INK + '" stroke-width="5"/>' + estekan(600, 1185, 200, '#8a2b16', { saucer: false, steam: true }),
+            txt: T(540, 380, 96, 'بیدار شدی؟', { f: '#fff', st: INK }) + PILL('چای.'),
+            cam: arrow(1060, 1180, 790, 1180, { l: 'سُر خوردن · ۸ فریم', lx: 900, ly: 1130 })
+          };
+        }
+      },
+      {
+        t: [5.5, 7.5], shot: 'باز، دم در', cam: 'ثابت.',
+        act: 'زنگ در. سماور با شنل قرمز مثل ابرقهرمان روشن میشه. مهمونا دم درن. نارنجی تو ظرف میوه نشسته (ایستر‌اگ).',
+        anim: 'سماور یه پرش کوچیک می‌کنه و شنلش تو باد تکون می‌خوره. خطوط «دینگ دانگ».',
+        txt: '«مهمون اومد؟» · «چای.».',
+        vo: 'مهمون اومد؟ چای.',
+        sfx: 'دینگ دانگ، «ووش» ابرقهرمانی و استینگر.',
+        tr: 'کات.',
+        d: function () {
+          return {
+            bg: '#ffe9c9',
+            art: door(720, 520, 300, 740, true) + person(820, 800, 1.3, { sil: '#555' }) + person(930, 820, 1.2, { sil: '#6a6a6a' }) +
+              '<path d="M380,760 L250,1180 L690,1180 L560,760Z" fill="#d8373a" stroke="' + INK + '" stroke-width="6"/>' + samovar(470, 920, 0.75, { steam: true }) +
+              '<path d="M300,700 l-40,-30 M640,700 l40,-30 M280,860 l-50,0 M660,860 l50,0" stroke="' + INK + '" stroke-width="8" stroke-linecap="round"/>' +
+              NJ(80, 1010, 180, 'happy') + '<path d="M50,1150 h260 q0,80 -130,80 q-130,0 -130,-80Z" fill="#c9a25a" stroke="' + INK + '" stroke-width="6"/>',
+            txt: T(540, 330, 96, 'مهمون اومد؟', { f: '#fff', st: INK }) + T(870, 470, 52, 'دینگ دانگ!', { f: '#8C1C13', st: '#fff' }) + PILL('چای.'),
+            cam: BL(180, 990, 'ایستر‌اگ')
+          };
+        }
+      },
+      {
+        t: [7.5, 9.5], shot: 'متوسط، سر سفره', cam: 'ثابت.',
+        act: 'بعد از کباب: بابا لم داده و کمربندش بازه. سفره پر از بشقاب خالی و سیخه.',
+        anim: 'شکم با تنفس سنگین بالا پایین میره.',
+        txt: '«غذا سنگین بود؟» · «چای.».',
+        vo: 'غذا سنگین بود؟ چای.',
+        sfx: 'یه آه سنگین و استینگر.',
+        tr: 'کات.',
+        d: function () {
+          return {
+            bg: '#fff1d6',
+            art: person(700, 760, 1.7, { e: 'closed', m: 'smile', col: '#8fae7a', h: 3.6, mustache: true, hair: '#333' }) + '<ellipse cx="700" cy="980" rx="160" ry="120" fill="#8fae7a" stroke="' + INK + '" stroke-width="6"/><rect x="560" y="1000" width="280" height="30" fill="#5a3a1a"/><rect x="680" y="990" width="44" height="50" rx="6" fill="#d9b45e" stroke="' + INK + '" stroke-width="4"/>' +
+              '<rect x="60" y="1040" width="960" height="200" rx="10" fill="#f4e2c0" stroke="#c0392b" stroke-width="10"/>' +
+              '<ellipse cx="220" cy="1130" rx="110" ry="40" fill="#fff" stroke="' + INK + '" stroke-width="5"/><ellipse cx="440" cy="1160" rx="110" ry="40" fill="#fff" stroke="' + INK + '" stroke-width="5"/><path d="M620,1190 L960,1090" stroke="#999" stroke-width="10" stroke-linecap="round"/><circle cx="700" cy="1166" r="16" fill="#8a4a24"/><circle cx="760" cy="1148" r="16" fill="#8a4a24"/>',
+            txt: T(540, 330, 90, 'غذا سنگین بود؟', { f: '#fff', st: INK }) + PILL('چای.'),
+            cam: ''
+          };
+        }
+      },
+      {
+        t: [9.5, 11.5], shot: 'نزدیک (CU)', cam: 'ثابت.',
+        act: 'سردرد: مامان با دستمال بسته به پیشونی، صورتش از درد جمع شده.',
+        anim: 'خطوط درد دور سر با پالس دوضربی.',
+        txt: '«سرت درد می‌کنه؟» · «چای.».',
+        vo: 'سرت درد می‌کنه؟ چای.',
+        sfx: 'یه «آخ» کوتاه و استینگر.',
+        tr: 'کات.',
+        d: function () {
+          return {
+            bg: '#e8e3f8',
+            art: person(540, 800, 2.4, { scarf: '#7b5ea7', col: '#7b5ea7', e: 'sad', m: 'wince', band: true }) +
+              '<path d="M300,620 l-30,-20 l20,-20 l-30,-20 M780,620 l30,-20 l-20,-20 l30,-20 M260,800 l-40,0 M820,800 l40,0" stroke="' + INK + '" stroke-width="8" fill="none" stroke-linecap="round"/>',
+            txt: T(540, 330, 90, 'سرت درد می‌کنه؟', { f: '#fff', st: INK }) + PILL('چای.'),
+            cam: BL(540, 470, 'پالس خطوط درد: ۲ ضرب')
+          };
+        }
+      },
+      {
+        t: [11.5, 14.5], shot: 'متوسط دونفره', cam: 'ثابت.',
+        act: 'قهر: زن و شوهر پشت به هم روی مبل نشستن. بابا قاشق رو با تمام قدرت تو استکان هم می‌زنه.',
+        anim: 'قاشق سه ضربه‌ی بلند روی سه ضرب می‌زنه و هر «دینگ!» از قبلی بزرگ‌تره.',
+        txt: '«قهری؟» · «…ولی با صدای قاشق بلند» · قرص «چای…».',
+        vo: 'قهری؟ چای… ولی با صدای قاشق بلند.',
+        sfx: 'دینگ! دینگ! دینگ!، هر بار بلندتر، و استینگر.',
+        tr: 'کات.',
+        d: function () {
+          return {
+            bg: '#f6d6d6',
+            art: sofa(140, 1050, 800, 380, '#c96a5a') + person(390, 800, 1.6, { e: 'angry', m: 'flat', mustache: true, col: '#6a7fa8', hair: '#333', h: 3.4 }) +
+              person(720, 800, 1.6, { e: 'angry', m: 'flat', scarf: '#3f7f6f', col: '#3f7f6f', h: 3.4 }) + estekan(200, 1010, 180, '#8a2b16') +
+              '<path d="M210,880 L244,760" stroke="' + INK + '" stroke-width="16" stroke-linecap="round"/><path d="M210,880 L244,760" stroke="#ccc" stroke-width="8" stroke-linecap="round"/>',
+            txt: T(540, 330, 96, 'قهری؟', { f: '#fff', st: INK }) + T(230, 720, 60, 'دینگ!', { f: '#8C1C13', st: '#fff', rot: -12 }) + T(170, 620, 72, 'دینگ!', { f: '#8C1C13', st: '#fff', rot: -18 }) + T(280, 510, 88, 'دینگ!!', { f: '#8C1C13', st: '#fff', rot: -8 }) +
+              T(540, 1180, 56, '…ولی با صدای قاشق بلند', { f: '#fff', st: INK }) + PILL('چای…', 420),
+            cam: ''
+          };
+        }
+      },
+      {
+        t: [14.5, 16.5], shot: 'متوسط', cam: 'ثابت.',
+        act: 'قبولی کنکور: جوون با گوشی‌ای که روش نوشته «قبول ✅» از جا می‌پره و کاغذرنگی می‌باره.',
+        anim: 'پرش با squash & stretch. کاغذرنگی ۲۰ فریم.',
+        txt: '«قبول شدی؟» · «چای.».',
+        vo: 'قبول شدی؟ چای.',
+        sfx: 'جیغ شادی، بوق و استینگر.',
+        tr: 'کات.',
+        d: function () {
+          return {
+            bg: '#d9f3e3',
+            art: confetti(7, 40, 420, 1200) + '<path d="M380,1000 L260,700 M700,1000 L820,700" stroke="#f0cfae" stroke-width="44" stroke-linecap="round"/>' +
+              person(540, 780, 2.2, { e: 'wide', m: 'open', col: '#e09a3a', hair: '#3a2a1a' }) + phone(770, 520, 150, 260, 15, { scr: '#fff', ui: false }),
+            txt: T(845, 665, 36, 'قبول ✅', { f: '#2e7d32', st: false, ff: VZ, w: 800, rot: 15 }) + T(540, 330, 96, 'قبول شدی؟', { f: '#fff', st: INK }) + PILL('چای.'),
+            cam: ''
+          };
+        }
+      },
+      {
+        t: [16.5, 18.5], shot: 'متوسط', cam: 'ثابت.',
+        act: 'سرماخوردگی: یکی تو پتو پیچیده، با دماغ قرمز و جعبه‌ی دستمال. استکان چای با نبات چوبی کنارش.',
+        anim: 'عطسه در فریم ۱۵ با یه لرزش کوچیک کادر.',
+        txt: '«سرما خوردی؟» · قرص پهن‌تر: «چای نبات.».',
+        vo: 'سرما خوردی؟ چای نبات.',
+        sfx: 'عطسه و استینگر.',
+        tr: 'کات.',
+        d: function () {
+          return {
+            bg: '#dfe9f3',
+            art: '<ellipse cx="480" cy="760" rx="150" ry="170" fill="#c7a46a" stroke="' + INK + '" stroke-width="6"/>' + person(480, 760, 2.0, { e: 'half', m: 'frown', nose: true, col: '#9a9a9a' }) +
+              '<path d="M240,1250 L300,880 Q480,820 660,880 L720,1250Z" fill="#c7a46a" stroke="' + INK + '" stroke-width="6"/>' +
+              '<rect x="80" y="1060" width="200" height="140" rx="10" fill="#7fb0e0" stroke="' + INK + '" stroke-width="5"/><path d="M150,1060 q30,-70 60,0" fill="#fff" stroke="' + INK + '" stroke-width="5"/>' +
+              estekan(860, 1080, 240, '#c07a2a', { level: 0.8 }) + '<path d="M884,780 L866,1010" stroke="#8a5a36" stroke-width="10" stroke-linecap="round"/><path d="M862,930 l20,-14 l14,20 l-8,24 l-22,6 Z M872,970 l18,-6 l8,18 l-16,12 Z" fill="#f2a530" stroke="' + INK + '" stroke-width="3"/>',
+            txt: T(540, 330, 90, 'سرما خوردی؟', { f: '#fff', st: INK }) + PILL('چای نبات.', 520),
+            cam: ''
+          };
+        }
+      },
+      {
+        t: [18.5, 21.5], shot: 'دو نیمه‌ی عمودی', cam: 'ثابت.',
+        act: 'راست: ساعت ۲۳:۰۰، با لبخند استکان دستشه. چپ: ساعت ۰۳:۰۰، همون آدم تو تخت با چشمای گرد و بیدار، ماه پشت پنجره.',
+        anim: 'نیمه‌ی چپ ۱ ثانیه بعد با wipe از راست به چپ میاد.',
+        txt: 'راست: «فقط یه چای کوچیک…». چپ: «خوابت نمی‌بره؟». قرص: «چای.».',
+        vo: 'فقط یه چای کوچیک… خوابت نمی‌بره؟ چای.',
+        sfx: 'جیرجیرک و استینگر.',
+        tr: 'کات.',
+        d: function () {
+          return {
+            bg: '#2b3150',
+            art: '<rect x="0" y="0" width="540" height="1920" fill="#151a30"/><path d="M540,0 V1920" stroke="' + INK + '" stroke-width="6"/>' +
+              clockD(810, 560, 0.8, '23:00') + person(810, 900, 1.5, { e: 'happy', m: 'smile', col: '#7fa7d9', hair: '#3a2a1a' }) + estekan(940, 1150, 150, '#8a2b16') +
+              '<rect x="100" y="430" width="280" height="260" fill="#0b0f20" stroke="' + INK + '" stroke-width="6"/><circle cx="300" cy="520" r="44" fill="#f3e6a0"/><circle cx="318" cy="506" r="40" fill="#0b0f20"/>' +
+              clockD(270, 800, 0.8, '03:00', true) + '<rect x="40" y="1050" width="470" height="200" rx="24" fill="#3b4a7a" stroke="' + INK + '" stroke-width="6"/>' + person(250, 1010, 1.2, { e: 'wide', m: 'flat', hair: '#3a2a1a', h: 1.2 }) + '<rect x="40" y="1090" width="470" height="160" rx="24" fill="#2c3a66" stroke="' + INK + '" stroke-width="6"/>',
+            txt: TL(810, 320, 52, ['فقط یه چای', 'کوچیک…'], 1.3, { f: '#fff', st: INK }) + TL(270, 320, 52, ['خوابت', 'نمی‌بره؟'], 1.3, { f: '#fff', st: INK }) + PILL('چای.'),
+            cam: arrow(520, 1500, 40, 1500, { l: 'وایپ نیمه‌ی چپ بعد از ۳۰ فریم', lx: 290, ly: 1470 })
+          };
+        }
+      },
+      {
+        t: [21.5, 25.5], shot: 'متوسط دونفره', cam: 'ثابت.',
+        act: 'بچه از مامان، که داره چای می‌ریزه، می‌پرسه. مامان بی‌خیال جواب میده.',
+        anim: 'حباب‌ها با پاپ میان. قبل از جواب مامان یه مکث ۱۰ فریمی هست. مامان همون موقع برای بچه چای می‌ریزه.',
+        txt: 'حباب بچه: «مامان، چرا ما انقدر چای می‌خوریم؟». حباب مامان: «بشین یه چای بخور، بعد بهت میگم.».',
+        vo: '(بچه) مامان، چرا ما انقدر چای می‌خوریم؟ (مامان) بشین یه چای بخور، بعد بهت میگم.',
+        sfx: 'صدای ریختن چای. قبل از جواب مامان، موسیقی یه ضرب ساکت میشه.',
+        tr: 'کات.',
+        d: function () {
+          return {
+            bg: '#ffe5cc',
+            art: person(330, 800, 2.1, { scarf: '#2e7d6b', col: '#2e7d6b', e: 'dot', m: 'smile' }) + person(860, 980, 1.3, { e: 'wide', m: 'open', hair: '#4a3020', col: '#e0b040' }) +
+              teapot(520, 1050, 1.0, { rot: 30 }) + '<path d="M652,1065 C668,1100 690,1130 700,1160" stroke="#8a2b16" stroke-width="10" fill="none" stroke-linecap="round"/>' + estekan(700, 1300, 200, '#8a2b16') +
+              bubble(420, 230, 620, 220, 840, 910, ['مامان، چرا ما', 'انقدر چای می‌خوریم؟'], 54) + bubble(40, 470, 560, 200, 330, 705, ['بشین یه چای بخور،', 'بعد بهت میگم.'], 50),
+            txt: '', cam: BL(540, 1500, 'مکث ۱۰ فریم قبل از جواب مامان')
+          };
+        }
+      },
+      {
+        t: [25.5, 28], shot: 'گرافیک، شبکه‌ی ۳×۳', cam: 'ثابت.',
+        act: 'کلاژ کوچیک همه‌ی موقعیت‌ها در یه شبکه‌ی ۳×۳. خونه‌ی آخر خالیه و توش علامت سؤاله.',
+        anim: 'خونه‌ها پشت سر هم پاپ می‌کنن (هر ۲ فریم یکی). علامت سؤال تپش داره.',
+        txt: '«کدوم موقعیت رو» / «جا انداختم؟ 👇».',
+        vo: 'کدوم موقعیت رو جا انداختم؟',
+        sfx: 'آخرین استینگر «چای.» دقیقاً روی فریم آخر.',
+        tr: 'لوپ: کات به ۴-۰۱.',
+        d: function () {
+          var em = ['⏰', '🚪', '🍢', '🤕', '😤', '🎓', '🤧', '🌙', '؟'], art = '';
+          em.forEach(function (e, i) {
+            var x = [690, 420, 150][i % 3], y = [520, 790, 1060][Math.floor(i / 3)], last = i === 8;
+            art += '<rect x="' + x + '" y="' + y + '" width="240" height="240" rx="28" fill="' + (last ? '#8C1C13' : '#fff') + '" stroke="' + INK + '" stroke-width="6"/>' +
+              T(x + 120, y + 165, last ? 150 : 110, e, { st: false, f: last ? '#fff' : INK, ff: last ? 'Lalezar, sans-serif' : '"Noto Color Emoji", "Apple Color Emoji", sans-serif' });
+          });
+          return { bg: '#fff3e0', art: art, txt: TL(540, 330, 80, ['کدوم موقعیت رو', 'جا انداختم؟ 👇'], 1.25, { f: '#fff', st: INK }), cam: BL(540, 1420, 'آخرین «چای.» روی فریم آخر') + BL(540, 1500, 'لوپ ← ۴-۰۱') };
+        }
+      }
+    ]
+  },
+  // ============================== REEL 5 ==============================
+  {
+    id: 5, name: 'سماورِ مادربزرگ', title: 'من چهل ساله برای این خونه چای دم می‌کنم…',
+    accent: '#C9A25A',
+    spec: [
+      ['مدت', '۴۰ ثانیه · ۱۲۰۰ فریم · ۳۰fps · ۱۰۸۰×۱۹۲۰'],
+      ['انتشار', '۲۷ تا ۲۹ آذر، تا فرستادن‌ها درست شب یلدا (دوشنبه ۳۰ آذر) به اوج برسه.'],
+      ['موسیقی', '۶۸ BPM، کمانچه و پیانوی آروم. در ۵-۰۵ کاملاً قطع میشه (۲ ثانیه سکوت، فقط وزوز سماور). در ۵-۰۷ با تار برمی‌گرده.'],
+      ['گوینده', 'صدای سماور: مرد یا زن مسن، گرم و آروم، کمی خش‌دار. سرعت طبیعی (۱٫۰).'],
+      ['دوربین', 'از ۵-۰۱ تا ۵-۰۷ کاملاً قفله. فقط انعکاس روی بدنه‌ی سماور عوض میشه. اولین و تنها حرکت دوربین پول‌بک ۵-۰۸ه.'],
+      ['ساخت', 'یه پلیت ثابت از سماور (AI یا سه‌بعدی). انعکاس‌ها جدا ساخته و با ماسک بدنه و افکت Bulge روی سماور کامپوزیت میشن.'],
+      ['برند', 'فقط نارنج روی سفره‌ی ۵-۰۸. هیچ لوگو یا تبلیغی وسط ریل نباشه.']
+    ],
+    palette: [['#C9A25A', 'برنج'], ['#B08A5A', 'سپیا'], ['#1E1510', 'شب گرم'], ['#B3262E', 'انار'], ['#FFC56B', 'شمع'], ['#9FD0FF', 'نور گوشی']],
+    post: {
+      caption: 'بفرست برای کسی که امشب باید پیشش باشی ❤️',
+      pin: 'یلدای پارسال پیش کی بودی؟',
+      tags: '#یلدا #شب_یلدا #سماور #نوستالژی #خانواده',
+      alt: 'این سماور ۴۰ ساله یه چیزی دیده که تو ندیدی…'
+    },
+    shots: [
+      {
+        t: [0, 4], shot: 'نزدیک (CU)، سماور تمام‌قد در کادر', cam: 'کاملاً ثابت (قفل تا ۵-۰۸).',
+        act: 'سماور قدیمی برنجی. روی بدنه‌ی براقش انعکاس خانواده‌ی امروزی دیده میشه: همه روی مبل و سرشون تو گوشی.',
+        anim: 'فقط بخار و قل‌قل آب حرکت دارن. نور گوشی‌ها روی صورت‌ها سوسو می‌زنه.',
+        txt: '«۴۰ سال، همه‌چی رو دیدم.». لاله‌زار ۶۴px، کرم، بالا (y≈۲۷۰).',
+        vo: '(سماور، آروم) من چهل ساله برای این خونه چای دم می‌کنم…',
+        sfx: 'قل‌قل سماور و تیک گوشی‌ها. کمانچه شروع میشه.',
+        tr: 'انعکاس با دیزالو آهسته (۲۰ فریم) سپیا میشه. خود سماور ثابت می‌مونه.',
+        d: function () { return { bg: '#1e1510', art: sam(RF.modern()), txt: T(540, 270, 64, '۴۰ سال، همه‌چی رو دیدم.', { f: '#f3ead6', st: '#1e1510' }) + SUB('من چهل ساله…'), cam: BL(540, 1660, 'دوربین قفل تا ۵-۰۸') }; }
+      },
+      {
+        t: [4, 9.5], shot: 'همون کادر، انعکاس: دهه‌ی ۶۰', cam: 'قفل.',
+        act: 'انعکاس سپیا: خواستگاری. عروس با سینی چای میاد، دستاش می‌لرزه و یه کم چای رو سینی می‌ریزه. داماد لبخند می‌زنه.',
+        anim: 'لرزش دست ±۳px با فرکانس بالا. قطره‌ی چای در ثانیه‌ی ۷ می‌چکه.',
+        txt: 'چیپ کوچیک بالا: «دهه‌ی ۶۰».',
+        vo: 'اولین چایی که دم کردم، برای خواستگاری بود. دستای عروس می‌لرزید.',
+        sfx: 'جرینگ استکان‌ها روی سینی و خنده‌ی آروم.',
+        tr: 'دیزالو ۲۰ فریمی.',
+        d: function () { return { bg: '#1e1510', art: sam(RF.khastegari(), { tint: '#b08a5a', tintOp: 0.45 }), txt: CHIP(540, 262, 'دهه‌ی ۶۰', 'rgba(0,0,0,.55)', '#f3ead6') + SUB('…دستای عروس می‌لرزید'), cam: '' }; }
+      },
+      {
+        t: [9.5, 14.5], shot: 'همون کادر، انعکاس: دهه‌ی ۷۰', cam: 'قفل.',
+        act: 'شب یلدا دور کرسی. آقاجون با دیوان حافظ، بچه‌ها دورش، انار و هندونه روی کرسی.',
+        anim: 'ورق خوردن دیوان، شعله‌ی شمع و تکون خوردن بچه‌ها.',
+        txt: 'چیپ: «دهه‌ی ۷۰».',
+        vo: 'هر شب یلدا، آقاجون فال حافظ می‌گرفت… و من قل‌قل می‌کردم.',
+        sfx: 'ورق کتاب و خنده‌ی بچه‌ها. تار وارد میشه.',
+        tr: 'دیزالو.',
+        d: function () { return { bg: '#1e1510', art: sam(RF.yalda(), { tint: '#c98a4a', tintOp: 0.22 }), txt: CHIP(540, 262, 'دهه‌ی ۷۰', 'rgba(0,0,0,.55)', '#f3ead6') + SUB('…آقاجون فال حافظ می‌گرفت'), cam: '' }; }
+      },
+      {
+        t: [14.5, 18.5], shot: 'همون کادر، انعکاس: دهه‌ی ۸۰', cam: 'قفل.',
+        act: 'تلویزیون قوطی، فوتبال. همه از جا می‌پرن. سینی پر از استکان.',
+        anim: 'پرش‌ها روی گل در ثانیه‌ی ۱۶. انعکاس کمی شلوغ و پرحرکت.',
+        txt: 'چیپ: «دهه‌ی ۸۰».',
+        vo: 'خونه همیشه شلوغ بود. سینی هیچ‌وقت خالی نمی‌موند.',
+        sfx: 'گزارش فوتبال قدیمی با صدای کم و فریاد «گل!».',
+        tr: 'دیزالو آهسته‌تر (۳۰ فریم) و تاریک شدن.',
+        d: function () { return { bg: '#1e1510', art: sam(RF.eighties(), { tint: '#d9c79a', tintOp: 0.18 }), txt: CHIP(540, 262, 'دهه‌ی ۸۰', 'rgba(0,0,0,.55)', '#f3ead6') + SUB('خونه همیشه شلوغ بود…'), cam: '' }; }
+      },
+      {
+        t: [18.5, 23.5], shot: 'همون کادر، انعکاس: دهه‌ی ۹۰', cam: 'قفل.',
+        act: 'سکوت. صندلی خالی آقاجون. روی سینی جای یه استکان خالیه.',
+        anim: 'هیچ حرکتی جز بخار نیست. نور ۱۵٪ کم میشه. ۲ ثانیه سکوت کامل قبل از جمله.',
+        txt: 'چیپ: «دهه‌ی ۹۰».',
+        vo: 'یه شب… یه استکان کم شد.',
+        sfx: 'موسیقی کاملاً قطع میشه. فقط وزوز سماور.',
+        tr: 'دیزالو ۲۰ فریمی.',
+        d: function () { return { bg: '#1e1510', art: sam(RF.empty(), { tint: '#000', tintOp: 0.4, steamOp: 0.35 }), txt: CHIP(540, 262, 'دهه‌ی ۹۰', 'rgba(0,0,0,.55)', '#f3ead6') + SUB('یه شب… یه استکان کم شد.'), cam: BL(540, 1660, '۲ ثانیه سکوت کامل') }; }
+      },
+      {
+        t: [23.5, 28], shot: 'همون کادر، انعکاس: امروز', cam: 'قفل.',
+        act: 'امروز: همه دور هم‌ان ولی سرشون تو گوشیه. سماور تنهایی قل می‌زنه و بخارش رو کسی نمی‌بینه.',
+        anim: 'بخار بیشتر و پررنگ‌تر از همیشه‌ست. نور گوشی‌ها سرد و آبیه.',
+        txt: 'چیپ: «امروز».',
+        vo: 'حالا همه هستن… ولی انگار هیچ‌کس نیست.',
+        sfx: 'تیک تایپ و صدای ویدیوهای کوتاه با صدای کم.',
+        tr: 'بدون کات، ادامه‌ی همون انعکاس.',
+        d: function () { return { bg: '#1e1510', art: sam(RF.modern(), { tint: '#3d6aa8', tintOp: 0.15, steamOp: 0.9 }), txt: CHIP(540, 262, 'امروز', 'rgba(0,0,0,.55)', '#f3ead6') + SUB('حالا همه هستن…'), cam: '' }; }
+      },
+      {
+        t: [28, 34], shot: 'همون کادر، انعکاس: امشب', cam: 'قفل، و در ۲۴ فریم آخر آماده‌ی پول‌بک.',
+        act: 'نوه سرش رو بالا میاره، گوشی رو برعکس روی میز می‌ذاره، برای مادربزرگ چای می‌ریزه و دیوان حافظ رو باز می‌کنه. مادربزرگ لبخند می‌زنه.',
+        anim: 'رنگ انعکاس در ۴۰ فریم از آبی سرد به نارنجی گرم میره.',
+        txt: 'متنی روی صفحه نیست.',
+        vo: '…تا امشب.',
+        sfx: 'تار برمی‌گرده، صدای ریختن چای.',
+        tr: 'دوربین برای اولین بار عقب می‌کشه (۲۴ فریم).',
+        d: function () { return { bg: '#1e1510', art: sam(RF.reconnect(), { tint: '#ffb050', tintOp: 0.18 }), txt: SUB('…تا امشب.'), cam: BL(540, 1660, 'رنگ: سرد ← گرم · ۴۰ فریم') }; }
+      },
+      {
+        t: [34, 40], shot: 'باز (WS)، اتاق واقعی', cam: 'پول‌بک ۱۰۰ → ۶۰٪ در ۲۴ فریم اول.',
+        act: 'دوربین از سماور عقب می‌کشه و سفره‌ی یلدای واقعی رو نشون میده: انار، هندونه، شمع، استکان‌ها و یه نارنج (نارنجی) که آروم کنار انار نشسته.',
+        anim: 'خط اول متن ۲۰ فریم بعد از توقف دوربین میاد و خط دوم ۱۵ فریم بعد از اون. نارنجی فقط یه بار پلک می‌زنه، بی‌صدا.',
+        txt: '«امشب یلداست.» (لاله‌زار ۹۶px) / «گوشی رو بذار کنار؛ یه چای بریز.» (۶۰px).',
+        vo: 'امشب یلداست. گوشی رو بذار کنار؛ یه چای بریز.',
+        sfx: 'کمانچه‌ی پایانی و ترق‌تروق شمع.',
+        tr: 'فید به سیاه (۱۰ فریم). این ریل لوپ نداره؛ پایانش احساسیه.',
+        d: function () {
+          return {
+            bg: '#2a1a12',
+            art: '<rect x="680" y="420" width="300" height="360" fill="#0f1530" stroke="' + INK + '" stroke-width="6"/><circle cx="860" cy="520" r="44" fill="#f3e6a0"/><path d="M830,420 V780 M680,600 H980" stroke="' + INK + '" stroke-width="5"/>' +
+              samovar(230, 860, 0.8, { steam: true }) + '<rect x="40" y="1150" width="1000" height="420" rx="14" fill="#e9d8b0" stroke="#b3262e" stroke-width="12"/>' +
+              pomegranate(470, 1230, 1.0) + pomegranate(580, 1270, 0.75) + melon(800, 1250, 0.9) + NJ(300, 1150, 150, 'neutral') + candle(950, 1250, 0.8) + tray(560, 1460, 380, 3) + book(220, 1400, 0.7),
+            txt: T(540, 330, 96, 'امشب یلداست.', { f: '#fff6e6', st: '#2a1a12' }) + T(540, 440, 60, 'گوشی رو بذار کنار؛ یه چای بریز.', { f: '#ffd27a', st: '#2a1a12' }),
+            cam: pullBack(90, 540, 280, 560, 'کادر قبلی')
+          };
+        }
+      }
+    ]
+  }
+];
+</script>
+<script>
+(function () {
+  var SAFE = '<g class="safe"><rect x="0" y="0" width="1080" height="210"/><rect x="0" y="1540" width="1080" height="380"/><rect x="940" y="880" width="140" height="660"/></g>';
+  function frameSVG(sc, label) {
+    var p = sc.d();
+    return '<svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + label + '"><rect width="1080" height="1920" fill="' + p.bg + '"/>' +
+      '<g filter="url(#rough)">' + p.art + '</g>' + (p.txt || '') + '<g>' + (p.cam || '') + '</g>' + SAFE + '</svg>';
+  }
+  function tc(t) { var m = Math.floor(t / 60), s = t - m * 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s.toFixed(1); }
+  function code(r, i) { return fa(r.id) + '-' + fa((i + 1 < 10 ? '0' : '') + (i + 1)); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  var main = document.getElementById('reels'), tabs = document.getElementById('tabs'), total = 0, html = '', tabHtml = '';
+  var store = {};
+  REELS.forEach(function (r) {
+    var dur = r.shots[r.shots.length - 1].t[1];
+    total += r.shots.length;
+    tabHtml += '<a href="#reel-' + r.id + '"><i style="background:' + r.accent + '"></i>ریل ' + fa(r.id) + ' · ' + r.name + '</a>';
+    var rib = r.shots.map(function (s, i) {
+      return '<a href="#s' + r.id + '-' + (i + 1) + '" style="flex:' + (s.t[1] - s.t[0]) + ' 1 0"><b>' + code(r, i) + '</b><small>' + (s.t[1] - s.t[0]).toFixed(1) + 's</small></a>';
+    }).join('');
+    var ticks = ''; var step = dur > 30 ? 10 : 5;
+    for (var k = 0; k <= dur; k += step) ticks += '<span>' + k + 's</span>';
+    if (dur % step) ticks += '<span>' + dur + 's</span>';
+    html += '<section class="reel" id="reel-' + r.id + '" style="--rc:' + r.accent + '">' +
+      '<div class="rh"><div><span class="rnum"><i style="background:' + r.accent + '"></i>ریل ' + fa(r.id) + ' · ' + fa(r.shots.length) + ' شات</span>' +
+      '<h2>' + r.name + '</h2><p class="ttl">هوک: «' + r.title + '»</p>' +
+      '<div class="pal">' + r.palette.map(function (p) { return '<span><i style="background:' + p[0] + '"></i>' + p[1] + ' <code>' + p[0] + '</code></span>'; }).join('') + '</div></div>' +
+      '<dl class="spec">' + r.spec.map(function (s) { return '<dt>' + s[0] + '</dt><dd>' + esc(s[1]) + '</dd>'; }).join('') + '</dl></div>' +
+      '<div class="ribbon-box"><div class="ribbon" aria-label="زمان‌بندی شات‌ها">' + rib + '</div><div class="ticks">' + ticks + '</div></div>' +
+      '<div class="panels">' + r.shots.map(function (s, i) {
+        var c = code(r, i), id = 's' + r.id + '-' + (i + 1);
+        store[id] = { r: r, s: s, c: c };
+        var fields = [['نما', s.shot], ['دوربین', s.cam], ['اکشن', s.act], ['انیمیشن', s.anim], ['متن', s.txt, 'txt'], ['گوینده', s.vo, 'vo'], ['صدا', s.sfx], ['ترنزیشن', s.tr]];
+        return '<article class="panel" id="' + id + '"><button class="frame" type="button" data-id="' + id + '" aria-label="بزرگ‌کردن کادر ' + c + '">' + frameSVG(s, 'کادر ' + c) + '</button>' +
+          '<div><div class="ph"><h3>' + c + '</h3><span class="tc">' + tc(s.t[0]) + ' → ' + tc(s.t[1]) + '</span><span class="fr">' + (s.t[1] - s.t[0]).toFixed(1) + 's · f' + Math.round(s.t[0] * 30) + '–' + (Math.round(s.t[1] * 30) - 1) + '</span></div>' +
+          '<dl class="f">' + fields.map(function (f) { return '<dt>' + f[0] + '</dt><dd' + (f[2] ? ' class="' + f[2] + '"' : '') + '>' + esc(f[1]) + '</dd>'; }).join('') + '</dl></div></article>';
+      }).join('') + '</div>' +
+      '<div class="post"><div><b>کپشن</b><code>' + esc(r.post.caption) + '</code></div><div><b>کامنت پین‌شده</b><code>' + esc(r.post.pin) + '</code></div><div><b>هشتگ</b><code>' + esc(r.post.tags) + '</code></div><div><b>هوک جایگزین برای Trial Reels</b><code>' + esc(r.post.alt) + '</code></div></div>' +
+      '</section>';
+  });
+  main.innerHTML = html;
+  tabs.insertAdjacentHTML('afterbegin', tabHtml);
+  document.getElementById('lede').textContent = 'برای هر ۵ ریل، ' + fa(total) + ' کادر کشیده شده. کنار هر کادر نما، حرکت دوربین، اکشن، انیمیشن با فریم و easing، متن روی صفحه، گوینده، صدا و ترنزیشن اومده. نوار زمان‌بندی هر ریل با مقیاس واقعی کشیده شده و با زدن روی هر شات به کادرش میری.';
+
+  var tog = document.getElementById('safe-toggle');
+  try { if (localStorage.getItem('sb-safe') === '0') { tog.checked = false; } } catch (e) {}
+  function applySafe() { document.body.classList.toggle('nosafe', !tog.checked); try { localStorage.setItem('sb-safe', tog.checked ? '1' : '0'); } catch (e) {} }
+  tog.addEventListener('change', applySafe); applySafe();
+
+  var lb = document.getElementById('lb'), big = document.getElementById('lb-big'), side = document.getElementById('lb-side'), last = null;
+  function open(id) {
+    var o = store[id]; if (!o) return;
+    big.innerHTML = frameSVG(o.s, 'کادر ' + o.c);
+    side.innerHTML = '<h3>' + o.c + '</h3><p class="tc">' + tc(o.s.t[0]) + ' → ' + tc(o.s.t[1]) + '</p><p><b>متن:</b> ' + esc(o.s.txt) + '</p><p><b>گوینده:</b> ' + esc(o.s.vo) + '</p>';
+    lb.hidden = false; document.getElementById('lb-close').focus();
+  }
+  function close() { lb.hidden = true; big.innerHTML = ''; if (last) last.focus(); }
+  main.addEventListener('click', function (e) { var b = e.target.closest('.frame'); if (b) { last = b; open(b.dataset.id); } });
+  document.getElementById('lb-close').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) close(); });
+})();
+</script>

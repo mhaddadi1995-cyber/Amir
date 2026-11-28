@@ -1,0 +1,197 @@
+<title>استوری‌بورد سری چای</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=JetBrains+Mono:wght@500&family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+/* Layout: a production binder. Sticky reel tabs; each reel is a sheet with a spec block, a timing ribbon drawn to scale, then 9:16 pencil frames with their shot notes beside them. RTL. */
+:root{
+  --bg:#e5e9e3; --sheet:#f7f8f5; --sheet2:#eef1ec; --ink:#19201a; --muted:#56625a; --line:#c6cec4;
+  --accent:#9f2a1b; --blue:#1d64c4; --safe:rgba(29,100,196,.10); --safe-line:rgba(29,100,196,.55);
+  --display:'Lalezar','Vazirmatn',sans-serif; --body:'Vazirmatn',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1310; --sheet:#171c18; --sheet2:#1e241f; --ink:#e3e9e2; --muted:#9aa69c; --line:#2d352f;
+  --accent:#ec7a63; --blue:#8bb8ff; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0f1310; --sheet:#171c18; --sheet2:#1e241f; --ink:#e3e9e2; --muted:#9aa69c; --line:#2d352f;
+  --accent:#ec7a63; --blue:#8bb8ff; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);direction:rtl;line-height:1.75;font-size:15px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sheet)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.25;text-wrap:balance;margin:0}
+header.top{padding-block:40px 24px}
+.eyebrow{color:var(--muted);font-weight:600;letter-spacing:.02em;margin:0 0 6px}
+h1{font-size:clamp(34px,6vw,60px)}
+.lede{max-width:68ch;margin:12px 0 0;color:var(--ink)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 22px;margin-top:22px;padding:16px 18px;background:var(--sheet);border:1px solid var(--line);border-radius:10px}
+.legend div{display:flex;gap:10px;align-items:flex-start;min-width:0;font-size:14px}
+.legend svg{flex:none;width:34px;height:22px;margin-top:3px}
+.legend b{font-weight:800}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sheet);border-block:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
+nav.tabs a{flex:none;display:flex;gap:8px;align-items:center;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;background:var(--bg)}
+nav.tabs a:hover,nav.tabs a:focus-visible{border-color:var(--ink);outline:none}
+nav.tabs a i{width:10px;height:10px;border-radius:50%;flex:none}
+nav.tabs label{flex:none;margin-inline-start:auto;display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer;padding-inline-start:12px}
+nav.tabs input{accent-color:var(--blue);width:16px;height:16px}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding-block:28px 64px}
+.reel{min-width:0;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,28px);scroll-margin-top:72px}
+.rh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 36px}
+@media (max-width:900px){.rh{grid-template-columns:minmax(0,1fr)}}
+.rnum{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--muted);font-size:14px}
+.rnum i{width:12px;height:12px;border-radius:50%}
+.rh h2{font-size:clamp(26px,4vw,40px);margin-top:4px}
+.rh .ttl{color:var(--muted);margin:6px 0 0;max-width:60ch}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pal span{display:flex;align-items:center;gap:6px;font-size:12px;padding:3px 10px 3px 4px;border:1px solid var(--line);border-radius:999px;background:var(--sheet2)}
+.pal span i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.25);flex:none}
+.pal code{font-family:var(--mono);font-size:11px;color:var(--muted);direction:ltr}
+dl.spec{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:14px}
+dl.spec dt{font-weight:800;color:var(--muted);white-space:nowrap}
+dl.spec dd{margin:0;min-width:0}
+.ribbon-box{margin-top:26px;overflow-x:auto}
+.ribbon{display:flex;min-width:640px;height:54px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--sheet2)}
+.ribbon a{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;border-inline-start:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:12px;line-height:1.3}
+.ribbon a:first-child{border-inline-start:0}
+.ribbon a:nth-child(odd){background:color-mix(in srgb,var(--rc) 14%,transparent)}
+.ribbon a:hover,.ribbon a:focus-visible{background:color-mix(in srgb,var(--rc) 30%,transparent);outline:none}
+.ribbon b{font-family:var(--display);font-weight:400;font-size:15px}
+.ribbon small{font-family:var(--mono);font-size:10px;color:var(--muted);direction:ltr}
+.ticks{display:flex;justify-content:space-between;min-width:640px;font-family:var(--mono);font-size:10px;color:var(--muted);direction:ltr;padding-top:4px}
+.panels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:16px;margin-top:22px}
+.panel{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;padding:14px;background:var(--sheet2);border:1px solid var(--line);border-radius:10px;scroll-margin-top:72px;align-items:start}
+@media (max-width:560px){.panel{grid-template-columns:120px minmax(0,1fr);gap:12px;padding:12px}}
+.frame{all:unset;display:block;cursor:zoom-in;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--line);position:sticky;top:76px}
+.frame:focus-visible{box-shadow:0 0 0 3px var(--blue)}
+.frame svg{display:block;width:100%;height:auto}
+.ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:6px}
+.ph h3{font-size:24px}
+.tc{font-family:var(--mono);font-size:12px;direction:ltr;color:var(--ink);font-variant-numeric:tabular-nums}
+.fr{font-family:var(--mono);font-size:11px;direction:ltr;color:var(--muted);font-variant-numeric:tabular-nums}
+dl.f{margin:0;display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px 10px;font-size:14px;line-height:1.7}
+@media (max-width:560px){dl.f{grid-template-columns:minmax(0,1fr);gap:0}dl.f dd{margin-bottom:8px}}
+dl.f dt{font-weight:800;color:var(--muted);font-size:12.5px;padding-top:2px}
+dl.f dd{margin:0;min-width:0}
+dl.f dd.vo{color:var(--accent);font-weight:600}
+dl.f dd.txt{background:var(--sheet);border:1px dashed var(--line);border-radius:6px;padding:2px 8px}
+.post{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:22px}
+.post div{background:var(--sheet2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.post b{display:block;font-size:12.5px;color:var(--muted);font-weight:800;margin-bottom:2px}
+.post code{font-family:var(--body);font-size:14px;word-break:break-word}
+.safe rect{fill:var(--safe);stroke:var(--safe-line);stroke-width:4;stroke-dasharray:14 10}
+body.nosafe .safe{display:none}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(10,12,10,.97);display:flex;align-items:center;justify-content:center;gap:24px;padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
+.lb[hidden]{display:none}
+.lb .big{height:min(92vh,1400px);aspect-ratio:9/16;max-width:100%;border-radius:8px;overflow:hidden;background:#fff}
+.lb .big svg{width:100%;height:100%;display:block}
+.lb .side{color:#eef2ec;max-width:340px;font-size:14px}
+.lb .side h3{font-size:30px;color:#fff}
+.lb .side .tc{color:#eef2ec}
+.lb button{all:unset;position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:max(14px,env(safe-area-inset-left,0px));cursor:pointer;color:#fff;font-weight:800;padding:8px 14px;border:1px solid rgba(255,255,255,.4);border-radius:999px}
+.lb button:focus-visible{outline:2px solid #fff}
+@media (max-width:760px){.lb .side{display:none}}
+footer{color:var(--muted);font-size:13px;padding-block:0 40px}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+  <p class="eyebrow">تره‌بار نارنجستان · سری چای · ۵ ریل انیمیشنی</p>
+  <h1>استوری‌بورد سری چای</h1>
+  <p class="lede" id="lede"></p>
+  <div class="legend">
+    <div><svg viewBox="0 0 34 22"><path d="M2,11 H26" stroke="var(--blue)" stroke-width="3" stroke-dasharray="5 4"/><path d="M20,5 L28,11 L20,17" stroke="var(--blue)" stroke-width="3" fill="none"/></svg><span><b>فلش خط‌چین آبی:</b> حرکت اجسام و شخصیت‌ها.</span></div>
+    <div><svg viewBox="0 0 34 22"><path d="M2,11 H26" stroke="var(--blue)" stroke-width="4"/><path d="M20,5 L28,11 L20,17" stroke="var(--blue)" stroke-width="3" fill="none"/></svg><span><b>فلش پررنگ آبی:</b> حرکت دوربین. کادر خط‌چین آبی یعنی قاب پایانی دوربین.</span></div>
+    <div><svg viewBox="0 0 34 22"><rect x="2" y="3" width="30" height="16" fill="var(--safe)" stroke="var(--safe-line)" stroke-width="2" stroke-dasharray="4 3"/></svg><span><b>نوار هاشور:</b> محدوده‌ی تقریبی رابط اینستاگرام (بالا ۲۱۰px، پایین ۳۸۰px، ستون دکمه‌ها ۱۴۰px). متن مهم بیرون از این نوارها میاد.</span></div>
+    <div><svg viewBox="0 0 34 22"><text x="17" y="16" text-anchor="middle" font-family="Lalezar, sans-serif" font-size="15" fill="currentColor">۱-۰۳</text></svg><span><b>شماره‌ی شات:</b> «۱-۰۳» یعنی ریل ۱، شات ۳. تایم‌کد به ثانیه، ۳۰ فریم بر ثانیه.</span></div>
+    <div><svg viewBox="0 0 34 22"><rect x="2" y="6" width="30" height="10" rx="3" fill="#111"/><text x="17" y="14.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-weight="800" font-size="7" fill="#fff">زیرنویس</text></svg><span><b>زیرنویس سوخته:</b> وزیرمتن ۸۰۰، ۵۴px، دورخط ۱۰px، کلمه‌به‌کلمه هم‌زمان با گوینده، روی y≈۱۴۷۰.</span></div>
+    <div><svg viewBox="0 0 34 22"><rect x="1" y="1" width="20" height="20" rx="3" fill="#f6f6f1" stroke="currentColor" stroke-width="1.5"/><path d="M14,8 L28,8 M24,4 L28,8 L24,12" stroke="currentColor" stroke-width="2" fill="none"/></svg><span><b>بزرگ‌نمایی:</b> روی هر کادر بزنید تا تمام‌قد باز بشه. Esc یا دکمه‌ی بستن برای برگشت.</span></div>
+  </div>
+</div></header>
+
+<nav class="tabs" aria-label="ریل‌ها"><div class="wrap" id="tabs">
+  <label for="safe-toggle"><input type="checkbox" id="safe-toggle" checked> نمایش محدوده‌ی امن</label>
+</div></nav>
+
+<main class="wrap" id="reels"></main>
+<footer class="wrap"><p>همه‌ی کادرها با مختصات واقعی ۱۰۸۰×۱۹۲۰ کشیده شدن؛ جای متن‌ها همون جاییه که تو ویدیو میاد. نقشه‌ها و آدم‌ها اسکیس‌ان و برای ترکیب‌بندی‌ان، نه طرح نهایی. سناریوی کامل و پرامپت‌ها: <code>narenjestan-reel/tea/scenarios.md</code></p></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="کادر بزرگ">
+  <button type="button" id="lb-close">بستن ✕</button>
+  <div class="big" id="lb-big"></div>
+  <div class="side" id="lb-side"></div>
+</div>
+
+<script>/*@@NARENJI@@*/</script>
+<script>/*@@DRAW@@*/</script>
+<script>/*@@DATA@@*/</script>
+<script>
+(function () {
+  var SAFE = '<g class="safe"><rect x="0" y="0" width="1080" height="210"/><rect x="0" y="1540" width="1080" height="380"/><rect x="940" y="880" width="140" height="660"/></g>';
+  function frameSVG(sc, label) {
+    var p = sc.d();
+    return '<svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + label + '"><rect width="1080" height="1920" fill="' + p.bg + '"/>' +
+      '<g filter="url(#rough)">' + p.art + '</g>' + (p.txt || '') + '<g>' + (p.cam || '') + '</g>' + SAFE + '</svg>';
+  }
+  function tc(t) { var m = Math.floor(t / 60), s = t - m * 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s.toFixed(1); }
+  function code(r, i) { return fa(r.id) + '-' + fa((i + 1 < 10 ? '0' : '') + (i + 1)); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  var main = document.getElementById('reels'), tabs = document.getElementById('tabs'), total = 0, html = '', tabHtml = '';
+  var store = {};
+  REELS.forEach(function (r) {
+    var dur = r.shots[r.shots.length - 1].t[1];
+    total += r.shots.length;
+    tabHtml += '<a href="#reel-' + r.id + '"><i style="background:' + r.accent + '"></i>ریل ' + fa(r.id) + ' · ' + r.name + '</a>';
+    var rib = r.shots.map(function (s, i) {
+      return '<a href="#s' + r.id + '-' + (i + 1) + '" style="flex:' + (s.t[1] - s.t[0]) + ' 1 0"><b>' + code(r, i) + '</b><small>' + (s.t[1] - s.t[0]).toFixed(1) + 's</small></a>';
+    }).join('');
+    var ticks = ''; var step = dur > 30 ? 10 : 5;
+    for (var k = 0; k <= dur; k += step) ticks += '<span>' + k + 's</span>';
+    if (dur % step) ticks += '<span>' + dur + 's</span>';
+    html += '<section class="reel" id="reel-' + r.id + '" style="--rc:' + r.accent + '">' +
+      '<div class="rh"><div><span class="rnum"><i style="background:' + r.accent + '"></i>ریل ' + fa(r.id) + ' · ' + fa(r.shots.length) + ' شات</span>' +
+      '<h2>' + r.name + '</h2><p class="ttl">هوک: «' + r.title + '»</p>' +
+      '<div class="pal">' + r.palette.map(function (p) { return '<span><i style="background:' + p[0] + '"></i>' + p[1] + ' <code>' + p[0] + '</code></span>'; }).join('') + '</div></div>' +
+      '<dl class="spec">' + r.spec.map(function (s) { return '<dt>' + s[0] + '</dt><dd>' + esc(s[1]) + '</dd>'; }).join('') + '</dl></div>' +
+      '<div class="ribbon-box"><div class="ribbon" aria-label="زمان‌بندی شات‌ها">' + rib + '</div><div class="ticks">' + ticks + '</div></div>' +
+      '<div class="panels">' + r.shots.map(function (s, i) {
+        var c = code(r, i), id = 's' + r.id + '-' + (i + 1);
+        store[id] = { r: r, s: s, c: c };
+        var fields = [['نما', s.shot], ['دوربین', s.cam], ['اکشن', s.act], ['انیمیشن', s.anim], ['متن', s.txt, 'txt'], ['گوینده', s.vo, 'vo'], ['صدا', s.sfx], ['ترنزیشن', s.tr]];
+        return '<article class="panel" id="' + id + '"><button class="frame" type="button" data-id="' + id + '" aria-label="بزرگ‌کردن کادر ' + c + '">' + frameSVG(s, 'کادر ' + c) + '</button>' +
+          '<div><div class="ph"><h3>' + c + '</h3><span class="tc">' + tc(s.t[0]) + ' → ' + tc(s.t[1]) + '</span><span class="fr">' + (s.t[1] - s.t[0]).toFixed(1) + 's · f' + Math.round(s.t[0] * 30) + '–' + (Math.round(s.t[1] * 30) - 1) + '</span></div>' +
+          '<dl class="f">' + fields.map(function (f) { return '<dt>' + f[0] + '</dt><dd' + (f[2] ? ' class="' + f[2] + '"' : '') + '>' + esc(f[1]) + '</dd>'; }).join('') + '</dl></div></article>';
+      }).join('') + '</div>' +
+      '<div class="post"><div><b>کپشن</b><code>' + esc(r.post.caption) + '</code></div><div><b>کامنت پین‌شده</b><code>' + esc(r.post.pin) + '</code></div><div><b>هشتگ</b><code>' + esc(r.post.tags) + '</code></div><div><b>هوک جایگزین برای Trial Reels</b><code>' + esc(r.post.alt) + '</code></div></div>' +
+      '</section>';
+  });
+  main.innerHTML = html;
+  tabs.insertAdjacentHTML('afterbegin', tabHtml);
+  document.getElementById('lede').textContent = 'برای هر ۵ ریل، ' + fa(total) + ' کادر کشیده شده. کنار هر کادر نما، حرکت دوربین، اکشن، انیمیشن با فریم و easing، متن روی صفحه، گوینده، صدا و ترنزیشن اومده. نوار زمان‌بندی هر ریل با مقیاس واقعی کشیده شده و با زدن روی هر شات به کادرش میری.';
+
+  var tog = document.getElementById('safe-toggle');
+  try { if (localStorage.getItem('sb-safe') === '0') { tog.checked = false; } } catch (e) {}
+  function applySafe() { document.body.classList.toggle('nosafe', !tog.checked); try { localStorage.setItem('sb-safe', tog.checked ? '1' : '0'); } catch (e) {} }
+  tog.addEventListener('change', applySafe); applySafe();
+
+  var lb = document.getElementById('lb'), big = document.getElementById('lb-big'), side = document.getElementById('lb-side'), last = null;
+  function open(id) {
+    var o = store[id]; if (!o) return;
+    big.innerHTML = frameSVG(o.s, 'کادر ' + o.c);
+    side.innerHTML = '<h3>' + o.c + '</h3><p class="tc">' + tc(o.s.t[0]) + ' → ' + tc(o.s.t[1]) + '</p><p><b>متن:</b> ' + esc(o.s.txt) + '</p><p><b>گوینده:</b> ' + esc(o.s.vo) + '</p>';
+    lb.hidden = false; document.getElementById('lb-close').focus();
+  }
+  function close() { lb.hidden = true; big.innerHTML = ''; if (last) last.focus(); }
+  main.addEventListener('click', function (e) { var b = e.target.closest('.frame'); if (b) { last = b; open(b.dataset.id); } });
+  document.getElementById('lb-close').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) close(); });
+})();
+</script>
