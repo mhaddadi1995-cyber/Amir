@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "DE_SKILL_ROOT=\"$CLAUDE_PROJECT_DIR/.claude/skills/design-engineering\" node \"$CLAUDE_PROJECT_DIR/.claude/hooks/design-check.mjs\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

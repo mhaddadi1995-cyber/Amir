@@ -1,0 +1,197 @@
+{
+  "version": 2,
+  "skills": {
+    "cut-mistakes": {
+      "source": "cryomon/hyperframes-student-kit",
+      "commit": "0d30152a82b9ceb93cfdd9bdbf46f0d5ab3cde86",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/cut-mistakes/SKILL.md",
+      "computedHash": "f7886e411efb7ec0cad51bcda89818e02040a5a2c567c6b622d14cf239457cf2",
+      "installMode": "copy"
+    },
+    "cut-silences": {
+      "source": "cryomon/hyperframes-student-kit",
+      "commit": "0d30152a82b9ceb93cfdd9bdbf46f0d5ab3cde86",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/cut-silences/SKILL.md",
+      "computedHash": "f91a368ac3ad9c2f65c1db08f2dab687bf5b6f68163e48b200e95a001f9a234c",
+      "installMode": "copy"
+    },
+    "design-engineering": {
+      "source": "AgentsORG/design-engineering",
+      "commit": "a79af5c5161dfa36a5cf2ab6423528936bc76df3",
+      "sourceType": "github",
+      "skillPath": "skills/design-engineering/SKILL.md",
+      "computedHash": "8259044fab74a89cdb3fd8516944be295e6599d8081762d99b0db992ea215666",
+      "installMode": "copy"
+    },
+    "edit-video": {
+      "source": "cryomon/hyperframes-student-kit",
+      "commit": "0d30152a82b9ceb93cfdd9bdbf46f0d5ab3cde86",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/edit-video/SKILL.md",
+      "computedHash": "59e09c5d9026482cb8f4511c38711e12b7b3acec515b3efe65fd1e54af53411c",
+      "installMode": "copy"
+    },
+    "figma": {
+      "source": "heygen-com/hyperframes",
+      "commit": "8eccfd3d347acd73551b58431848cae7bb36b17f",
+      "sourceType": "github",
+      "skillPath": "skills/figma/SKILL.md",
+      "computedHash": "8b33ef0be9ae3900b94dc6ad05b592bb8be200b1ca2b70ae74b615945f4419b2",
+      "installMode": "copy"
+    },
+    "huashu-design": {
+      "source": "alchaincyf/huashu-design",
+      "commit": "59065698ad63f87ea1532c126c87f488d4f93fd6",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "59882ec354f57cf0532ccfb3569874febc6c8b374e0220b35a12815e2eee91c5",
+      "installMode": "copy"
+    },
+    "hyperframes": {
+      "source": "heygen-com/hyperframes",
+      "commit": "8eccfd3d347acd73551b58431848cae7bb36b17f",
+      "sourceType": "github",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "computedHash": "c1306398a0593a57fa56711d6dd809b3d0198055551c68201cccb593d6916c2d",
+      "installMode": "copy"
+    },
+    "hyperframes-cli": {
+      "source": "heygen-com/hyperframes",
+      "commit": "8eccfd3d347acd73551b58431848cae7bb36b17f",
+      "sourceType": "github",
+      "skillPath": "skills/hyperframes-cli/SKILL.md",
+      "computedHash": "0ea9db9323924084f7e2b24e9eb2755891ba7a74c0b706c2d3ea0e54b7b23eea",
+      "installMode": "copy"
+    },
+    "hyperframes-motion-library": {
+      "source": "nutllwhy/hyperframes-motion-library",
+      "commit": "98c40ca18f23d7dc021a5d84308ab10599482cff",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "3cb1a6fb63bdc45a6428c5b3bb45614ebe51e81c62341babc1c32d1d5bd54d5c",
+      "installMode": "copy"
+    },
+    "hyperframes-registry": {
+      "source": "heygen-com/hyperframes",
+      "commit": "8eccfd3d347acd73551b58431848cae7bb36b17f",
+      "sourceType": "github",
+      "skillPath": "skills/hyperframes-registry/SKILL.md",
+      "computedHash": "6867a66011b2cda40600cc9bff07e89197b756e6aa77861d884285ba7a869361",
+      "installMode": "copy"
+    },
+    "hyperframes-video-beats": {
+      "source": "cryomon/hyperframes-student-kit",
+      "commit": "0d30152a82b9ceb93cfdd9bdbf46f0d5ab3cde86",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/hyperframes-video-beats/SKILL.md",
+      "computedHash": "616ccaebff1c00cb6fd4db78bee8612022d6ce9fe32d5d74edf4765d8bfaaa63",
+      "installMode": "copy"
+    },
+    "make-a-video": {
+      "source": "cryomon/hyperframes-student-kit",
+      "commit": "0d30152a82b9ceb93cfdd9bdbf46f0d5ab3cde86",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/make-a-video/SKILL.md",
+      "computedHash": "c5d3c4131b600faa20aa9ef62b36dea94761d2b8e4e4a40b7fb745e3aa4ad3b9",
+      "installMode": "copy"
+    },
+    "media-use": {
+      "source": "heygen-com/hyperframes",
+      "commit": "8eccfd3d347acd73551b58431848cae7bb36b17f",
+      "sourceType": "github",
+      "skillPath": "skills/media-use/SKILL.md",
+      "computedHash": "792b13481ada03ec83a2be66f6c616ce46ad3fb82cead048019e98350efc8eb0",
+      "installMode": "copy"
+    },
+    "product-launch-motion": {
+      "source": "AbubakrChan/product-launch-motion",
+      "commit": "edbfb105382f21507bad895d8b5f6e0faa67487c",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "863af78305db6f7baccf3435df52f2c6c4013c22fa60eb3655738db991c2eba9",
+      "installMode": "copy"
+    },
+    "reelforge": {
+      "source": "gongnyang/reelforge",
+      "commit": "740bf70dc1f068734e054e922c0a602e50f69ebd",
+      "sourceType": "github",
+      "skillPath": "skills/reelforge/SKILL.md",
+      "computedHash": "0ea428a68e1e6b6c5aa127b8109c81832151bf087b8adabdd959cdb3226f9380",
+      "installMode": "copy"
+    },
+    "remotion-to-hyperframes": {
+      "source": "heygen-com/hyperframes",
+      "commit": "8eccfd3d347acd73551b58431848cae7bb36b17f",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-to-hyperframes/SKILL.md",
+      "computedHash": "9fe6e78f8a3730a6365cf27127e393b75de28b70f1958595fe423f2b5fd2866e",
+      "installMode": "copy"
+    },
+    "reverse-any-video": {
+      "source": "heygen-com/hyperframes",
+      "commit": "8eccfd3d347acd73551b58431848cae7bb36b17f",
+      "sourceType": "github",
+      "skillPath": "skills/reverse-any-video/SKILL.md",
+      "computedHash": "221f106c2b350432e566d8469f91c914978a868becd7fffe72f312ae105d1297",
+      "installMode": "copy"
+    },
+    "saas-motion-video": {
+      "source": "tugrawork-creator/saas-motion-kit",
+      "commit": "bc7a414d6b66ceb09dfaa511e6237f382571bc84",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/saas-motion-video/SKILL.md",
+      "computedHash": "077ea92f9c9300c42335dedb2e66e9c945c4fdaa1f0017e093d2c52d2ccc7c11",
+      "installMode": "copy"
+    },
+    "short-form-edit": {
+      "source": "cryomon/hyperframes-student-kit",
+      "commit": "0d30152a82b9ceb93cfdd9bdbf46f0d5ab3cde86",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/short-form-edit/SKILL.md",
+      "computedHash": "5a5880f0344cc8689d0f53f9c218aac2180b9d2bb5fca8566208402e0936fa39",
+      "installMode": "copy"
+    },
+    "short-form-video": {
+      "source": "cryomon/hyperframes-student-kit",
+      "commit": "0d30152a82b9ceb93cfdd9bdbf46f0d5ab3cde86",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/short-form-video/SKILL.md",
+      "computedHash": "c7015a904beb0c6fef7a013ad41755498c17879c6c41906b3096cd7a4c6ed13c",
+      "installMode": "copy"
+    },
+    "slideshow": {
+      "source": "heygen-com/hyperframes",
+      "commit": "8eccfd3d347acd73551b58431848cae7bb36b17f",
+      "sourceType": "github",
+      "skillPath": "skills/slideshow/SKILL.md",
+      "computedHash": "a7d87591e3b0ff9eaba32df4ca4dc6d46fbb8824751a37f5cede2cda20d434e5",
+      "installMode": "copy"
+    },
+    "style-library": {
+      "source": "cryomon/hyperframes-student-kit",
+      "commit": "0d30152a82b9ceb93cfdd9bdbf46f0d5ab3cde86",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/style-library/SKILL.md",
+      "computedHash": "93d40d365f8eb6bfcf6bca9ca9c5a5be2a5f16f3302ae59ad6c7c3bfbd9c1049",
+      "installMode": "copy"
+    },
+    "style-sampling": {
+      "source": "heygen-com/hyperframes",
+      "commit": "8eccfd3d347acd73551b58431848cae7bb36b17f",
+      "sourceType": "github",
+      "skillPath": "skills/style-sampling/SKILL.md",
+      "computedHash": "433d429c44c3e43028f804b4f6a933994d1a7f2c891faef26ec04d42b26cefa2",
+      "installMode": "copy"
+    },
+    "video-storytelling": {
+      "source": "cryomon/hyperframes-student-kit",
+      "commit": "0d30152a82b9ceb93cfdd9bdbf46f0d5ab3cde86",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/video-storytelling/SKILL.md",
+      "computedHash": "fbf85717c7264d48c959ea05b5b0f949bea8aeef8c5a94eaed354ec6ae0bb4ee",
+      "installMode": "copy"
+    }
+  }
+}
