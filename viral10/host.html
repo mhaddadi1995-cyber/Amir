@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(anton-latin-400-normal.woff2)}
+@font-face{font-family:Bebas;src:url(bebas-neue-latin-400-normal.woff2)}
+@font-face{font-family:InterX;font-weight:500;src:url(inter-latin-500-normal.woff2)}
+@font-face{font-family:InterX;font-weight:800;src:url(inter-latin-800-normal.woff2)}
+@font-face{font-family:InterX;font-weight:900;src:url(inter-latin-900-normal.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}
+canvas{display:block;width:540px;height:960px}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<span style="font-family:Anton;position:absolute;opacity:0">a</span>
+<span style="font-family:Bebas;position:absolute;opacity:0">a</span>
+<span style="font-family:InterX;font-weight:900;position:absolute;opacity:0">a😀</span>
+<script src="common.js"></script>
+<script>
+const v = new URLSearchParams(location.search).get('v');
+const s = document.createElement('script'); s.src = 'videos/' + v + '.js';
+window.ready = new Promise(res => { s.onload = async () => {
+  await Promise.all(['900 40px InterX','800 40px InterX','500 40px InterX','40px Anton','40px Bebas'].map(f => document.fonts.load(f)));
+  await document.fonts.load('40px "Noto Color Emoji"', '😀');
+  await document.fonts.ready;
+  if (V.init) await V.init();
+  window.DURATION = V.dur; window.SFX = V.sfx || []; window.MUSIC = V.music || null;
+  res(true);
+};});
+document.head.appendChild(s);
+const ctx = document.getElementById('c').getContext('2d');
+window.renderAt = t => { ctx.save(); ctx.setTransform(1,0,0,1,0,0); V.draw(ctx, t); ctx.restore(); drawWatermark(ctx); };
+window.grab = (q) => document.getElementById('c').toDataURL('image/jpeg', q || 0.92);
+if (location.search.includes('play')) window.ready.then(() => { const t0 = performance.now();
+  const loop = () => { renderAt(((performance.now() - t0) / 1000) % V.dur); requestAnimationFrame(loop); }; loop(); });
+</script></body></html>
