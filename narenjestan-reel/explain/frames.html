@@ -1,0 +1,148 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>explainer frames</title>
+<style>
+@font-face{font-family:Lalezar;src:url(../fonts/lalezar-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Lalezar;src:url(../fonts/lalezar-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Vazir;font-weight:900;src:url(../fonts/vazirmatn-arabic-900-normal.woff2);unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Vazir;font-weight:900;src:url(../fonts/vazirmatn-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#222;width:1080px}
+.fr{position:relative;width:1080px;height:1920px;overflow:hidden;direction:rtl;font-family:Lalezar}
+.fr svg{position:absolute;inset:0}
+.cap{position:absolute;left:40px;right:40px;text-align:center;font-size:104px;line-height:1.12;color:#fff;
+ -webkit-text-stroke:16px #1b1b1b;paint-order:stroke fill;text-shadow:0 10px 0 rgba(0,0,0,.18)}
+.cap b{color:#ffc93c;font-weight:400}
+.cap.o b{color:#ff9a2e}
+.tag{position:absolute;font-family:Vazir;font-weight:900;font-size:46px;color:#1b1b1b;background:#fff;border:7px solid #1b1b1b;border-radius:999px;padding:6px 32px;white-space:nowrap}
+.brand{position:absolute;left:44px;top:70px;display:flex;align-items:center;gap:14px;font-family:Vazir;font-weight:900;font-size:30px;color:#1b1b1b;direction:ltr}
+.brand img{display:block;width:84px;height:84px;object-fit:contain;background:#fff;border:5px solid #1b1b1b;border-radius:50%;padding:8px}
+</style></head><body>
+
+<!-- FRAME 1: hook -->
+<div class="fr" id="f1">
+<svg viewBox="0 0 1080 1920">
+ <defs><pattern id="tile" width="135" height="135" patternUnits="userSpaceOnUse"><rect width="135" height="135" fill="#bfe3f2"/><path d="M0 0H135V135" fill="none" stroke="#a6d3e6" stroke-width="6"/></pattern></defs>
+ <rect width="1080" height="1920" fill="url(#tile)"/>
+ <!-- mirror -->
+ <rect x="250" y="250" width="580" height="420" rx="40" fill="#e9f7fd" stroke="#1b1b1b" stroke-width="10"/>
+ <path d="M330 330l90-60M360 400l140-95" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+ <!-- sink -->
+ <path d="M140 1420H940V1480Q940 1600 820 1600H260Q140 1600 140 1480Z" fill="#fff" stroke="#1b1b1b" stroke-width="10"/>
+ <rect x="100" y="1390" width="880" height="44" rx="22" fill="#fff" stroke="#1b1b1b" stroke-width="10"/>
+ <rect x="0" y="1600" width="1080" height="320" fill="#8fc6dc"/><path d="M0 1600H1080" stroke="#1b1b1b" stroke-width="10"/>
+ <!-- body -->
+ <g stroke="#1b1b1b" stroke-width="10" stroke-linejoin="round">
+  <path d="M400 1030Q380 1250 410 1390H670Q700 1250 680 1030Q540 990 400 1030Z" fill="#fff"/>
+ </g>
+ <!-- arms (outlined tubes) -->
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M420 1080Q330 1180 380 1280Q420 1200 470 1130" stroke="#1b1b1b" stroke-width="78"/>
+  <path d="M420 1080Q330 1180 380 1280Q420 1200 470 1130" stroke="#fff" stroke-width="58"/>
+  <path d="M660 1080Q760 1080 740 960" stroke="#1b1b1b" stroke-width="78"/>
+  <path d="M660 1080Q760 1080 740 960" stroke="#fff" stroke-width="58"/>
+ </g>
+ <!-- toothbrush in left hand -->
+ <g transform="translate(372 1278) rotate(-62)"><rect x="-14" y="-170" width="28" height="200" rx="14" fill="#5bbf7a" stroke="#1b1b1b" stroke-width="8"/><rect x="-22" y="-215" width="44" height="60" rx="10" fill="#fff" stroke="#1b1b1b" stroke-width="8"/></g>
+ <!-- juice glass in right hand -->
+ <g transform="translate(745 900)">
+  <path d="M-70 -110L-56 110Q-54 128 -36 128H36Q54 128 56 110L70 -110Z" fill="#fff" stroke="#1b1b1b" stroke-width="10"/>
+  <path d="M-64 -40L-55 108Q-54 120 -38 120H38Q54 120 55 108L64 -40Z" fill="#ff9a2e"/>
+  <path d="M-64 -40Q0 -20 64 -40" fill="none" stroke="#e0761a" stroke-width="8"/>
+  <circle cx="60" cy="-120" r="44" fill="#ffb347" stroke="#1b1b1b" stroke-width="9"/><path d="M60 -164V-76M16 -120H104M29 -151L91 -89M29 -89L91 -151" stroke="#e0761a" stroke-width="5"/>
+ </g>
+ <!-- head -->
+ <circle cx="540" cy="830" r="190" fill="#fff" stroke="#1b1b1b" stroke-width="10"/>
+ <ellipse cx="455" cy="880" rx="38" ry="22" fill="#b7e08a" opacity=".9"/><ellipse cx="625" cy="880" rx="38" ry="22" fill="#b7e08a" opacity=".9"/>
+ <g stroke="#1b1b1b" stroke-width="12" stroke-linecap="round" fill="none">
+  <path d="M440 770L490 800L440 828"/><path d="M640 770L590 800L640 828"/>
+  <path d="M470 940Q500 910 530 940Q560 970 590 940Q615 915 630 935"/>
+ </g>
+ <path d="M520 948Q540 1010 575 960" fill="#ff7b8a" stroke="#1b1b1b" stroke-width="9"/>
+ <!-- stink lines + bubbles -->
+ <g stroke="#6ea240" stroke-width="10" fill="none" stroke-linecap="round"><path d="M800 690q-25-30 0-60t0-60"/><path d="M850 720q-25-30 0-60t0-60"/></g>
+ <g fill="#fff" stroke="#1b1b1b" stroke-width="7"><circle cx="300" cy="720" r="26"/><circle cx="250" cy="790" r="16"/><circle cx="330" cy="650" r="12"/></g>
+</svg>
+<div class="brand"><img src="../img/logo.png">tarebar_narenjestan</div>
+<div class="cap o" style="top:1640px">بعد از مسواک<br><b>آب پرتقال</b> خوردی؟</div>
+<div class="tag" style="left:600px;top:560px;transform:rotate(6deg)">بیــــع! 🤢</div>
+</div>
+
+<!-- FRAME 2: villain -->
+<div class="fr" id="f2">
+<svg viewBox="0 0 1080 1920">
+ <rect width="1080" height="1920" fill="#ffe1c2"/>
+ <circle cx="540" cy="900" r="640" fill="#ffd2a3"/>
+ <!-- tongue -->
+ <path d="M120 760Q120 560 540 560Q960 560 960 760V1240Q960 1520 540 1520Q120 1520 120 1240Z" fill="#ff8f9f" stroke="#1b1b1b" stroke-width="11"/>
+ <path d="M540 640V1300" stroke="#e86a7d" stroke-width="12" stroke-linecap="round"/>
+ <g fill="#ffb3be"><circle cx="250" cy="700" r="14"/><circle cx="330" cy="1380" r="16"/><circle cx="820" cy="690" r="13"/><circle cx="880" cy="1320" r="15"/><circle cx="200" cy="1100" r="12"/></g>
+ <!-- sweet receptors (sleeping) -->
+ <defs><g id="bud">
+  <path d="M-80 60Q-90 -90 0 -95Q90 -90 80 60Z" fill="#ffd1f0" stroke="#1b1b1b" stroke-width="9"/>
+  <rect x="-70" y="-40" width="140" height="34" rx="12" fill="#1b1b1b"/>
+  <path d="M-25 30q25 18 50 0" stroke="#1b1b1b" stroke-width="8" fill="none" stroke-linecap="round"/>
+ </g></defs>
+ <use href="#bud" x="300" y="830"/><use href="#bud" x="300" y="1150"/>
+ <g font-family="Lalezar" font-size="54" fill="#1b1b1b"><text x="225" y="745">Zz</text><text x="225" y="1065">Zz</text></g>
+ <!-- bitter receptors (panic) -->
+ <defs><g id="bit">
+  <path d="M-80 60Q-90 -90 0 -95Q90 -90 80 60Z" fill="#b7e08a" stroke="#1b1b1b" stroke-width="9"/>
+  <circle cx="-28" cy="-25" r="20" fill="#fff" stroke="#1b1b1b" stroke-width="7"/><circle cx="28" cy="-25" r="20" fill="#fff" stroke="#1b1b1b" stroke-width="7"/>
+  <circle cx="-28" cy="-22" r="7" fill="#1b1b1b"/><circle cx="28" cy="-22" r="7" fill="#1b1b1b"/>
+  <ellipse cx="0" cy="30" rx="22" ry="26" fill="#1b1b1b"/>
+ </g></defs>
+ <use href="#bit" x="780" y="830"/><use href="#bit" x="780" y="1150"/>
+ <!-- SLS foam villain -->
+ <g transform="translate(540 1000)">
+  <g fill="#fff" stroke="#1b1b1b" stroke-width="10"><circle cx="-90" cy="20" r="80"/><circle cx="90" cy="20" r="80"/><circle cx="0" cy="-50" r="105"/><circle cx="0" cy="70" r="85"/></g>
+  <g fill="#fff"><circle cx="-90" cy="20" r="70"/><circle cx="90" cy="20" r="70"/><circle cx="0" cy="-50" r="95"/><circle cx="0" cy="70" r="75"/></g>
+  <path d="M-75 -95L-20 -70M75 -95L20 -70" stroke="#1b1b1b" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="-40" cy="-45" r="14" fill="#1b1b1b"/><circle cx="40" cy="-45" r="14" fill="#1b1b1b"/>
+  <path d="M-45 30Q0 0 45 30" stroke="#1b1b1b" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <g fill="#cfefff" stroke="#1b1b1b" stroke-width="6"><circle cx="160" cy="-120" r="26"/><circle cx="-170" cy="-110" r="18"/><circle cx="190" cy="120" r="16"/></g>
+ </g>
+</svg>
+<div class="brand"><img src="../img/logo.png">tarebar_narenjestan</div>
+<div class="cap" style="top:200px">مقصر: <b>خمیردندون!</b></div>
+<div class="tag" style="left:395px;top:1225px;background:#fff">SLS کف‌کننده</div>
+<div class="tag" style="left:110px;top:1560px;background:#ffd1f0;font-size:40px">گیرنده‌ی شیرینی 😴</div>
+<div class="tag" style="left:590px;top:1560px;background:#b7e08a;font-size:40px">گیرنده‌ی تلخی 😱</div>
+</div>
+
+<!-- FRAME 3: result + zoom inset -->
+<div class="fr" id="f3">
+<svg viewBox="0 0 1080 1920">
+ <rect width="1080" height="1920" fill="#d8f0b8"/>
+ <rect x="0" y="1480" width="1080" height="440" fill="#bfe39a"/><path d="M0 1480H1080" stroke="#1b1b1b" stroke-width="10"/>
+ <!-- character side -->
+ <g stroke="#1b1b1b" stroke-width="10" stroke-linejoin="round"><path d="M210 1080Q190 1300 220 1480H480Q510 1300 490 1080Q350 1040 210 1080Z" fill="#fff"/></g>
+ <circle cx="350" cy="880" r="190" fill="#fff" stroke="#1b1b1b" stroke-width="10"/>
+ <g stroke="#1b1b1b" stroke-width="12" stroke-linecap="round" fill="none"><path d="M270 830q25-25 50 0"/><path d="M390 830q25-25 50 0"/><path d="M290 950q60-40 120 0"/></g>
+ <path d="M330 955Q350 1030 380 960" fill="#ff7b8a" stroke="#1b1b1b" stroke-width="9"/>
+ <!-- pointer line to inset -->
+ <path d="M372 985L700 830" stroke="#1b1b1b" stroke-width="8"/><circle cx="372" cy="985" r="16" fill="#ffc93c" stroke="#1b1b1b" stroke-width="7"/>
+ <!-- inset magnifier -->
+ <clipPath id="ins"><circle cx="760" cy="700" r="250"/></clipPath>
+ <circle cx="760" cy="700" r="262" fill="#1b1b1b"/>
+ <g clip-path="url(#ins)">
+  <rect x="500" y="440" width="520" height="520" fill="#ff8f9f"/>
+  <g transform="translate(660 720) scale(1.2)">
+   <path d="M-80 60Q-90 -90 0 -95Q90 -90 80 60Z" fill="#ffd1f0" stroke="#1b1b1b" stroke-width="9"/>
+   <rect x="-70" y="-40" width="140" height="34" rx="12" fill="#1b1b1b"/></g>
+  <g transform="translate(870 720) scale(1.2)">
+   <path d="M-80 60Q-90 -90 0 -95Q90 -90 80 60Z" fill="#b7e08a" stroke="#1b1b1b" stroke-width="9"/>
+   <circle cx="-28" cy="-25" r="20" fill="#fff" stroke="#1b1b1b" stroke-width="7"/><circle cx="28" cy="-25" r="20" fill="#fff" stroke="#1b1b1b" stroke-width="7"/>
+   <circle cx="-28" cy="-22" r="7" fill="#1b1b1b"/><circle cx="28" cy="-22" r="7" fill="#1b1b1b"/><ellipse cx="0" cy="30" rx="22" ry="26" fill="#1b1b1b"/></g>
+  <g stroke="#1b1b1b" stroke-width="8" stroke-linecap="round"><path d="M930 560l30-40M960 610l45-10M890 540l5-50"/></g>
+ </g>
+ <circle cx="760" cy="700" r="250" fill="none" stroke="#fff" stroke-width="10" opacity=".6"/>
+</svg>
+<div class="brand"><img src="../img/logo.png">tarebar_narenjestan</div>
+<div class="tag" style="left:560px;top:1000px;background:#ffd1f0">شیرینی: خاموش</div>
+<div class="tag" style="left:560px;top:1100px;background:#b7e08a">تلخی: دوبرابر</div>
+<div class="cap" style="top:1560px">برای همین مزه‌ش<br>میشه <b>آبِ صابون!</b></div>
+</div>
+
+<script src="../logo.js"></script>
+<script>
+window.ready=document.fonts.ready;</script>
+</body></html>
