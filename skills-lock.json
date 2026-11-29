@@ -1,6 +1,110 @@
 {
   "version": 2,
   "skills": {
+    "3dviz-pro-max": {
+      "source": "viettranx/3dviz-pro-max",
+      "commit": "d077e0e68915c25be8e71d74684d3144fd1c2aca",
+      "sourceType": "github",
+      "skillPath": "skills/3dviz-pro-max/SKILL.md",
+      "computedHash": "9ad1be4af15f2d6981084967581df06eef51bed35c2ec0842a65c3fe6ff87dcf",
+      "installMode": "copy"
+    },
+    "60fps-animation": {
+      "source": "iart-ai/web-animation-skills",
+      "commit": "ed3a045192679b24d32090ee7a983871311ababd",
+      "sourceType": "github",
+      "skillPath": "skills/60fps-animation/SKILL.md",
+      "computedHash": "3783bf5371256b4a496fb3a3ee3e345a66887dc9141091b49984e47bad822811",
+      "installMode": "copy"
+    },
+    "accessible-animation": {
+      "source": "iart-ai/web-animation-skills",
+      "commit": "ed3a045192679b24d32090ee7a983871311ababd",
+      "sourceType": "github",
+      "skillPath": "skills/accessible-animation/SKILL.md",
+      "computedHash": "396a43fbb461daa4cb93a2795910459ae96c82937f965906b2b84f2703aef76c",
+      "installMode": "copy"
+    },
+    "ad-creative-video": {
+      "source": "iart-ai/ad-video-skills",
+      "commit": "cc8071678f4225ee7bdccc4506f2468722bb3515",
+      "sourceType": "github",
+      "skillPath": "skills/ad-creative-video/SKILL.md",
+      "computedHash": "8c7089ab4336e3f7498f81b31c29527aa249092fc06153227578a14b10a66f2b",
+      "installMode": "copy"
+    },
+    "after-effects": {
+      "source": "iart-ai/motion-design-skills",
+      "commit": "b85e50c4cef5ff17aa2187a10d49d2dae9226c74",
+      "sourceType": "github",
+      "skillPath": "skills/after-effects/SKILL.md",
+      "computedHash": "994d99fd920c23262285dfbb41e9c51b95c85451e8e71dec7257ad699d00e3b7",
+      "installMode": "copy"
+    },
+    "animated-infographic": {
+      "source": "iart-ai/data-animation-skills",
+      "commit": "6570c0c4fbc9daa8d7ac1f1163a890352344206b",
+      "sourceType": "github",
+      "skillPath": "skills/animated-infographic/SKILL.md",
+      "computedHash": "8581dfd7d12292d16baab6194b70dedab98099222f24e679ce63590de2a7ba75",
+      "installMode": "copy"
+    },
+    "animation-principles": {
+      "source": "iart-ai/motion-design-skills",
+      "commit": "b85e50c4cef5ff17aa2187a10d49d2dae9226c74",
+      "sourceType": "github",
+      "skillPath": "skills/animation-principles/SKILL.md",
+      "computedHash": "429233e8c4a429b072130b231afb072eace2f5f5e9d6d7c7566ed8c2bd4aec83",
+      "installMode": "copy"
+    },
+    "ascii-animation": {
+      "source": "iart-ai/web-animation-skills",
+      "commit": "ed3a045192679b24d32090ee7a983871311ababd",
+      "sourceType": "github",
+      "skillPath": "skills/ascii-animation/SKILL.md",
+      "computedHash": "b8b5f56046c43c82c3300d46c4295014c590bc340cb9351cfbe89f41f0a8f2b7",
+      "installMode": "copy"
+    },
+    "audiogram": {
+      "source": "iart-ai/youtube-video-skills",
+      "commit": "7838388571a3a6301bf5633e91941f9dfed0abfd",
+      "sourceType": "github",
+      "skillPath": "skills/audiogram/SKILL.md",
+      "computedHash": "eaffc934304b10d0eb08c59ac0217845f19e00ea0683f668d486e3fc91abad2f",
+      "installMode": "copy"
+    },
+    "beat-sync-editing": {
+      "source": "iart-ai/motion-design-skills",
+      "commit": "b85e50c4cef5ff17aa2187a10d49d2dae9226c74",
+      "sourceType": "github",
+      "skillPath": "skills/beat-sync-editing/SKILL.md",
+      "computedHash": "0d5cbde0dd3707e9fd688fdaf407648dbbb5792da3513d5abc6f5dc0a108640b",
+      "installMode": "copy"
+    },
+    "brand-motion-guidelines": {
+      "source": "iart-ai/freelance-motion-skills",
+      "commit": "9f294eb6df73cde7e2dea235f42275df11a16466",
+      "sourceType": "github",
+      "skillPath": "skills/brand-motion-guidelines/SKILL.md",
+      "computedHash": "bfbc7adf7580dc72844c7bda5f8d5cb2912a6110e2109e89bc48dd3e350bab41",
+      "installMode": "copy"
+    },
+    "breakdown": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/breakdown/SKILL.md",
+      "computedHash": "1e36924ab982f0112fd7a661d0d92b6fad3d9585012b1181f7bd63a61b88d47a",
+      "installMode": "copy"
+    },
+    "caption-animation": {
+      "source": "iart-ai/tiktok-video-skills",
+      "commit": "88e7152fc2710fa16852d013959cfd988a8adc8b",
+      "sourceType": "github",
+      "skillPath": "skills/caption-animation/SKILL.md",
+      "computedHash": "85e2df35826e3dda204d0dd9f1238d649eebcc1037dd8c6ee924304c19eed6e8",
+      "installMode": "copy"
+    },
     "captions": {
       "source": "fahniazz/claude-shorts-skills",
       "commit": "d19122d83abcf8f24bdea411abfe8271b50ee7d7",
@@ -15,6 +119,46 @@
       "sourceType": "github",
       "skillPath": "skills/cartoon-3d-short/SKILL.md",
       "computedHash": "777d9af45f098689e46f12b4984b344bd28f61a97069498bec3b1e9f0ce6698f",
+      "installMode": "copy"
+    },
+    "chart-animation": {
+      "source": "iart-ai/data-animation-skills",
+      "commit": "6570c0c4fbc9daa8d7ac1f1163a890352344206b",
+      "sourceType": "github",
+      "skillPath": "skills/chart-animation/SKILL.md",
+      "computedHash": "32b27babec7201892b2c4dfb620c98c707db5f1a47fdcb0426088b53c5da2a70",
+      "installMode": "copy"
+    },
+    "client-revisions": {
+      "source": "iart-ai/freelance-motion-skills",
+      "commit": "9f294eb6df73cde7e2dea235f42275df11a16466",
+      "sourceType": "github",
+      "skillPath": "skills/client-revisions/SKILL.md",
+      "computedHash": "09ffd9cd3508ad859fa84b1024d381b0c99cb01236010b605b8824db6c181360",
+      "installMode": "copy"
+    },
+    "color-motion": {
+      "source": "iart-ai/motion-design-skills",
+      "commit": "b85e50c4cef5ff17aa2187a10d49d2dae9226c74",
+      "sourceType": "github",
+      "skillPath": "skills/color-motion/SKILL.md",
+      "computedHash": "9a903f9da53b2c5f7128020a7d5ca8aa05b56fce24e9e2a09c10fd3a7f2e788a",
+      "installMode": "copy"
+    },
+    "countdown-video": {
+      "source": "iart-ai/tiktok-video-skills",
+      "commit": "88e7152fc2710fa16852d013959cfd988a8adc8b",
+      "sourceType": "github",
+      "skillPath": "skills/countdown-video/SKILL.md",
+      "computedHash": "0880e2c2c689a9b19d72946e75d04b1e3e780aa8877cae43ec11738bb9a367b1",
+      "installMode": "copy"
+    },
+    "creative-brief": {
+      "source": "iart-ai/freelance-motion-skills",
+      "commit": "9f294eb6df73cde7e2dea235f42275df11a16466",
+      "sourceType": "github",
+      "skillPath": "skills/creative-brief/SKILL.md",
+      "computedHash": "3b92f77d0062a352b1b2756c1303c263c2ac7b5df1e9104a892f8efcc805f809",
       "installMode": "copy"
     },
     "cut-mistakes": {
@@ -33,6 +177,14 @@
       "computedHash": "f91a368ac3ad9c2f65c1db08f2dab687bf5b6f68163e48b200e95a001f9a234c",
       "installMode": "copy"
     },
+    "dan-koe": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/dan-koe/SKILL.md",
+      "computedHash": "524cb4933923159ae7515aec7dead485f5e9ff192fad01620ec0bf5400dc2c5b",
+      "installMode": "copy"
+    },
     "design-engineering": {
       "source": "AgentsORG/design-engineering",
       "commit": "a79af5c5161dfa36a5cf2ab6423528936bc76df3",
@@ -49,6 +201,14 @@
       "computedHash": "b10eab0a9684cd09cf34c31ef04a3bf530a5f4404422f9c520d42372d670c7fc",
       "installMode": "copy"
     },
+    "diagram-animation": {
+      "source": "iart-ai/explainer-video-skills",
+      "commit": "3c13a1bc360c08503f24f9c9a99fda6d3d35de56",
+      "sourceType": "github",
+      "skillPath": "skills/diagram-animation/SKILL.md",
+      "computedHash": "66ff5001feaeabfe500f66e52c5547f0ef09fd1475a6242cacd7a829c2b41e2a",
+      "installMode": "copy"
+    },
     "edit-video": {
       "source": "cryomon/hyperframes-student-kit",
       "commit": "0d30152a82b9ceb93cfdd9bdbf46f0d5ab3cde86",
@@ -57,12 +217,92 @@
       "computedHash": "59e09c5d9026482cb8f4511c38711e12b7b3acec515b3efe65fd1e54af53411c",
       "installMode": "copy"
     },
+    "explainer-default": {
+      "source": "Barty-Bart/motion-graphics",
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "sourceType": "github",
+      "skillPath": "skills/explainer-default/SKILL.md",
+      "computedHash": "7eb04a04dde98d7e4f8ec6153588671c680ad7f999f25d21ed4f1f1ecee93da8",
+      "installMode": "copy"
+    },
+    "explainer-engaging": {
+      "source": "Barty-Bart/motion-graphics",
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "sourceType": "github",
+      "skillPath": "skills/explainer-engaging/SKILL.md",
+      "computedHash": "77b0d09eb4d9d2bcf50d785ce09577d11092fd09fd2d75ba559cc5673c9f7217",
+      "installMode": "copy"
+    },
+    "explainer-high-energy": {
+      "source": "Barty-Bart/motion-graphics",
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "sourceType": "github",
+      "skillPath": "skills/explainer-high-energy/SKILL.md",
+      "computedHash": "afa0cd2851ba07261f9a08622efd132634f4ddcf2922c1d4db6dc1cacc8ae3f4",
+      "installMode": "copy"
+    },
+    "explainer-video": {
+      "source": "iart-ai/explainer-video-skills",
+      "commit": "3c13a1bc360c08503f24f9c9a99fda6d3d35de56",
+      "sourceType": "github",
+      "skillPath": "skills/explainer-video/SKILL.md",
+      "computedHash": "87ccb2ee8ed2aff4f69afb42bcae9c882a09425c53a1e1bb5efa1cb0d9f2c29c",
+      "installMode": "copy"
+    },
+    "ffmpeg-skill": {
+      "source": "kajisho5/ffmpeg-skill",
+      "commit": "364f13ee0fd9475e5f465d8cf0951d29d74bb433",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "e945473b19bc22f4fb68fd2e239623ebe7316da8bd484dcd7c5054ff4ce7e70e",
+      "installMode": "copy"
+    },
     "figma": {
       "source": "heygen-com/hyperframes",
       "commit": "8eccfd3d347acd73551b58431848cae7bb36b17f",
       "sourceType": "github",
       "skillPath": "skills/figma/SKILL.md",
       "computedHash": "8b33ef0be9ae3900b94dc6ad05b592bb8be200b1ca2b70ae74b615945f4419b2",
+      "installMode": "copy"
+    },
+    "generative-illustration": {
+      "source": "iart-ai/generative-illustration-skills",
+      "commit": "e7d62437c875fc8ad5eff6e90fe0e25b30e43933",
+      "sourceType": "github",
+      "skillPath": "skills/generative-illustration/SKILL.md",
+      "computedHash": "f2aaee7010b284579ea3f2eb9d4e59108da158d873bd0d8d99bb28c09c3e3f0a",
+      "installMode": "copy"
+    },
+    "ghost-editor": {
+      "source": "kurbaitaev/ghost-editor",
+      "commit": "a775c8a0717b2fa6be0ff510501360ffaea4b8a7",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "1422aab3bf0b6d824af4bd8d7e8afa897e8fed0993e4b1705f5c31f99636926e",
+      "installMode": "copy"
+    },
+    "glassmorphism": {
+      "source": "iart-ai/web-animation-skills",
+      "commit": "ed3a045192679b24d32090ee7a983871311ababd",
+      "sourceType": "github",
+      "skillPath": "skills/glassmorphism/SKILL.md",
+      "computedHash": "52c31c76c1ce3c52485ed43c3dc36796c833972a0f916215392c2b611209a2dc",
+      "installMode": "copy"
+    },
+    "graph": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/graph/SKILL.md",
+      "computedHash": "92926d98e6cdd13dbe2094333aac9ac24ccf4623284af98aaa27dd55e0dfdeda",
+      "installMode": "copy"
+    },
+    "gsap-web": {
+      "source": "iart-ai/web-animation-skills",
+      "commit": "ed3a045192679b24d32090ee7a983871311ababd",
+      "sourceType": "github",
+      "skillPath": "skills/gsap-web/SKILL.md",
+      "computedHash": "acd6638268c8bf2d9b0eb935472659dfbc0f072a5237d486e462235b32045177",
       "installMode": "copy"
     },
     "huashu-design": {
@@ -113,12 +353,70 @@
       "computedHash": "616ccaebff1c00cb6fd4db78bee8612022d6ce9fe32d5d74edf4765d8bfaaa63",
       "installMode": "copy"
     },
+    "iart-short-form-video": {
+      "source": "iart-ai/tiktok-video-skills",
+      "commit": "88e7152fc2710fa16852d013959cfd988a8adc8b",
+      "sourceType": "github",
+      "skillPath": "skills/short-form-video/SKILL.md",
+      "computedHash": "2c5ffacfab1358dce15453b1df946414635758dac59965ba45a2f320073f35d4",
+      "skillName": "short-form-video",
+      "installMode": "copy"
+    },
+    "iart-threejs-animation": {
+      "source": "iart-ai/webgl-animation-skills",
+      "commit": "0041933813688c357804f7b13dcb85095c5a3210",
+      "sourceType": "github",
+      "skillPath": "skills/threejs-animation/SKILL.md",
+      "computedHash": "353414708794414a1f4eb18992a4d7a61899dbe33a4f47ed36e9ae34ef188d81",
+      "skillName": "threejs-animation",
+      "installMode": "copy"
+    },
     "impeccable": {
       "source": "pbakaus/impeccable",
       "commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
       "sourceType": "github",
       "skillPath": ".agents/skills/impeccable/SKILL.md",
       "computedHash": "ba5494cb853df34dc3284176083f954829717c42474107d5d01934b2f43930b4",
+      "installMode": "copy"
+    },
+    "isometric-animation": {
+      "source": "iart-ai/explainer-video-skills",
+      "commit": "3c13a1bc360c08503f24f9c9a99fda6d3d35de56",
+      "sourceType": "github",
+      "skillPath": "skills/isometric-animation/SKILL.md",
+      "computedHash": "4414e29457c5fb508b722520419b31a2beefc476674a97457b4adc4c4d6ab8c7",
+      "installMode": "copy"
+    },
+    "javascript-animation": {
+      "source": "iart-ai/javascript-animation-skills",
+      "commit": "060f7467a6e5ae5b57c90c9cb1b3508c13b88e49",
+      "sourceType": "github",
+      "skillPath": "skills/javascript-animation/SKILL.md",
+      "computedHash": "8cf58410b8ebc1434f20b775472f6f785ff24e03153f63ff1d4271005ca8f2ac",
+      "installMode": "copy"
+    },
+    "kinetic-typography": {
+      "source": "iart-ai/kinetic-typography-skills",
+      "commit": "2b79c81230c6647a344844f9ed53b6fa07f3f1f9",
+      "sourceType": "github",
+      "skillPath": "skills/kinetic-typography/SKILL.md",
+      "computedHash": "7f5a42a68017f67a8dc140ecf676820319cd22b98b909f9e8b615448baf19d8c",
+      "installMode": "copy"
+    },
+    "kurzgesagt": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/kurzgesagt/SKILL.md",
+      "computedHash": "0b1f5c9ba85120778aba5cd3c2b5007d73b595e82b3ef1add9b2098ad1e7a8f8",
+      "installMode": "copy"
+    },
+    "launch-video": {
+      "source": "iart-ai/ad-video-skills",
+      "commit": "cc8071678f4225ee7bdccc4506f2468722bb3515",
+      "sourceType": "github",
+      "skillPath": "skills/launch-video/SKILL.md",
+      "computedHash": "6ded8ddfd08de6207fe725dbb99ceba4eac59312521a590c1c7a6626b68a2ebe",
       "installMode": "copy"
     },
     "lemo-animi": {
@@ -129,12 +427,58 @@
       "computedHash": "6cba0259146575cd5ea4b5eeb927ff87c8f378e29322d3d1a7f66137a62def97",
       "installMode": "copy"
     },
+    "logo-animation": {
+      "source": "iart-ai/motion-design-skills",
+      "commit": "b85e50c4cef5ff17aa2187a10d49d2dae9226c74",
+      "sourceType": "github",
+      "skillPath": "skills/logo-animation/SKILL.md",
+      "computedHash": "83fe1e51ea228454bcb6aac125fdf69b191b410f75abff250d848f88a27c3581",
+      "installMode": "copy"
+    },
+    "lottie-animation": {
+      "source": "iart-ai/web-animation-skills",
+      "commit": "ed3a045192679b24d32090ee7a983871311ababd",
+      "sourceType": "github",
+      "skillPath": "skills/lottie-animation/SKILL.md",
+      "computedHash": "1d3c9dac2ff3e7e54f1fb5a622ed5667992efab37966256a1906276d86b254b9",
+      "installMode": "copy"
+    },
+    "lower-thirds": {
+      "source": "iart-ai/lower-thirds-skills",
+      "sourceType": "github",
+      "skillPath": "skills/lower-thirds/SKILL.md",
+      "installMode": "copy"
+    },
     "make-a-video": {
       "source": "cryomon/hyperframes-student-kit",
       "commit": "0d30152a82b9ceb93cfdd9bdbf46f0d5ab3cde86",
       "sourceType": "github",
       "skillPath": ".agents/skills/make-a-video/SKILL.md",
       "computedHash": "c5d3c4131b600faa20aa9ef62b36dea94761d2b8e4e4a40b7fb745e3aa4ad3b9",
+      "installMode": "copy"
+    },
+    "manim": {
+      "source": "iart-ai/manim-skills",
+      "commit": "3e989cb044f6a6fed8c07b06dddade6e3463d7ac",
+      "sourceType": "github",
+      "skillPath": "skills/manim/SKILL.md",
+      "computedHash": "a6ce52d4b956739c9a73b0d6b8687305e3fb06d06fdedf041a3ad2da7e99bfe7",
+      "installMode": "copy"
+    },
+    "map-animation": {
+      "source": "iart-ai/map-animation-skills",
+      "commit": "c8ef8463f5a4a8aa35ff0c6c17f42e52bbf588a5",
+      "sourceType": "github",
+      "skillPath": "skills/map-animation/SKILL.md",
+      "computedHash": "d8911b29ae7767b4b22e1c26e007e687b06b0494c0b3a442d7c51a16107eaf14",
+      "installMode": "copy"
+    },
+    "map-route": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/map-route/SKILL.md",
+      "computedHash": "ecd929932a8b3377d431809d798479924f38086078fdf3e26f0f9549014fbaf6",
       "installMode": "copy"
     },
     "media-use": {
@@ -145,12 +489,76 @@
       "computedHash": "792b13481ada03ec83a2be66f6c616ce46ad3fb82cead048019e98350efc8eb0",
       "installMode": "copy"
     },
+    "micro-interaction": {
+      "source": "iart-ai/web-animation-skills",
+      "commit": "ed3a045192679b24d32090ee7a983871311ababd",
+      "sourceType": "github",
+      "skillPath": "skills/micro-interaction/SKILL.md",
+      "computedHash": "35fe04bed325e1f7cdbf7d25e7327f33b868b854a999eaa0d523a0899331d071",
+      "installMode": "copy"
+    },
+    "minecraft": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/minecraft/SKILL.md",
+      "computedHash": "f9f0677a6d8466b4296ffba0db7f445a0ebf7295ae197a4cf4ea38d31361afd5",
+      "installMode": "copy"
+    },
     "minecraft-story": {
       "source": "fahniazz/claude-shorts-skills",
       "commit": "d19122d83abcf8f24bdea411abfe8271b50ee7d7",
       "sourceType": "github",
       "skillPath": "skills/minecraft-story/SKILL.md",
       "computedHash": "c83a12ef304829b3dcf8fbce30da7d0f9537680ce65a212a23a0cf1d58c2ffe0",
+      "installMode": "copy"
+    },
+    "minimalistic-graphics": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/minimalistic-graphics/SKILL.md",
+      "computedHash": "1e6490a7d51fc0274466f4b4e2469985a2a82732625f8228dee4d2f6e0e3e3f4",
+      "installMode": "copy"
+    },
+    "motion-art-direction": {
+      "source": "iart-ai/motion-design-skills",
+      "commit": "b85e50c4cef5ff17aa2187a10d49d2dae9226c74",
+      "sourceType": "github",
+      "skillPath": "skills/motion-art-direction/SKILL.md",
+      "computedHash": "4a43cd9cd57b01e77e3c76e63a4722b3c8a74277aae1d9d471a93e7fea8a7038",
+      "installMode": "copy"
+    },
+    "motion-background": {
+      "source": "iart-ai/motion-design-skills",
+      "commit": "b85e50c4cef5ff17aa2187a10d49d2dae9226c74",
+      "sourceType": "github",
+      "skillPath": "skills/motion-background/SKILL.md",
+      "computedHash": "73d38e3b04071caff0df7535e65344914a5952b54dad1236d6fbab262ef07dce",
+      "installMode": "copy"
+    },
+    "motion-broll": {
+      "source": "Barty-Bart/motion-graphics",
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "sourceType": "github",
+      "skillPath": "skills/motion-broll/SKILL.md",
+      "computedHash": "ddb1adb127644a843943cd9e0af0f9bbe808653024d98a717a43103f74c28788",
+      "installMode": "copy"
+    },
+    "motion-pricing": {
+      "source": "iart-ai/freelance-motion-skills",
+      "commit": "9f294eb6df73cde7e2dea235f42275df11a16466",
+      "sourceType": "github",
+      "skillPath": "skills/motion-pricing/SKILL.md",
+      "computedHash": "2fc1e8c6f9eeed60f3352679bbd9d43f18c1f7521b5c5ebb09588e6ca64402f3",
+      "installMode": "copy"
+    },
+    "motion-video-director": {
+      "source": "mattypark/motion-graphics-skill",
+      "commit": "5db5896235cb2894dab70a94e89d004dfc28d444",
+      "sourceType": "github",
+      "skillPath": "skills/motion-video-director/SKILL.md",
+      "computedHash": "c02052990655c7ac4a9ef4775f831c2b294967fce7c3eccf833e768b24276f00",
       "installMode": "copy"
     },
     "motionmaxxing": {
@@ -177,6 +585,38 @@
       "computedHash": "296990382ec6d69c4c0c301ce931a9ec2fbd9619804a008467a695da600e0d39",
       "installMode": "copy"
     },
+    "object-separation": {
+      "source": "Barty-Bart/motion-graphics",
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "sourceType": "github",
+      "skillPath": "skills/object-separation/SKILL.md",
+      "computedHash": "8e0ceb86b61c1d416d4ef2619dc6ef33de862bb641d2cd43d3d23b30fa56602f",
+      "installMode": "copy"
+    },
+    "page-transition-animation": {
+      "source": "iart-ai/web-animation-skills",
+      "commit": "ed3a045192679b24d32090ee7a983871311ababd",
+      "sourceType": "github",
+      "skillPath": "skills/page-transition-animation/SKILL.md",
+      "computedHash": "23248658c4bbae44a1a11a66a350dffd2cb97a20ebca20dca9369ec63365ef78",
+      "installMode": "copy"
+    },
+    "particle-system": {
+      "source": "iart-ai/webgl-animation-skills",
+      "commit": "0041933813688c357804f7b13dcb85095c5a3210",
+      "sourceType": "github",
+      "skillPath": "skills/particle-system/SKILL.md",
+      "computedHash": "e901340854fb896307236638e7333ac23c21483c6cdf79613daec658169f64b7",
+      "installMode": "copy"
+    },
+    "photo-slideshow": {
+      "source": "iart-ai/ecommerce-video-skills",
+      "commit": "a430fbbb7660783c421ad0a145bcc1c98d6f0b7b",
+      "sourceType": "github",
+      "skillPath": "skills/photo-slideshow/SKILL.md",
+      "computedHash": "bc93114885b95a086d802aaac85f43227a6f8e6216f382ed180db3e8e59f6b53",
+      "installMode": "copy"
+    },
     "pixelfx": {
       "source": "patch-gg/pixelfx",
       "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
@@ -185,12 +625,28 @@
       "computedHash": "3d3f0c4ffdfda8e0cf20b132a33f46544eb904e760158b213c2b780de1c36b14",
       "installMode": "copy"
     },
+    "presentation-video": {
+      "source": "iart-ai/data-animation-skills",
+      "commit": "6570c0c4fbc9daa8d7ac1f1163a890352344206b",
+      "sourceType": "github",
+      "skillPath": "skills/presentation-video/SKILL.md",
+      "computedHash": "52eec9811ecea03a77026da27d1ec873ee702a4e54116d845cac26d473a1fbb4",
+      "installMode": "copy"
+    },
     "product-launch-motion": {
       "source": "AbubakrChan/product-launch-motion",
       "commit": "edbfb105382f21507bad895d8b5f6e0faa67487c",
       "sourceType": "github",
       "skillPath": "SKILL.md",
       "computedHash": "863af78305db6f7baccf3435df52f2c6c4013c22fa60eb3655738db991c2eba9",
+      "installMode": "copy"
+    },
+    "promo-video": {
+      "source": "iart-ai/ecommerce-video-skills",
+      "commit": "a430fbbb7660783c421ad0a145bcc1c98d6f0b7b",
+      "sourceType": "github",
+      "skillPath": "skills/promo-video/SKILL.md",
+      "computedHash": "ebbdaf6a9b36db8f5a17df3f3b1129d5c5038a6838ee7269afedf0c2e1a4d8ff",
       "installMode": "copy"
     },
     "rea-video": {
@@ -225,6 +681,14 @@
       "computedHash": "9fe6e78f8a3730a6365cf27127e393b75de28b70f1958595fe423f2b5fd2866e",
       "installMode": "copy"
     },
+    "remotion-video": {
+      "source": "iart-ai/motion-design-skills",
+      "commit": "b85e50c4cef5ff17aa2187a10d49d2dae9226c74",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-video/SKILL.md",
+      "computedHash": "6ca1bfb591dcc7cf856ccec5d65750c3d6106cfebd39891ef77b650e7eb3ef98",
+      "installMode": "copy"
+    },
     "reverse-any-video": {
       "source": "heygen-com/hyperframes",
       "commit": "8eccfd3d347acd73551b58431848cae7bb36b17f",
@@ -241,6 +705,14 @@
       "computedHash": "077ea92f9c9300c42335dedb2e66e9c945c4fdaa1f0017e093d2c52d2ccc7c11",
       "installMode": "copy"
     },
+    "shader-glsl": {
+      "source": "iart-ai/webgl-animation-skills",
+      "commit": "0041933813688c357804f7b13dcb85095c5a3210",
+      "sourceType": "github",
+      "skillPath": "skills/shader-glsl/SKILL.md",
+      "computedHash": "916275255903d5b259a36ef5d71ba010629e37d61325c0cc52b8e2d462c9ef92",
+      "installMode": "copy"
+    },
     "short-form-edit": {
       "source": "cryomon/hyperframes-student-kit",
       "commit": "0d30152a82b9ceb93cfdd9bdbf46f0d5ab3cde86",
@@ -251,10 +723,24 @@
     },
     "short-form-video": {
       "source": "cryomon/hyperframes-student-kit",
-      "commit": "0d30152a82b9ceb93cfdd9bdbf46f0d5ab3cde86",
       "sourceType": "github",
       "skillPath": ".agents/skills/short-form-video/SKILL.md",
-      "computedHash": "c7015a904beb0c6fef7a013ad41755498c17879c6c41906b3096cd7a4c6ed13c",
+      "installMode": "copy"
+    },
+    "shorts": {
+      "source": "AgriciDaniel/claude-shorts",
+      "commit": "a369fad9d84287edbb8fa3ab515f268e770f683b",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "8fccff096882b8b22a0bdd39eaf308c4863f0861b7a786760e3c7ea0d1f6b3f3",
+      "installMode": "copy"
+    },
+    "shot-composition": {
+      "source": "iart-ai/motion-design-skills",
+      "commit": "b85e50c4cef5ff17aa2187a10d49d2dae9226c74",
+      "sourceType": "github",
+      "skillPath": "skills/shot-composition/SKILL.md",
+      "computedHash": "a2d2e603a077f879bcaacd696e5cef5a4b62b1f0fc4d21ecf5e446466b7bfdb4",
       "installMode": "copy"
     },
     "slideshow": {
@@ -263,6 +749,30 @@
       "sourceType": "github",
       "skillPath": "skills/slideshow/SKILL.md",
       "computedHash": "a7d87591e3b0ff9eaba32df4ca4dc6d46fbb8824751a37f5cede2cda20d434e5",
+      "installMode": "copy"
+    },
+    "sound-effects": {
+      "source": "Barty-Bart/motion-graphics",
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "sourceType": "github",
+      "skillPath": "skills/sound-effects/SKILL.md",
+      "computedHash": "4be0b3d6d09b0d1d60edc4110e9dd845db42f4bcf8b65b21028d0f5a087ba9c7",
+      "installMode": "copy"
+    },
+    "soundtrack": {
+      "source": "iart-ai/javascript-animation-skills",
+      "commit": "060f7467a6e5ae5b57c90c9cb1b3508c13b88e49",
+      "sourceType": "github",
+      "skillPath": "skills/soundtrack/SKILL.md",
+      "computedHash": "e4e45a3dbd48f597ae348dbc5b1c21029d75dd9f0bf684055adb29a340717bb8",
+      "installMode": "copy"
+    },
+    "stick-figure": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/stick-figure/SKILL.md",
+      "computedHash": "f171689399948f42119fa6ab41af301896af1c2ad317ba8ffbf592a61c645fb6",
       "installMode": "copy"
     },
     "style-library": {
@@ -281,6 +791,156 @@
       "computedHash": "433d429c44c3e43028f804b4f6a933994d1a7f2c891faef26ec04d42b26cefa2",
       "installMode": "copy"
     },
+    "svg-animation": {
+      "source": "iart-ai/web-animation-skills",
+      "commit": "ed3a045192679b24d32090ee7a983871311ababd",
+      "sourceType": "github",
+      "skillPath": "skills/svg-animation/SKILL.md",
+      "computedHash": "cfcf1a801009db1ee4d5141c749acbf6c5eff23534610c4ac3c87c16580809df",
+      "installMode": "copy"
+    },
+    "talking-head": {
+      "source": "iart-ai/talking-head-skills",
+      "commit": "eac1f6b01467f6f95d8ab7602310ba0ff67ed91b",
+      "sourceType": "github",
+      "skillPath": "skills/talking-head/SKILL.md",
+      "computedHash": "b35ffb631676d76a9ba5770da17de84c1557cb7cc55be59d15993b6538f0ecc2",
+      "installMode": "copy"
+    },
+    "talking-head-b-roll": {
+      "source": "iart-ai/b-roll-skills",
+      "commit": "bcd56742a8a99edaa699a6f7bc5a45922a8ec567",
+      "sourceType": "github",
+      "skillPath": "skills/talking-head-b-roll/SKILL.md",
+      "computedHash": "6eba23c4ccaca57f373d97cbbfcfbef9ec12f5fb2c1e4511b7144855ea64f45e",
+      "installMode": "copy"
+    },
+    "testimonial-video": {
+      "source": "iart-ai/ad-video-skills",
+      "commit": "cc8071678f4225ee7bdccc4506f2468722bb3515",
+      "sourceType": "github",
+      "skillPath": "skills/testimonial-video/SKILL.md",
+      "computedHash": "ff757c49207a53c3a1eec8d16a8d8ae70ae9e291183c100a606bff78ddead4ba",
+      "installMode": "copy"
+    },
+    "text-message-animation": {
+      "source": "iart-ai/text-message-video-skills",
+      "commit": "10ae6bb32e89519c904b8f7950479ff655f839aa",
+      "sourceType": "github",
+      "skillPath": "skills/text-message-animation/SKILL.md",
+      "computedHash": "cb616d29852d333b7944c704cf0e6cc6f001ccf89d8c0acc462f8055a71c633c",
+      "installMode": "copy"
+    },
+    "threejs-animation": {
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github",
+      "skillPath": "skills/threejs-animation/SKILL.md",
+      "installMode": "copy"
+    },
+    "threejs-asset-pipeline": {
+      "source": "CloudAI-X/threejs-skills",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "sourceType": "github",
+      "skillPath": "skills/threejs-asset-pipeline/SKILL.md",
+      "computedHash": "9187f3f4ccb4961ed13a903a351e8acc84fd3a8fb270d303b38d88f951f4797e",
+      "installMode": "copy"
+    },
+    "threejs-fundamentals": {
+      "source": "CloudAI-X/threejs-skills",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "sourceType": "github",
+      "skillPath": "skills/threejs-fundamentals/SKILL.md",
+      "computedHash": "268a79c9d3f35bd7deffc65293f4bd1bcc141b496c69b0f67e9886fc28def4b2",
+      "installMode": "copy"
+    },
+    "threejs-geometry": {
+      "source": "CloudAI-X/threejs-skills",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "sourceType": "github",
+      "skillPath": "skills/threejs-geometry/SKILL.md",
+      "computedHash": "4762a54ba7a32357b80135b0c33cca56cccfb708c1e23d2f8aabd3bd8acc8a95",
+      "installMode": "copy"
+    },
+    "threejs-interaction": {
+      "source": "CloudAI-X/threejs-skills",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "sourceType": "github",
+      "skillPath": "skills/threejs-interaction/SKILL.md",
+      "computedHash": "160f06e61488f74734eaf75ef51e8a55624777e3ffa3d6a0fd4f325813ceff87",
+      "installMode": "copy"
+    },
+    "threejs-lighting": {
+      "source": "CloudAI-X/threejs-skills",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "sourceType": "github",
+      "skillPath": "skills/threejs-lighting/SKILL.md",
+      "computedHash": "025264a0e58480fe4a573391d8e7cba119f45ea1a35643a8d938fa44cc8df42e",
+      "installMode": "copy"
+    },
+    "threejs-loaders": {
+      "source": "CloudAI-X/threejs-skills",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "sourceType": "github",
+      "skillPath": "skills/threejs-loaders/SKILL.md",
+      "computedHash": "9947526431eff5a4e0b3f813ad1c701daf50cbdfeb3c50d116af697e87e8bdbd",
+      "installMode": "copy"
+    },
+    "threejs-materials": {
+      "source": "CloudAI-X/threejs-skills",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "sourceType": "github",
+      "skillPath": "skills/threejs-materials/SKILL.md",
+      "computedHash": "138b23dd0b365bc6ee2f20eebcf1fcfb426b6acaeeda18c57c88039f8628d9aa",
+      "installMode": "copy"
+    },
+    "threejs-performance": {
+      "source": "CloudAI-X/threejs-skills",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "sourceType": "github",
+      "skillPath": "skills/threejs-performance/SKILL.md",
+      "computedHash": "edc078cf2cb729eb4a808ee3c202f4bdbda40a0beb6e34f2cf7b1f5003f11783",
+      "installMode": "copy"
+    },
+    "threejs-postprocessing": {
+      "source": "CloudAI-X/threejs-skills",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "sourceType": "github",
+      "skillPath": "skills/threejs-postprocessing/SKILL.md",
+      "computedHash": "d64cfe3bd54fe32a7267aa833bdfb320504747576ddc96500e44767792720e86",
+      "installMode": "copy"
+    },
+    "threejs-react-three-fiber": {
+      "source": "CloudAI-X/threejs-skills",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "sourceType": "github",
+      "skillPath": "skills/threejs-react-three-fiber/SKILL.md",
+      "computedHash": "68a27f2c540653a732e8339b35a51d135fc26acbd9a4258e02cc301e2290f594",
+      "installMode": "copy"
+    },
+    "threejs-shaders": {
+      "source": "CloudAI-X/threejs-skills",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "sourceType": "github",
+      "skillPath": "skills/threejs-shaders/SKILL.md",
+      "computedHash": "4ba49c86b4233fb1fb4321509fd7baefaf05fa139c6ce6090a8ef5096616f38d",
+      "installMode": "copy"
+    },
+    "threejs-textures": {
+      "source": "CloudAI-X/threejs-skills",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "sourceType": "github",
+      "skillPath": "skills/threejs-textures/SKILL.md",
+      "computedHash": "c9d53239206d8d152de16bfa630760f289616c86c43b47e94599be3b19c32d05",
+      "installMode": "copy"
+    },
+    "video-delivery-specs": {
+      "source": "iart-ai/freelance-motion-skills",
+      "commit": "9f294eb6df73cde7e2dea235f42275df11a16466",
+      "sourceType": "github",
+      "skillPath": "skills/video-delivery-specs/SKILL.md",
+      "computedHash": "a9b960c499f38d1fdff62d82c705cc9e0fb4558cbe56cc600e534f851e300577",
+      "installMode": "copy"
+    },
     "video-explainer": {
       "source": "petergyang/video-explainer",
       "commit": "be2f729161585be2482f6a5699e8cfb47da3daeb",
@@ -295,6 +955,46 @@
       "sourceType": "github",
       "skillPath": ".agents/skills/video-storytelling/SKILL.md",
       "computedHash": "fbf85717c7264d48c959ea05b5b0f949bea8aeef8c5a94eaed354ec6ae0bb4ee",
+      "installMode": "copy"
+    },
+    "whiteboard-animation": {
+      "source": "iart-ai/explainer-video-skills",
+      "commit": "3c13a1bc360c08503f24f9c9a99fda6d3d35de56",
+      "sourceType": "github",
+      "skillPath": "skills/whiteboard-animation/SKILL.md",
+      "computedHash": "f6e158606e6abe73ef173c02b48b603203a3f87123b346b2596dcfe2ee18575c",
+      "installMode": "copy"
+    },
+    "wrapped-video": {
+      "source": "iart-ai/explainer-video-skills",
+      "commit": "3c13a1bc360c08503f24f9c9a99fda6d3d35de56",
+      "sourceType": "github",
+      "skillPath": "skills/wrapped-video/SKILL.md",
+      "computedHash": "4dfa280fe1a0846abc0ed5d1583031e2e78d1e0fc1788702d5ff043dcb486919",
+      "installMode": "copy"
+    },
+    "youtube-intro-outro": {
+      "source": "iart-ai/youtube-video-skills",
+      "commit": "7838388571a3a6301bf5633e91941f9dfed0abfd",
+      "sourceType": "github",
+      "skillPath": "skills/youtube-intro-outro/SKILL.md",
+      "computedHash": "213a6f4c96c1ac4fcb9f1ad04777b9488aac560b6c13de67b0b4521e5fe79c69",
+      "installMode": "copy"
+    },
+    "zach-3d-films": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/zach-3d-films/SKILL.md",
+      "computedHash": "3463dc049c4fa1b69678bbbd3f0e31854c7d02ebb6aadd9dcb82c7c7c2a9c35b",
+      "installMode": "copy"
+    },
+    "zach-d-films": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/zach-d-films/SKILL.md",
+      "computedHash": "182a7d7477320972fb7fe779e57ab3493a336adbc9be632201f0fe56d91394a0",
       "installMode": "copy"
     }
   }

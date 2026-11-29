@@ -39,6 +39,14 @@ command -v zsh >/dev/null || apt-get install -y -q zsh || true
 npm i -g @openai/codex @patchgg/cli --no-audit --no-fund || true      # lemo-animi images (needs `codex login`), pixelfx pch
 (cd motion-studio && npm install --no-audit --no-fund)                # GSAP + Three.js + Remotion
 
+echo "==> Video-editor batch: yt-dlp, whisper, manim, shorts, ghost-editor, talking-head"
+pip install -q -U yt-dlp openai-whisper manim google-genai || true
+apt-get install -y -q tesseract-ocr texlive-latex-base texlive-latex-extra texlive-fonts-recommended dvisvgm libpango1.0-dev pkg-config || true
+[ -d "$HOME/.video-skill" ] || python3 -m venv "$HOME/.video-skill"   # shared venv: shorts then skips the CUDA torch download
+bash .claude/skills/shorts/setup.sh || true
+(cd .claude/skills/talking-head && npm install --no-audit --no-fund) || true
+clone LPengYang/MotionClone MotionClone
+
 echo "==> Kits / apps in vendor/"
 clone patch-gg/pixelfx pixelfx && (cd vendor/pixelfx && npm ci --no-audit --no-fund)
 clone andrew-babo/muse4ai muse4ai

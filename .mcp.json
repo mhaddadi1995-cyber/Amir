@@ -2,7 +2,15 @@
   "mcpServers": {
     "blender": {
       "command": "uvx",
-      "args": ["mcp-for-blender"]
+      "args": [
+        "mcp-for-blender"
+      ]
+    },
+    "ffmpeg-skill": {
+      "command": "python3",
+      "args": [
+        ".claude/skills/ffmpeg-skill/mcp/server.py"
+      ]
     }
   }
 }
