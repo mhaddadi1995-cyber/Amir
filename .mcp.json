@@ -11,6 +11,10 @@
       "args": [
         ".claude/skills/ffmpeg-skill/mcp/server.py"
       ]
+    },
+    "markitdown": {
+      "command": "markitdown-mcp",
+      "args": []
     }
   }
 }

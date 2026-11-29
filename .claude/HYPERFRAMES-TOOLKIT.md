@@ -62,7 +62,18 @@ Where two repos shipped a skill with the same name (hyperframes, hyperframes-cli
 
 Manim (pip) + LaTeX (texlive) are installed for the `manim` skill.
 
+## Batch 4: films, Google Flow, scripts, documents
+
+| Item | What was installed | How to use |
+|------|--------------------|------------|
+| lemomo-ai/lemo-opuscar | skill `lemo-opuscar` + library `~/lemo-opuscar` (101 style folders) + venv packages core/voice/music | `/lemo-opuscar` — pick one style, give it a story |
+| GTAI-1/flow-mcp | built in `vendor/flow-mcp` (MCP handshake OK). **Not registered here**: it drives a real Chrome window signed into your Google account and needs a display | On your own Mac/PC: clone, `npm install && npm run build && npm run login`, then `claude mcp add --scope user flow -- node /abs/path/flow-mcp/dist/index.js` |
+| Script Framework PDF | skill `script-framework` (6 beats: contrarian hook → real problem → cause/effect → punchline → solution → one-word CTA) | Used automatically for any reel/short script |
+| microsoft/markitdown | `markitdown[all]` CLI + `markitdown-mcp` server in `.mcp.json`; `CLAUDE.md` tells Claude to convert docs first | `markitdown file.pdf -o file.md` |
+| FFmpeg | full static build (BtbN master, drawtext/subtitles/zscale/libplacebo) at `/root/.local/ffmpeg7`, linked into `/usr/local/bin` (lemo-opuscar needs ffmpeg 7+) | ffmpeg-skill, HyperFrames and Remotion re-checked OK |
+
 ## Not installed / limitations
+- higgsfield.ai and *.notion.site are blocked here, so the "19 animation video effects codes" page couldn't be read. Paste the codes into the chat to have them added as a skill.
 - Blocked by this environment's network policy: openaipublic.azureedge.net (Whisper models), download.pytorch.org (CUDA/CPU torch index; shorts uses a torch-free venv instead) and assets.mixkit.co (ghost-editor's SFX/music library; run `python3 .claude/skills/ghost-editor/scripts/library_restore.py` on your own machine).
 - Network policy blocks huggingface.co, so these don't work: Parakeet (local transcription, video-explainer `--voice` mode) and ComfyUI model downloads (models have to be added by hand).
 - remotion.media is blocked, so `motion-studio/remotion.config.ts` points Remotion at the pre-installed Chromium.

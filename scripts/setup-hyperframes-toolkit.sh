@@ -47,6 +47,18 @@ bash .claude/skills/shorts/setup.sh || true
 (cd .claude/skills/talking-head && npm install --no-audit --no-fund) || true
 clone LPengYang/MotionClone MotionClone
 
+echo "==> FFmpeg 7+ (full build; lemo-opuscar requires >=7)"
+if [ ! -x /root/.local/ffmpeg7/bin/ffmpeg ]; then
+  mkdir -p /root/.local/ffmpeg7
+  curl -fsSL https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz | tar -xJ --strip-components=1 -C /root/.local/ffmpeg7
+fi
+ln -sf /root/.local/ffmpeg7/bin/ffmpeg /usr/local/bin/ffmpeg; ln -sf /root/.local/ffmpeg7/bin/ffprobe /usr/local/bin/ffprobe
+
+echo "==> lemo-opuscar, MarkItDown, flow-mcp"
+sh .claude/skills/lemo-opuscar/scripts/setup.sh && sh .claude/skills/lemo-opuscar/scripts/setup.sh deps voice music || true
+pip install -q 'markitdown[all]' markitdown-mcp || true
+clone GTAI-1/flow-mcp flow-mcp && (cd vendor/flow-mcp && npm install --no-audit --no-fund && npm run build) || true
+
 echo "==> Kits / apps in vendor/"
 clone patch-gg/pixelfx pixelfx && (cd vendor/pixelfx && npm ci --no-audit --no-fund)
 clone andrew-babo/muse4ai muse4ai
